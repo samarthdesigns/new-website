@@ -323,14 +323,14 @@
       return d ? v.toFixed(d) : (m.includes(',') ? Math.round(v).toLocaleString('en-US') : String(Math.round(v))); });
     function statLayer() { const o = stats[stats.length - 1]; stats = []; if (!o) { stl.hidden = true; stl.dataset.s = ''; return; }
       const k = S / dpr, ox = cv.offsetLeft, oy = cv.offsetTop; stl.hidden = false; stl.classList.toggle('has-sub', o.k > .55);
-      if (stl.dataset.s !== o.s) { stl.dataset.s = o.s; stl.querySelector('span').textContent = o.sub || ''; stl.style.setProperty('--c', o.c); stl.classList.remove('is-in'); void stl.offsetWidth; stl.classList.add('is-in'); }
+      if (stl.dataset.s !== o.s) { stl.dataset.s = o.s; stl.querySelector('span').textContent = o.sub || ''; stl.style.setProperty('--c', o.c); stl.classList.remove('is-in'); void stl.offsetWidth; stl.classList.add('is-in'); meta.sound && meta.sound.stat(); }
       stl.querySelector('b').textContent = count(o.s, ease(o.k)); stl.style.left = (ox + (o.x - cam) * k) + 'px'; stl.style.top = (oy + o.y * k) + 'px'; stl.style.setProperty('--u', k + 'px'); }
     function bubble(list) { const seen = new Set(), k = S / dpr, ox = cv.offsetLeft, oy = cv.offsetTop, sw = stage.clientWidth;
       list.filter(Boolean).forEach(o => { const key = o.text; seen.add(key); let el = bubs.get(key);
-        if (!el) { el = document.createElement('span'); el.className = 'strip__say' + (o.who === 'me' ? '' : ' strip__say--npc'); el.textContent = o.text; says.appendChild(el); bubs.set(key, el); requestAnimationFrame(() => el.classList.add('is-on')); }
+        if (!el) { el = document.createElement('span'); el.className = 'strip__say' + (o.who === 'me' ? '' : ' strip__say--npc'); el.textContent = o.text; says.appendChild(el); bubs.set(key, el); meta.sound && meta.sound.say(o.who !== 'me'); requestAnimationFrame(() => el.classList.add('is-on')); }
         const w = el.offsetWidth, ax = ox + (o.x - cam) * k, left = Math.max(8 + w / 2, Math.min(sw - 8 - w / 2, ax));
         el.style.left = left + 'px'; el.style.top = Math.max(el.offsetHeight + 14, oy + o.y * k) + 'px'; el.style.setProperty('--tail', `${cl(50 + (ax - left) / w * 100, 12, 88)}%`); });
-      bubs.forEach((el, key) => { if (!seen.has(key)) { bubs.delete(key); el.classList.remove('is-on'); setTimeout(() => el.remove(), 200); } }); }
+      bubs.forEach((el, key) => { if (!seen.has(key)) { bubs.delete(key); meta.sound && meta.sound.unsay(); el.classList.remove('is-on'); setTimeout(() => el.remove(), 200); } }); }
 
     function resize() { dpr = Math.min(devicePixelRatio || 1, 3); const r = stage.getBoundingClientRect(), dw = Math.floor(r.width * dpr), dh = Math.floor(r.height * dpr); if (dw < 40 || dh < 40) return;
       S = Math.max(2, Math.min(Math.floor(dh / BAND), Math.floor(dw / MINW))); P = S / Q; W = Math.floor(dw / S); H = Math.floor(dh / S);
@@ -370,13 +370,13 @@
       const me = g.person(sitX != null && pose.sit ? sitX : hx, pose, 'me', face);
       if (mode === 'guitar' && wk > .14 && wk < .86) for (let k = 0; k < 4; k++) { const a = (t * .8 + k / 4) % 1; g.note(me.head[0] + 6 + k * 3 + Math.sin(a * 6 + k) * 2, me.head[1] - 2 - a * 16, cl((1 - a) * 1.6), k); }
       if (mode === 'sip' && wk > .44 && wk < .62) { const a = (t * 3) % 1; g.px(me.hand[0] + 4, me.hand[1] - 9 - a * 3, 'rgba(140,200,220,.8)'); }
-      if (s.k === 'fin' && fin.fx) fin.fx(t - finT0, g, me, hx);
+      if (s.k === 'fin' && fin.fx) { fin.fx(t - finT0, g, me, hx); playing && meta.sound && meta.sound.sparkle(); }
       if (s.k === 'act' && beats[s.i].fx) beats[s.i].fx(bt, g, me, beats[s.i].X);
       out.drawImage(buf, 0, 0, W * Q, H * Q, 0, 0, W * S, H * S);
       statLayer();
       bubble(said.map(o => o && (o.who === 'me' ? {...o, x: me.head[0] + 1, y: me.head[1] - 2} : {...o, x: beats[s.i].X + o.x, y: G + o.y})));
       const bi = Math.min(beats.length - 1, s.i);
-      if (bi !== curBeat) { curBeat = bi; 
+      if (bi !== curBeat) { if (playing && meta.sound && curBeat >= 0 && bi > curBeat) meta.sound.beat(bi); curBeat = bi; 
         let em = false; capEl.innerHTML = beats[bi].c.split(/\s+/).map((w, j) => { const st = w.startsWith('*'), en = /\*[.,!?:;’']*$/.test(w); if (st) em = true; const on = em || /\d/.test(w); if (en) em = false;
           w = w.replace(/\*/g, ''); return `<span class="strip__w${on ? ' is-em' : ''}" style="--i:${j}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`; }).join(' '); kEl.textContent = beats[bi].k || ''; nEl.innerHTML = '<b>' + String(bi + 1).padStart(2, '0') + '</b> / ' + String(beats.length).padStart(2, '0'); capEl.style.removeProperty('--capf'); const lw = capEl.lastElementChild; for (let f = parseFloat(getComputedStyle(capEl).fontSize), n = 0; lw && lw.offsetTop + lw.offsetHeight > capEl.clientHeight + 2 && n < 14; n++) capEl.style.setProperty('--capf', (f -= 2) + 'px');
         [capEl, kEl.parentNode].forEach(e => { e.classList.remove('is-in'); void e.offsetWidth; e.classList.add('is-in'); });
@@ -390,17 +390,17 @@
     const seek = t => { clock = cl(t, 0, TOTAL); curBeat = -1; ended = false; end.hidden = true; root.classList.remove('is-ended'); [...segs.children].forEach(d => d.style.setProperty('--k', 0)); render(); };
     const step = d => { const s = segAt(clock), i = Math.min(beats.length - 1, s.i) + (s.k === 'walk' && d > 0 && s.i < beats.length ? 0 : d);
       if (i < 0) return seek(0); if (i >= beats.length) return seek(finT0); seek(beats[i].t0 + (playing ? 0 : Math.min(beats[i].d * .7, 3.2))); };
-    const setPlay = v => { if (v && ended) seek(0); playing = v; playB.classList.toggle('is-paused', !v); playB.setAttribute('aria-label', v ? 'Pause' : 'Play'); };
+    const setPlay = v => { if (v && ended) seek(0); playing = v; meta.sound && meta.sound.play(v); playB.classList.toggle('is-paused', !v); playB.setAttribute('aria-label', v ? 'Pause' : 'Play'); };
     playB.addEventListener('click', () => setPlay(!playing));
-    root.querySelector('[data-prev]').addEventListener('click', () => step(-1));
-    root.querySelector('[data-next]').addEventListener('click', () => step(1));
+    root.querySelector('[data-prev]').addEventListener('click', () => { meta.sound && meta.sound.step(-1); step(-1); });
+    root.querySelector('[data-next]').addEventListener('click', () => { meta.sound && meta.sound.step(1); step(1); });
     root.querySelector('[data-again]').addEventListener('click', () => { seek(0); setPlay(true); });
     root.querySelector('[data-read]').addEventListener('click', () => meta.onRead && meta.onRead());
     cv.addEventListener('click', () => setPlay(!playing));
     new ResizeObserver(() => { resize(); render(); }).observe(stage);
     let last = 0, raf = 0;
     const loop = now => { const dt = cl((now - last) / 1000, 0, .05); last = now;
-      if (playing) { clock += dt; if (clock >= TOTAL) { clock = TOTAL; setPlay(false); ended = true; end.hidden = false; root.classList.add('is-ended'); } } render(); raf = requestAnimationFrame(loop); };
+      if (playing) { clock += dt; if (clock >= TOTAL) { clock = TOTAL; setPlay(false); ended = true; meta.sound && meta.sound.end(); end.hidden = false; root.classList.add('is-ended'); } } render(); raf = requestAnimationFrame(loop); };
     resize();
     return {
       start(rm) { cancelAnimationFrame(raf); seek(rm ? beats[0].t0 + Math.min(beats[0].d * .7, 3) : 0); setPlay(!rm); last = performance.now(); raf = requestAnimationFrame(loop); },
@@ -421,6 +421,44 @@
       fx(t, g, me) { if ((t > .5 && t < 1.8) || (t > 2.5 && t < 3.6)) { const a = (t * 3) % 1; g.px(me.hand[0] + 4, me.hand[1] - 9 - a * 3, 'rgba(140,200,220,.8)'); } },
       say: t => [at(t, 1.8, 5) && {who: 'me', text: 'Iced latte. Always.'}]}};
 
+  /* ---------- sound: small original game-like effects, made live with WebAudio (no samples, no background music).
+     Soft square and triangle voices on a C major pentatonic, a lowpass and a short echo keep them calm.
+     open: rising jingle · chapter: coin-like chime · bubble in/out: soft blip up/down · stat: power-up run ·
+     play/pause: tiny up/down tick · finale sparkle · end: short cadence · close: two falling notes. */
+  const SND = (() => {
+    const KEY = 'sn-strip-sound'; let ac = null, bus = null, on = true, opened = 0; const last = {};
+    try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const init = () => { if (ac) return ac; const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      ac = new A(); bus = ac.createGain(); bus.gain.value = on ? .5 : 0;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3000;
+      const dl = ac.createDelay(1); dl.delayTime.value = .19; const fb = ac.createGain(); fb.gain.value = .2; const wet = ac.createGain(); wet.gain.value = .16;
+      bus.connect(lp); lp.connect(ac.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ac.destination); return ac; };
+    const tone = (m, t, d, type = 'square', v = .04, glide) => { const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(hz(m), t); if (glide) o.frequency.exponentialRampToValueAtTime(hz(m + glide), t + d * .7);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .05); };
+    /* play a sound only when on, set up, and not fired in the last gap seconds (bubbles can come in bursts) */
+    const go = (k, gap, fn) => { if (!on || !ac || ac.state !== 'running') return; const now = ac.currentTime; if (last[k] && now - last[k] < gap) return; last[k] = now; fn(now + .02); };
+    const api = {
+      get on() { return on; },
+      set(v) { on = v; try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} if (ac) { if (v) ac.resume(); bus.gain.setTargetAtTime(v ? .5 : 0, ac.currentTime, .05); } },
+      open() { if (!on || !init()) return; ac.resume(); opened = performance.now(); const t = ac.currentTime + .05;
+        [60, 64, 67, 72].forEach((m, i) => tone(m, t + i * .08, .26, 'square', .032)); tone(76, t + .34, .8, 'triangle', .08); tone(48, t + .34, .8, 'triangle', .06); },
+      beat(i) { if (i < 1) return; go('beat', .3, t => { tone(83, t, .08, 'square', .022); tone(88, t + .075, .5, 'square', .022); tone(88, t + .075, .5, 'triangle', .04); }); },
+      say(npc) { go('say', .14, t => tone(npc ? 69 : 74, t, .12, 'triangle', .07, 7)); },
+      unsay() { go('unsay', .18, t => tone(72, t, .1, 'triangle', .035, -5)); },
+      stat() { go('stat', .4, t => [60, 67, 72, 76, 79, 84].forEach((m, i) => tone(m, t + i * .045, .12, 'square', .02))); },
+      sparkle() { go('spark', 1.1, t => { tone(91, t, .14, 'triangle', .03); tone(96, t + .06, .22, 'triangle', .025); }); },
+      play(v) { if (performance.now() - opened < 900) return; go('play', .1, t => tone(v ? 67 : 72, t, .09, 'triangle', .06, v ? 5 : -5)); },
+      step(d) { go('step', .1, t => tone(d > 0 ? 76 : 72, t, .07, 'triangle', .045, d > 0 ? 3 : -3)); },
+      end() { go('end', 1, t => { [67, 72, 76, 79].forEach((m, i) => tone(m, t + i * .12, .34, 'square', .028)); tone(84, t + .5, 1.2, 'triangle', .07); tone(48, t + .5, 1.2, 'triangle', .06); }); },
+      close() { go('close', .5, t => { tone(76, t, .14, 'triangle', .05); tone(67, t + .09, .3, 'triangle', .045); }); },
+      stop() { if (ac) setTimeout(() => ac && ac.suspend(), 500); }};
+    return api;
+  })();
+  const SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+
   /* ---------- full-screen story, opened from the case study's "Comic Strip" button ---------- */
   window.SNStrip = {scene: (id, def) => { SCENES[id] = def; }, POSE, P, keys, wig, walkPose, figure, LOOKS, Player};
   const boot = () => {
@@ -430,14 +468,16 @@
     if (!id || !SCENES[id]) return;
     const title = (document.querySelector('.chero__t') || {}).textContent || document.title, lede = (document.querySelector('.chero__lede') || {}).textContent || '';
     const ov = document.createElement('div'); ov.className = 'story'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', `${title}, as a 12-bit story`); ov.tabIndex = -1;
-    ov.innerHTML = `<div class="story__top"><p class="story__ttl"><span class="story__kick">The story</span><span>${title}</span></p><button type="button" class="story__x" aria-label="Close the story"><span></span><span></span></button></div><div class="strip"></div>`;
+    ov.innerHTML = `<div class="story__top"><p class="story__ttl"><span class="story__kick">The story</span><span>${title}</span></p><span class="story__acts"><button type="button" class="story__snd" aria-pressed="true" aria-label="Sound">${SND_ON}</button><button type="button" class="story__x" aria-label="Close the story"><span></span><span></span></button></span></div><div class="strip"></div>`;
     document.body.appendChild(ov);
     let opener = null, pl = null;
-    const close = () => { if (ov.hidden) return; pl && pl.stop(); ov.classList.remove('is-open'); setTimeout(() => { ov.hidden = true; }, 260);
+    const close = () => { if (ov.hidden) return; pl && pl.stop(); SND.close(); SND.stop(); ov.classList.remove('is-open'); setTimeout(() => { ov.hidden = true; }, 260);
       window.SN && SN.lenis && SN.lenis.start(); document.documentElement.style.overflow = ''; opener && opener.focus({preventScroll: true}); };
     const open = btn => { opener = btn; ov.hidden = false; document.documentElement.style.overflow = 'hidden'; window.SN && SN.lenis && SN.lenis.stop();
-      requestAnimationFrame(() => { ov.classList.add('is-open'); if (!pl) pl = Player(ov.querySelector('.strip'), id, {title, lede, onRead: close}); window.__strip = pl; pl.start(RM); ov.focus({preventScroll: true}); }); };
+      requestAnimationFrame(() => { ov.classList.add('is-open'); if (!pl) pl = Player(ov.querySelector('.strip'), id, {title, lede, onRead: close, sound: SND}); SND.open(); window.__strip = pl; pl.start(RM); ov.focus({preventScroll: true}); }); };
     ov.querySelector('.story__x').addEventListener('click', close);
+    const sb = ov.querySelector('.story__snd'), sbSync = () => { sb.setAttribute('aria-pressed', String(SND.on)); sb.classList.toggle('is-off', !SND.on); sb.title = SND.on ? 'Sound on' : 'Sound off'; };
+    sbSync(); sb.addEventListener('click', () => { SND.set(!SND.on); sbSync(); });
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-comic-open]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); open(b); }, true);
     ov.addEventListener('keydown', e => { if (!pl) return;
       if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowRight') pl.step(1); else if (e.key === 'ArrowLeft') pl.step(-1);

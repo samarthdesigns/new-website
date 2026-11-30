@@ -72,11 +72,11 @@ function pointer(path, clicks, color = '#fff') {
 const phone = (src, l, t, ar, style = '', w = 280) => {
   const p = mk(null, 'phone', '', `left:${l}px;top:${t}px;width:${w}px;${style}`);
   const s = mk(p, 'scr');
-  const imgs = [].concat(src).map(u => { const i = document.createElement('img'); i.src = u; s.appendChild(i); return i; });
+  const imgs = [].concat(src).map(u => { const i = document.createElement('img'); i.alt = ''; i.src = u; s.appendChild(i); return i; });
   const sw = w - 14;
   return { p, s, imgs, at: (fx, fy) => ({ x: l + 7 + sw * fx - 6, y: t + 7 + sw * ar * fy - 4 }), sw };
 };
-const bare = (src, style) => { const i = document.createElement('img'); i.src = src; i.className = 'bare'; if (style) i.style.cssText = style; cv.appendChild(i); return i; };
+const bare = (src, style) => { const i = document.createElement('img'); i.alt = ''; i.src = src; i.className = 'bare'; if (style) i.style.cssText = style; cv.appendChild(i); return i; };
 // blobs drift and return, so the loop has no jump
 const drift = (el, dx, s0 = 1, s1 = 1.15) => tr(el, [[0, { s: s0 }], [4, { x: dx, s: s1 }, 'io'], [8, { x: 0, s: s0 }, 'io']]);
 const pop = (el, at, from = { y: 50, s: .9 }, outAt = 7.0) => tr(el, [[at, { ...from, o: 0 }], [at + .65, { x: 0, y: 0, r: from.r2 || 0, s: 1, o: 1 }, 'back'], ...out(outAt)]);
@@ -85,7 +85,7 @@ const fade = (im, at) => tr(im, [[at, { o: 0 }], [at + .35, { o: 1 }, 'io']]);
 const win = (parent, srcs, style, url) => {
   const w = mk(parent, 'win', `<div class="bar"><i style="left:16px"></i><i style="left:34px"></i><i style="left:52px"></i><b>${url || ''}</b></div>`, style);
   const s = mk(w, 'scr');
-  const imgs = srcs.map(u => { const i = document.createElement('img'); i.src = u; s.appendChild(i); return i; });
+  const imgs = srcs.map(u => { const i = document.createElement('img'); i.alt = ''; i.src = u; s.appendChild(i); return i; });
   return { w, s, imgs };
 };
 const stat = (style, cls = '') => {
@@ -228,7 +228,7 @@ const COVERS = {
     const f = mk(null, '', '<i style="left:28px;top:34px;width:180px;height:18px;border-radius:9px;background:#e6e6e6"></i><i style="left:28px;top:66px;width:280px;height:44px;border-radius:22px;background:#f1f1f1"></i><b style="left:28px;top:132px;font:700 15px ui-monospace,Menlo,monospace;color:#9a9a9a;letter-spacing:.06em">PINNED</b><b style="left:28px;top:322px;font:700 15px ui-monospace,Menlo,monospace;color:#9a9a9a;letter-spacing:.06em">ALL FEATURES</b>', 'left:120px;top:100px;width:400px;height:720px;border-radius:44px;background:#fff;box-shadow:inset 0 0 0 3px #141414;overflow:hidden');
     tr(f, [[0, { y: 80, o: 0, s: .95 }], [.8, { y: 0, o: 1, s: 1 }], ...out(7.05)]);
     // real icons from the case study's custom icon set
-    const tile = (x, y, g, c = '#ececec') => mk(f, '', g < 0 ? '' : `<img src="src/air-ic-${g % 9}.webp" style="left:26px;top:26px;width:52px;height:52px;object-fit:contain">`, `left:${x}px;top:${y}px;width:104px;height:104px;border-radius:24px;background:${c}`);
+    const tile = (x, y, g, c = '#ececec') => mk(f, '', g < 0 ? '' : `<img alt="" src="src/air-ic-${g % 9}.webp" style="left:26px;top:26px;width:52px;height:52px;object-fit:contain">`, `left:${x}px;top:${y}px;width:104px;height:104px;border-radius:24px;background:${c}`);
     [148, 268].forEach((x, i) => pop(tile(x, 166, -1, '#f4f4f4'), .9 + i * .1, { s: .7 }));
     const slot = mk(f, '', '', 'left:28px;top:166px;width:104px;height:104px;border-radius:24px;box-shadow:inset 0 0 0 2px #d9d9d9');
     pop(slot, .9, { s: .7 });
@@ -311,7 +311,7 @@ const COVERS = {
     pop(mk(null, 'title', 'Election<br>App', 'left:70px;top:80px;font-size:120px;color:#fff;white-space:normal;width:500px'), .1, { y: 40 });
     pop(mk(null, '', 'For Tamil Nadu Police', 'left:74px;top:322px;font:600 24px Manrope;color:rgba(255,255,255,.85)'), .4, { y: 20 });
     const slide = (src, l, t, r, at) => {
-      const el = mk(null, '', `<img src="${src}" style="width:100%">`, `left:${l}px;top:${t}px;width:330px;height:330px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(120,10,50,.18),inset 0 0 0 2px #f6d2de`);
+      const el = mk(null, '', `<img alt="" src="${src}" style="width:100%">`, `left:${l}px;top:${t}px;width:330px;height:330px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(120,10,50,.18),inset 0 0 0 2px #f6d2de`);
       el.firstChild.style.position = 'static';
       tr(el, [[at, { y: 260, r: 0, o: 0, s: .9 }], [at + .7, { y: 0, r, o: 1, s: 1 }, 'back'], ...out(7.0).map(k => [k[0], { ...k[1], r }, k[2]])]);
       return el;
@@ -378,7 +378,7 @@ const COVERS = {
   planteria() {
     bg('background:#f1f0ea');
     drift(blob(1050, 820, 260, 'rgba(33,98,73,.14)'), -60, 1, 1.15);
-    const card = mk(null, '', '<img src="src/pa-5.webp" style="position:static;width:100%">', 'left:80px;top:130px;width:400px;height:612px;border-radius:28px;overflow:hidden;background:#ecdbad');
+    const card = mk(null, '', '<img alt="" src="src/pa-5.webp" style="position:static;width:100%">', 'left:80px;top:130px;width:400px;height:612px;border-radius:28px;overflow:hidden;background:#ecdbad');
     tr(card, [[0, { y: 100, o: 0, s: .95 }], [.85, { y: 0, o: 1, s: 1 }], ...out(7.0)]);
     tr(card.firstChild, [[0, { s: 1.12 }], [4, { s: 1 }, 'io'], [8, { s: 1.12 }, 'io']]);
     pop(mk(null, 'title', 'Find your plant', 'left:540px;top:140px;font-size:60px;color:#48402a'), .5, { y: 30 });

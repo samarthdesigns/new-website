@@ -13,7 +13,7 @@
 .hero__plus{font-weight:500}
 .hero div.hero__meta{min-height:15px}
 .hero__name-row{position:relative;will-change:transform}
-.hero__name{display:grid;width:max-content;font-family:var(--pixel);font-weight:400;font-size:min(225px,(100vw - 2*var(--gutter))*.109);line-height:1;white-space:nowrap;user-select:none;margin-top:22px}
+.hero__name{display:grid;width:max-content;font-family:var(--pixel);font-weight:400;font-size:min(225px,min(100vw - 2*var(--gutter),var(--max))*.109);line-height:1;white-space:nowrap;user-select:none;margin-top:22px}
 .hero__name .tline{grid-area:1/1;display:block}
 .hero__name .tline:not(.is-on){visibility:hidden}
 .hero__name .char{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.04em}

@@ -127,6 +127,7 @@
 .mlock__e{min-height:18px;margin:9px 0 0;font-size:12px;color:#f3b5c1}
 .mlock__f.shake{animation:mshake .4s}
 @keyframes mshake{25%{translate:-6px}50%{translate:6px}75%{translate:-3px}}
+@media (prefers-reduced-motion:reduce){.mlock__f.shake{animation:none;outline:2px solid #c0392b;outline-offset:2px}}
 .mcar__ui{display:flex;align-items:center;gap:11px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .mcar__n{margin-right:auto}.mcar__n b{color:var(--ink);font-weight:600}
 .mcar__b{position:relative;overflow:hidden;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 18px/1 var(--sans);cursor:pointer;transition:color .4s var(--liquid),opacity .3s}

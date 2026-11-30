@@ -249,7 +249,7 @@
   const wrap = document.createElement('div'); wrap.className = 'music';
   btn.replaceWith(wrap); wrap.append(btn);
   const list = document.createElement('ul'); list.className = 'music__list'; list.setAttribute('aria-label', 'Songs');
-  list.innerHTML = SONGS.map((s, k) => `<li><button type="button" data-k="${k}"><span class="music__n">${String(k + 1).padStart(2, '0')}</span><span class="music__s"><b>${s[1]}</b><small>${s[2]}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>`).join('');
+  list.innerHTML = SONGS.map((s, k) => `<li><button type="button" tabindex="-1" data-k="${k}"><span class="music__n">${String(k + 1).padStart(2, '0')}</span><span class="music__s"><b>${s[1]}</b><small>${s[2]}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>`).join('');
   wrap.append(list);
   const touch = !matchMedia('(hover:hover)').matches;
   const setOpen = v => wrap.classList.toggle('is-open', v);
@@ -261,6 +261,14 @@
     if (k === M.i && M.on) M.pause(); else M.pick(k); if (touch) setTimeout(() => setOpen(false), 450); });
   document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) setOpen(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  /* keyboard: the songs stay out of the Tab order. Arrow Down on the pill opens the list; arrows move, Escape returns */
+  const items = () => [...list.querySelectorAll('[data-k]')];
+  btn.setAttribute('aria-keyshortcuts', 'ArrowDown');
+  btn.addEventListener('keydown', e => { if (e.key !== 'ArrowDown') return; e.preventDefault(); setOpen(true); (items()[M.i] || items()[0]).focus(); });
+  list.addEventListener('keydown', e => { const a = items(), i = a.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); a[(i + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length].focus(); }
+    else if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) setOpen(false); });
 
   /* label swap: old text slides up and out, new text rises in */
   const say = txt => { if (lab.textContent === txt) return;

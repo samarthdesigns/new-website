@@ -96,3 +96,9 @@
   .strip__end{flex:1}.strip__cta{flex:1;padding:0 12px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.story,.strip__intro,.strip__say{transition:none}.strip__cap.is-in .strip__w,.strip__chap.is-in{animation:none}.strip__cap,.strip__chap{transition:none}}
+.story__acts{display:flex;align-items:center;gap:10px;flex:none}
+.story__snd{appearance:none;width:43px;height:43px;border:1px solid var(--line,#d1d1d1);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink,#141414);transition:background .4s,color .4s}
+.story__snd svg{width:20px;height:20px}
+.story__snd .x{display:none}.story__snd.is-off .x{display:block}.story__snd.is-off .w{display:none}
+.story__snd:hover{background:var(--forest);color:#fff}
+.story__snd:focus-visible{outline:2px solid var(--forest);outline-offset:3px}

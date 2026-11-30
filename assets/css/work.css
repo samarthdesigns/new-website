@@ -25,3 +25,14 @@
 .pg-work .wcol{gap:120px}
 @media (max-width:1100px){.pg-work .wgrid--3 .wcol{flex-basis:calc(50% - 48px)}}
 @media (max-width:700px){.pg-work .wcol{gap:84px}.pg-work .wgrid{row-gap:84px}}
+/* Below desktop the columns stop being columns: cards flow in reading order (NDA first, then 01, 02, 03…). */
+@media (max-width:1100px){
+  .wgrid--3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:72px}
+  .wgrid--3 .wcol,.wgrid--2 .wcol{display:contents}
+  .wgrid article{order:var(--o,0)}
+  .pg-work .wgrid--3{row-gap:120px}
+}
+@media (max-width:700px){
+  .wgrid--3{display:flex;flex-direction:column}
+  .wgrid{row-gap:54px}.pg-work .wgrid{row-gap:84px}
+}

@@ -12,7 +12,7 @@
   const safe = (u) => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(String(u)) ? u : '#';
 
   const face = (it, tag, cls) => `<${tag} class="wcard ${cls}" data-cursor-pill="Open" data-go="${safe(it.href)}">
-  <a class="wcard__frame" href="${safe(it.href)}" aria-label="${esc(it.title)}"><span class="wcard__img"><img alt="" src="${safe(it.cover)}"></span></a>
+  <a class="wcard__frame" href="${safe(it.href)}" aria-label="${esc(it.title)}"><span class="wcard__img">${it.video ? `<video class="cvid" muted loop playsinline preload="none" poster="${safe(it.cover)}" data-src="${safe(it.video)}" aria-hidden="true"></video>` : `<img alt="" src="${safe(it.cover)}">`}</span></a>
   <div class="wcard__cap">
     <span class="wcard__no">${esc(it.no)}</span>
     <h3 class="wcard__t"><a href="${safe(it.href)}">${esc(it.title)}</a></h3>
@@ -20,7 +20,18 @@
     <div class="chips">${(it.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
     <a class="wcard__open" href="${safe(it.href)}">Open <span aria-hidden="true">&#8599;</span></a>
   </div></${tag}>`;
-  const wire = (el) => el.addEventListener('click', (e) => { if (!e.target.closest('a')) location.href = el.dataset.go; });
+  /* Cover reel, same behaviour as the public cards: poster first, video loads on hover (desktop) or when on screen (touch). */
+  const reel = (el) => {
+    const v = el.querySelector('video[data-src]'); if (!v || RM) return;
+    const load = () => { if (v.dataset.on) return; v.dataset.on = 1; const b = v.dataset.src;
+      v.innerHTML = `<source src="${b}.webm" type="video/webm"><source src="${b}.mp4" type="video/mp4">`; v.load(); };
+    const play = () => { load(); v.play().catch(() => {}); }, stop = () => { v.pause(); if (v.readyState) v.currentTime = 0; };
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      el.addEventListener('mouseenter', play); el.addEventListener('mouseleave', stop);
+      el.addEventListener('focusin', play); el.addEventListener('focusout', stop);
+    } else new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? play() : v.pause()), {threshold: .6}).observe(v);
+  };
+  const wire = (el) => { reel(el); el.addEventListener('click', (e) => { if (!e.target.closest('a')) location.href = el.dataset.go; }); };
 
   /* Cards in reading order (row by row across the columns), then dealt back out the same way. */
   function relayout(extra){

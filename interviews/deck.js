@@ -6,6 +6,7 @@
   // /interviews/public: view-only. Loads the sanitised deck.json (no hidden slides, no notes); nothing here can edit or publish.
   const PUB = document.documentElement.dataset.mode === 'public';
   const keys = new Map();
+  const nda = new Set(); // ids of NDA case studies, loaded from the gated server folder and never saved into the deck
   let pw = null, data = null, player = null, loadedSha = null, editing = false, dirty = false;
 
   const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -57,6 +58,34 @@
     loadedSha = (r.headers.get('etag') || '').replace(/"/g, '');
     pw = pass;
     sessionStorage.setItem(KEY, pass);
+    await loadNda().catch(() => {});
+  }
+  /* NDA case studies live only in the gated /nda folder (served to this login, never public). They are added to the
+     decks in memory after unlock and stripped again before anything is encrypted, saved or made public. */
+  const NDA_PATH = /^\/nda\/[A-Za-z0-9._\/-]+$/;
+  async function loadNda() {
+    const r = await fetch('/api/nda/list', { credentials: 'same-origin', cache: 'no-store' });
+    if (!r.ok) return;
+    for (const it of (await r.json()).items || []) {
+      if (!NDA_PATH.test(it.section || '') || !/\.json$/.test(it.section)) continue;
+      const j = await fetch(it.section, { credentials: 'same-origin', cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null);
+      const cs = j?.caseStudy, sec = j?.section;
+      if (!cs?.id || !sec?.slides || data.caseStudies[cs.id]) continue;
+      nda.add(cs.id);
+      data.caseStudies[cs.id] = { ...cs, nda: true };
+      const add = secs => { if (secs.some(x => x.owner === cs.id)) return; const k = secs.findIndex(x => x.owner === 'close'); secs.splice(k < 0 ? secs.length : k, 0, { ...clone(sec), nda: true }); };
+      add(data.sections);
+      data.decks.forEach(d => { if (d.sections) add(d.sections); if (!d.caseStudies.includes(cs.id)) d.caseStudies.push(cs.id); });
+      for (const u of j.assets?.css || []) if (NDA_PATH.test(u.split('?')[0])) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: u }));
+      for (const u of j.assets?.js || []) if (NDA_PATH.test(u.split('?')[0])) document.head.append(Object.assign(document.createElement('script'), { src: u }));
+    }
+  }
+  function stripNda(d) {
+    const c = clone(d), keep = secs => secs.filter(x => !x.nda && !nda.has(x.owner)).map(x => ({ ...x, slides: x.slides.filter(o => !o.nda) }));
+    nda.forEach(id => { delete c.caseStudies[id]; });
+    c.sections = keep(c.sections);
+    c.decks.forEach(k => { k.caseStudies = k.caseStudies.filter(id => !nda.has(id)); if (k.sections) k.sections = keep(k.sections); });
+    return c;
   }
   function gate() {
     const f = app.querySelector('.gate__f');
@@ -127,7 +156,7 @@
     app.innerHTML = `<div class="page">${top()}
       <section class="head"><h1 class="disp">Interview decks</h1><p>${PUB ? 'View only. Open any case study under All, or a company deck.' : 'All holds the main decks. A new company deck starts as a copy of them, so edits there stay with that company.'}</p></section>
       <h2 class="grp k">All</h2>
-      <ol class="rows">${baseDecks().map((d, i) => `<li class="row" tabindex="0" data-deck="${d.id}" data-to="${d.id}/play/${d.only.join(',')}/1">
+      <ol class="rows">${baseDecks().filter(d => !nda.has(d.only[0])).map((d, i) => `<li class="row" tabindex="0" data-deck="${d.id}" data-to="${d.id}/play/${d.only.join(',')}/1">
         <span class="row__n">${pad(i + 1)}</span><span class="row__t">${d.company}</span>
         <span class="k">${d.only[0] === 'intro' ? 'Intro and thank-you' : data.caseStudies[d.only[0]].name}</span><span class="k">${countIn(data.sections, d.only)} slides</span><span class="row__go">Open →</span></li>`).join('')}</ol>
       ${PUB ? '' : '<div data-nda hidden><h2 class="grp k">Under NDA</h2><ol class="rows"></ol></div>'}
@@ -140,11 +169,11 @@
     bindTop();
     /* NDA decks live on the server, outside this deck file; the /interviews login opens them. */
     if (!PUB) fetch('/api/nda/list', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
-      const box = app.querySelector('[data-nda]'), items = (j?.items || []).filter(it => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(it.deck || ''));
+      const box = app.querySelector('[data-nda]'), items = (j?.items || []).filter(it => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(it.deck || '') || (it.id && nda.has(it.id)));
       if (!box || !items.length) return;
       const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      box.querySelector('ol').innerHTML = items.map((it, i) => `<li class="row" tabindex="0" data-href="${it.deck}"><span class="row__n">${pad(i + 1)}</span><span class="row__t">${esc(it.title)}</span><span class="k">NDA case study</span><span class="k">${esc(it.slides || '')}</span><span class="row__go">Open →</span></li>`).join('');
-      box.querySelectorAll('[data-href]').forEach(r => { const go = () => { location.href = r.dataset.href; }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+      box.querySelector('ol').innerHTML = items.map((it, i) => `<li class="row" tabindex="0" ${it.id && nda.has(it.id) ? `data-to="all-${it.id}"` : `data-href="${it.deck}"`}><span class="row__n">${pad(i + 1)}</span><span class="row__t">${esc(it.title)}</span><span class="k">NDA case study</span><span class="k">${it.id && nda.has(it.id) ? countIn(data.sections, [it.id]) + ' slides' : esc(it.slides || '')}</span><span class="row__go">Open →</span></li>`).join('');
+      box.querySelectorAll('[data-href],[data-to]').forEach(r => { const go = () => { if (r.dataset.to) location.hash = '#/' + r.dataset.to; else location.href = r.dataset.href; }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
       box.hidden = false;
     }).catch(() => {});
     app.querySelectorAll('[data-deck]').forEach(r => {
@@ -170,7 +199,7 @@
   const ownerPos = (deck, id) => secsOf(deck).findIndex(s => s.owner === id);
   function picker(deck) {
     document.title = deck.company + ' · ' + data.owner;
-    const sel = picks[deck.id] ||= [...deck.caseStudies];
+    const sel = picks[deck.id] ||= deck.caseStudies.filter(id => !nda.has(id));
     app.innerHTML = `<div class="page">${top('', deck)}
       <section class="head"><div><a class="back" href="#/">← All decks</a><h1 class="disp" style="margin-top:18px">${deck.company}</h1></div>
         <p>Pick one or more case studies. They sit between the intro and the thank-you.${PUB ? '' : ' Arrange slides and sections once the deck is open.'}</p></section>
@@ -450,7 +479,7 @@
   }
   const imgExt = u => u[0] === 0x89 ? 'png' : u[0] === 0xff ? 'jpg' : u[0] === 0x47 ? 'gif' : u[0] === 0x3c ? 'svg' : 'webp';
   async function syncPublic() {
-    let json = publicJson(data);
+    let json = publicJson(stripNda(data));
     const imgs = new Map();
     for (const p of new Set((json.match(/enc:\/[^"\\]+/g) || []).map(x => x.slice(4)))) {
       const bytes = new Uint8Array(await fetch(await encImg(p)).then(r => r.arrayBuffer()));
@@ -824,7 +853,7 @@
         for (const [name, bytes] of newBins) { say('Uploading image…'); await put(`/api/interviews/locked/${name}`, bytes); }
         newBins.clear();
         say('Encrypting…');
-        const bin = await encrypt(new TextEncoder().encode(JSON.stringify(data)));
+        const bin = await encrypt(new TextEncoder().encode(JSON.stringify(stripNda(data))));
         say('Saving…');
         loadedSha = (await put('/api/interviews/deck', bin, { 'if-match': loadedSha })).etag;
         say('Updating the public view…');

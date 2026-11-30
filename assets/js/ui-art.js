@@ -401,6 +401,9 @@
     };
   };
 
+  /* Lets a separately loaded file (e.g. a gated case study) register its own demos with the same engine. */
+  window.UA = { def: function (n, f) { W[n] = f; scan(); }, h: h, $: $, $$: $$, I: I };
+
   function scan(n) { var r = n || document; if (r.querySelectorAll) $$(r, '[data-ua]').forEach(setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(); }); else scan();
   new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches('[data-ua]')) setup(n); scan(n); } }); }); })

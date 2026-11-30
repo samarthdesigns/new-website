@@ -30,7 +30,9 @@
     flat.splice(flat.indexOf(card) + 1, 0, ...extra);
     const before = new Map(flat.filter((el) => el.isConnected).map((el) => [el, el.getBoundingClientRect()]));
     const from = card.getBoundingClientRect();
-    flat.forEach((el, i) => cols[i % cols.length].appendChild(el));
+    /* Phone: the columns stack, so dealing across them would push NDA projects far down. Keep them right under the card. */
+    const stacked = cols.length < 2 || cols[1].getBoundingClientRect().top >= cols[0].getBoundingClientRect().bottom - 1;
+    if (stacked) card.after(...extra); else flat.forEach((el, i) => cols[i % cols.length].appendChild(el));
     if (window.ScrollTrigger) ScrollTrigger.refresh();
     if (RM || !window.gsap) return;
     flat.forEach((el) => {

@@ -1,0 +1,30 @@
+/* NDA card on the Work page. The card is a decoy layout, blurred: no client content is public. */
+.wcard--nda .wcard__img{background:var(--tile)}
+.nda-fake{position:absolute;inset:0;display:grid;grid-template-columns:18% 1fr;gap:4%;padding:6%;filter:blur(9px);transform:scale(1.08)}
+.nda-fake i{display:block;border-radius:6px;background:#fff}
+.nda-fake .s{background:#2b3d26;opacity:.75}
+.nda-fake .m{display:grid;grid-template-rows:18% 30% 1fr;gap:6%}
+.nda-fake .r{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.nda-fake .r i{background:#f2d9de}
+.nda-lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;color:var(--ink)}
+.nda-lock svg{width:30px;height:30px}
+.nda-lock b{font:400 italic 30px/1.1 var(--serif)}
+.nda-lock span{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wcard--nda{cursor:pointer}
+.wcard--nda .wcard__frame{width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.nda-dlg{border:1px solid var(--line);border-radius:0;padding:32px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+.nda-dlg::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(4px)}
+.nda-dlg h2{margin:0 0 6px;font:400 italic 32px/1.15 var(--serif)}
+.nda-dlg p{margin:0 0 18px;color:var(--muted)}
+.nda-dlg label{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.nda-dlg input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);background:#fff;font:500 15px var(--sans);color:var(--ink)}
+.nda-dlg input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.nda-dlg .err{min-height:20px;margin:8px 0 0;color:#a8475b;font-size:13px}
+.nda-dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.nda-dlg button{height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 13px var(--sans);cursor:pointer}
+.nda-dlg button[value=cancel]{background:transparent;color:var(--ink);border-color:var(--line)}
+.nda-dlg button:disabled{opacity:.5;cursor:wait}
+.nda-list .wcard{opacity:1}
+.nda-out{margin-top:18px;text-align:center}
+.nda-out button{border:0;background:none;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:underline;cursor:pointer}
+.nda-list .wcard__img img{object-fit:contain;object-position:center;background:var(--tile)}

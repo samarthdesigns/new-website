@@ -130,6 +130,7 @@
       <ol class="rows">${baseDecks().map((d, i) => `<li class="row" tabindex="0" data-deck="${d.id}" data-to="${d.id}/play/${d.only.join(',')}/1">
         <span class="row__n">${pad(i + 1)}</span><span class="row__t">${d.company}</span>
         <span class="k">${d.only[0] === 'intro' ? 'Intro and thank-you' : data.caseStudies[d.only[0]].name}</span><span class="k">${countIn(data.sections, d.only)} slides</span><span class="row__go">Open →</span></li>`).join('')}</ol>
+      ${PUB ? '' : '<div data-nda hidden><h2 class="grp k">Under NDA</h2><ol class="rows"></ol></div>'}
       <h2 class="grp k">By company</h2>
       <ol class="rows">${data.decks.map((d, i) => `<li class="row" tabindex="0" data-deck="${d.id}">
         <span class="row__n">${pad(i + 1)}</span><span class="row__t">${d.company}</span>
@@ -137,6 +138,15 @@
       ${PUB ? '' : '<button class="pill grp__new" data-new>+ New company deck</button>'}
       ${PUB ? '' : '<p class="foot">Private and unlisted. Please don’t share the link without asking.</p>'}</div>`;
     bindTop();
+    /* NDA decks live on the server, outside this deck file; the /interviews login opens them. */
+    if (!PUB) fetch('/api/nda/list', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+      const box = app.querySelector('[data-nda]'), items = (j?.items || []).filter(it => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(it.deck || ''));
+      if (!box || !items.length) return;
+      const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      box.querySelector('ol').innerHTML = items.map((it, i) => `<li class="row" tabindex="0" data-href="${it.deck}"><span class="row__n">${pad(i + 1)}</span><span class="row__t">${esc(it.title)}</span><span class="k">NDA case study</span><span class="k">${esc(it.slides || '')}</span><span class="row__go">Open →</span></li>`).join('');
+      box.querySelectorAll('[data-href]').forEach(r => { const go = () => { location.href = r.dataset.href; }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+      box.hidden = false;
+    }).catch(() => {});
     app.querySelectorAll('[data-deck]').forEach(r => {
       const open = () => go('#/' + (r.dataset.to || r.dataset.deck));
       r.addEventListener('click', open);

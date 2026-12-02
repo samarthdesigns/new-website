@@ -272,6 +272,7 @@
       d.addEventListener('click', () => { seek(b.t0 - .01); }); segs.appendChild(d); });
 
     /* drawing kit, in world pixels */
+    let fdt = 0, popN = 0; const sfxQ = [];
     const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(q(x) - cam, q(y), q(w), q(h)); };
     const g = {
       INK, PAPER, GREY, MID, BG, at, cl, ease, lerp, hash, dark, get G() { return G; }, get W() { return W; }, accent: sc.accent || INK, R,
@@ -308,7 +309,11 @@
       sticky(x, y, c = '#fdd76b') { R(x, y, 6, 6, c); R(x + 1, y + 2, 4, 1, 'rgba(0,0,0,.16)'); R(x + 1, y + 4, 3, 1, 'rgba(0,0,0,.16)'); },
       lines(x, y, w, n, c = GREY, gap = 3) { for (let i = 0; i < n; i++) R(x, y + i * gap, i % 3 === 2 ? w * .6 : w, 1, c); },
       bars(x, y, w, n, c = GREY) { g.lines(x, y, w, n, c); },
-      pop: (t, a, d = .25) => cl((t - a) / d),
+      /* elements: pop fades one in from chapter time a; gone fades one out. While playing, each crossing queues a sound
+         (kind: card, tick, stamp, alert, good, type, whoosh). A tag drawn the same frame sets the kind from its colour. */
+      pop: (t, a, d = .25, kind) => { if (fdt > 0 && t >= a && t - fdt < a) sfxQ.push({a, kind, out: false}); return cl((t - a) / d); },
+      gone: (t, a, d = .25, kind) => { if (fdt > 0 && t >= a && t - fdt < a) sfxQ.push({a, kind: kind || 'out', out: true}); return 1 - cl((t - a) / d); },
+      sfx(fill) { const o = sfxQ[sfxQ.length - 1]; if (o && !o.kind && !o.out) o.kind = fill === '#d0402f' ? 'alert' : fill === '#2e9e5b' ? 'good' : 'tag'; },
       night(k) { if (k > 0) { ctx.fillStyle = `rgba(22,26,48,${.5 * k})`; ctx.fillRect(0, 0, W, H); } },
       flash(k) { if (k > 0) { ctx.fillStyle = `rgba(255,255,255,${k})`; ctx.fillRect(0, 0, W, H); } },
       heart: (x, y, a = 1) => g.img(HEART, x, y, false, a), note: (x, y, a, n = 0) => g.img(NOTES[n % 2], x, y, false, a),
@@ -338,7 +343,7 @@
       buf.width = W * Q; buf.height = H * Q; ctx.setTransform(Q, 0, 0, Q, 0, 0); cv.width = W * S; cv.height = H * S; cv.style.width = (W * S / dpr) + 'px'; cv.style.height = (H * S / dpr) + 'px';
       out.imageSmoothingEnabled = false; }
 
-    let clock = 0, playing = false, curBeat = -1, ended = false;
+    let clock = 0, playing = false, curBeat = -1, ended = false, lastK = '';
     function render() {
       if (!stage.isConnected || buf.width < 2) return;
       const t = clock, s = segAt(t), hx = heroX(t); cam = q(camC(t) - W / 2);
@@ -372,11 +377,15 @@
       if (mode === 'sip' && wk > .44 && wk < .62) { const a = (t * 3) % 1; g.px(me.hand[0] + 4, me.hand[1] - 9 - a * 3, 'rgba(140,200,220,.8)'); }
       if (s.k === 'fin' && fin.fx) { fin.fx(t - finT0, g, me, hx); playing && meta.sound && meta.sound.sparkle(); }
       if (s.k === 'act' && beats[s.i].fx) beats[s.i].fx(bt, g, me, beats[s.i].X);
+      if (sfxQ.length && meta.sound) { const seen = new Set(); sfxQ.forEach(o => { const key = o.a + (o.out ? 'o' : 'i'); if (seen.has(key)) return; seen.add(key); meta.sound.el(o.kind || 'card', popN++, o.out); }); }
+      sfxQ.length = 0;
+      if (fdt > 0 && meta.sound && lastK === 'act' && s.k === 'walk') meta.sound.whoosh();
+      lastK = s.k;
       out.drawImage(buf, 0, 0, W * Q, H * Q, 0, 0, W * S, H * S);
       statLayer();
       bubble(said.map(o => o && (o.who === 'me' ? {...o, x: me.head[0] + 1, y: me.head[1] - 2} : {...o, x: beats[s.i].X + o.x, y: G + o.y})));
       const bi = Math.min(beats.length - 1, s.i);
-      if (bi !== curBeat) { if (playing && meta.sound && curBeat >= 0 && bi > curBeat) meta.sound.beat(bi); curBeat = bi; 
+      if (bi !== curBeat) { if (playing && meta.sound && curBeat >= 0 && bi > curBeat) meta.sound.beat(bi); curBeat = bi; popN = 0; 
         let em = false; capEl.innerHTML = beats[bi].c.split(/\s+/).map((w, j) => { const st = w.startsWith('*'), en = /\*[.,!?:;’']*$/.test(w); if (st) em = true; const on = em || /\d/.test(w); if (en) em = false;
           w = w.replace(/\*/g, ''); return `<span class="strip__w${on ? ' is-em' : ''}" style="--i:${j}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`; }).join(' '); kEl.textContent = beats[bi].k || ''; nEl.innerHTML = '<b>' + String(bi + 1).padStart(2, '0') + '</b> / ' + String(beats.length).padStart(2, '0'); capEl.style.removeProperty('--capf'); const lw = capEl.lastElementChild; for (let f = parseFloat(getComputedStyle(capEl).fontSize), n = 0; lw && lw.offsetTop + lw.offsetHeight > capEl.clientHeight + 2 && n < 14; n++) capEl.style.setProperty('--capf', (f -= 2) + 'px');
         [capEl, kEl.parentNode].forEach(e => { e.classList.remove('is-in'); void e.offsetWidth; e.classList.add('is-in'); });
@@ -400,6 +409,7 @@
     new ResizeObserver(() => { resize(); render(); }).observe(stage);
     let last = 0, raf = 0;
     const loop = now => { const dt = cl((now - last) / 1000, 0, .05); last = now;
+      fdt = playing ? dt : 0;
       if (playing) { clock += dt; if (clock >= TOTAL) { clock = TOTAL; setPlay(false); ended = true; meta.sound && meta.sound.end(); end.hidden = false; root.classList.add('is-ended'); } } render(); raf = requestAnimationFrame(loop); };
     resize();
     return {
@@ -423,7 +433,7 @@
 
   /* ---------- sound: small original game-like effects, made live with WebAudio (no samples, no background music).
      Soft square and triangle voices on a C major pentatonic, a lowpass and a short echo keep them calm.
-     open: rising jingle · chapter: coin-like chime · bubble in/out: soft blip up/down · stat: power-up run ·
+     open: rising jingle · chapter: coin-like chime · each element in: a blip that climbs as the chapter builds (tags, alerts, stamps, ticks have their own) · chapter out: whoosh · bubble in/out: soft blip up/down · stat: power-up run ·
      play/pause: tiny up/down tick · finale sparkle · end: short cadence · close: two falling notes. */
   const SND = (() => {
     const KEY = 'sn-strip-sound'; let ac = null, bus = null, on = true, opened = 0; const last = {};
@@ -438,6 +448,13 @@
       o.type = type; o.frequency.setValueAtTime(hz(m), t); if (glide) o.frequency.exponentialRampToValueAtTime(hz(m + glide), t + d * .7);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0008, t + d);
       o.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .05); };
+    /* filtered noise burst, swept from f0 to f1: whooshes and stamp clicks */
+    let nb = null;
+    const noise = (t, d, f0, v, f1) => { if (!nb) { nb = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate); const c = nb.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; }
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + d);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .3); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+      s.connect(f); f.connect(g); g.connect(bus); s.start(t); s.stop(t + d + .05); };
     /* play a sound only when on, set up, and not fired in the last gap seconds (bubbles can come in bursts) */
     const go = (k, gap, fn) => { if (!on || !ac || ac.state !== 'running') return; const now = ac.currentTime; if (last[k] && now - last[k] < gap) return; last[k] = now; fn(now + .02); };
     const api = {
@@ -453,6 +470,19 @@
       play(v) { if (performance.now() - opened < 900) return; go('play', .1, t => tone(v ? 67 : 72, t, .09, 'triangle', .06, v ? 5 : -5)); },
       step(d) { go('step', .1, t => tone(d > 0 ? 76 : 72, t, .07, 'triangle', .045, d > 0 ? 3 : -3)); },
       end() { go('end', 1, t => { [67, 72, 76, 79].forEach((m, i) => tone(m, t + i * .12, .34, 'square', .028)); tone(84, t + .5, 1.2, 'triangle', .07); tone(48, t + .5, 1.2, 'triangle', .06); }); },
+      /* elements coming in rise up the pentatonic as a chapter builds; going out falls */
+      el(kind, n, out) { const PT = [72, 74, 76, 79, 81, 84, 86, 88], m = PT[Math.min(n, PT.length - 1)];
+        go('el' + (out ? 'o' : 'i'), .07, t => {
+          if (out || kind === 'out') { tone(m - 5, t, .1, 'triangle', .04, -7); return; }
+          if (kind === 'tick') { tone(m + 12, t, .04, 'square', .018); return; }
+          if (kind === 'type') { for (let i = 0; i < 4; i++) tone(96 + (i % 2) * 3, t + i * .045, .025, 'square', .012); return; }
+          if (kind === 'stamp') { tone(43, t, .16, 'triangle', .11, -6); noise(t, .06, 1800, .05); return; }
+          if (kind === 'alert') { tone(70, t, .09, 'square', .024); tone(66, t + .1, .16, 'square', .024); return; }
+          if (kind === 'good') { tone(m, t, .08, 'triangle', .05); tone(m + 7, t + .07, .2, 'triangle', .05); return; }
+          if (kind === 'whoosh') { noise(t, .28, 900, .05, 3200); return; }
+          if (kind === 'tag') { tone(m, t, .07, 'square', .02); tone(m + 5, t + .05, .12, 'triangle', .04); return; }
+          tone(m, t, .1, 'triangle', .055, 2); }); },
+      whoosh() { go('whoosh', .6, t => noise(t, .35, 2600, .045, 700)); },
       close() { go('close', .5, t => { tone(76, t, .14, 'triangle', .05); tone(67, t + .09, .3, 'triangle', .045); }); },
       stop() { if (ac) setTimeout(() => ac && ac.suspend(), 500); }};
     return api;

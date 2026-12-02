@@ -21,7 +21,7 @@
   const story = (id, accent, finale, beats) => S.scene(id, {accent, finale, pets: STACK[id], beats: beats.map((b, i) => ({k: KS[i], d: 4.2, ...b}))});
 
   /* drawing helpers on top of the engine kit */
-  const tag = (g, x, y, s, fill = YEL, c = g.INK) => { const w = g.textW(String(s).toUpperCase()) + 6; g.box(x, y, w, 9, fill); g.text(s, x + 3, y + 2, c); return w; };
+  const tag = (g, x, y, s, fill = YEL, c = g.INK) => { g.sfx && g.sfx(fill); const w = g.textW(String(s).toUpperCase()) + 6; g.box(x, y, w, 9, fill); g.text(s, x + 3, y + 2, c); return w; };
   const ctag = (g, x, y, s, fill = YEL, c = g.INK) => tag(g, x - (g.textW(String(s).toUpperCase()) + 6) / 2, y, s, fill, c);
   const phone = (g, x, y, w = 22, h = 36, fill = g.PAPER) => { g.screen(x, y, w, h, '#2a2a2a'); g.R(x + 2, y + 3, w - 4, h - 6, fill); };
   const cross = (g, x, y, w, h, k = 1, c = RED) => { if (k <= 0) return; g.line(x, y, x + w * Math.min(1, k * 2), y + h * Math.min(1, k * 2), c); if (k > .5) g.line(x + w, y, x + w - w * (k - .5) * 2, y + h * (k - .5) * 2, c); };

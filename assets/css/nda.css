@@ -6,27 +6,31 @@
 .nda-back{transform:rotateY(180deg)}
 .wcard-nda.is-open .nda-inner{transform:rotateY(180deg)}
 .wcard-nda.is-open .nda-front{pointer-events:none}
-.nda-front{display:block;width:100%;margin:0;text-align:left;font:inherit;color:inherit;background:transparent}
-.nda-blur{display:block;filter:blur(8px);opacity:.85}
-.nda-blur .wcard__img{background:var(--tile)}
-.nda-fake{position:absolute;inset:0;display:grid;grid-template-columns:18% 1fr;gap:4%;padding:6%}
-.nda-fake i{display:block;border-radius:6px;background:#fff}
+.wcard-nda{width:100%}
+.nda-front{display:block;position:relative;width:100%;margin:0;padding:0;overflow:hidden;aspect-ratio:4/5;text-align:center;font:inherit;color:inherit;background:var(--tile)}
+/* Decoy: two fake app layouts, blurred. No client content is ever on the public page. */
+.nda-blur{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:6%;padding:7%;filter:blur(10px);opacity:.9;transform:scale(1.06);transition:filter .6s var(--liquid),transform .9s var(--liquid)}
+.nda-fake{display:grid;grid-template-columns:18% 1fr;gap:4%;padding:5%;background:#fff;border-radius:8px}
+.nda-fake i{display:block;border-radius:5px;background:#e9ebe6}
 .nda-fake .s{background:#2b3d26;opacity:.75}
 .nda-fake .m{display:grid;grid-template-rows:18% 30% 1fr;gap:6%}
 .nda-fake .r{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
 .nda-fake .r i{background:#f2d9de}
-.nda-fakecap i,.nda-fakecap .c i{display:block;background:var(--line);border-radius:4px}
-.nda-fakecap .n{width:34px;height:13px}
-.nda-fakecap .t{width:62%;height:26px}
-.nda-fakecap .d{width:88%;height:16px}
-.nda-fakecap .d2{width:70%;margin-top:-2px}
-.nda-fakecap .c{display:flex;gap:8px;align-self:flex-start;margin-top:4px}
-.nda-fakecap .c i{width:72px;height:28px}
-.nda-fakecap .o{width:52px;height:18px;margin-top:7px}
-.nda-lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;color:var(--ink)}
-.nda-lock svg{width:30px;height:30px}
-.nda-lock b{font:400 italic 30px/1.1 var(--serif)}
-.nda-lock span{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nda-fake--b .s{background:#1f3a5f}
+.nda-fake--b .r i{background:#d8e4f2}
+.wcard-nda:hover .nda-blur{filter:blur(7px);transform:scale(1.1)}
+.nda-lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;background:color-mix(in srgb,var(--bg) 42%,transparent);color:var(--ink)}
+.nda-lock__ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.nda-lock svg{width:24px;height:24px}
+.wcard-nda:hover .nda-lock__ic svg{animation:ndaShake .5s var(--liquid)}
+@keyframes ndaShake{25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+.nda-lock b{font:400 italic clamp(30px,3vw,40px)/1.1 var(--serif)}
+.nda-lock .nda-n{font:500 .45em/1 var(--mono);font-style:normal;letter-spacing:.06em;vertical-align:.5em;color:var(--ink)}
+.nda-sub{max-width:24ch;font-size:14px;line-height:1.4;color:var(--ink)}
+.nda-pill{display:inline-flex;align-items:center;height:38px;padding:0 18px;margin-top:4px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:transform .4s var(--liquid)}
+.wcard-nda:hover .nda-pill{transform:translateY(-2px)}
+.nda-front:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:none){.cursor-pill{display:none!important}}
 .wcard-nda .wcard__img img{object-fit:contain;object-position:center;background:var(--tile)}
 .wcard.nda-item .wcard__img img{object-fit:contain;object-position:center;background:var(--tile)}
 .nda-out{text-align:center;margin-top:calc(-1 * var(--band) + 12px);padding-bottom:var(--band-sm)}
@@ -43,4 +47,4 @@
 .nda-dlg button{height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 13px var(--sans);cursor:pointer}
 .nda-dlg button[value=cancel]{background:transparent;color:var(--ink);border-color:var(--line)}
 .nda-dlg button:disabled{opacity:.5;cursor:wait}
-@media (prefers-reduced-motion:reduce){.nda-inner{transition:none}}
+@media (prefers-reduced-motion:reduce){.nda-inner,.nda-blur{transition:none}.wcard-nda:hover .nda-lock__ic svg{animation:none}}

@@ -67,6 +67,7 @@
     const k = grp.querySelector('.kicker'), n = k && k.textContent.match(/\((\d+)\)/);
     if (n && !k.dataset.base) { k.dataset.base = n[1]; k.textContent = `(${String(+n[1] + items.length).padStart(2, '0')})`; }
     if (out) out.hidden = false;
+    const pill = document.querySelector('.cursor-pill'); if (pill && window.gsap) gsap.to(pill, {autoAlpha: 0, scale: .6, duration: .3});
   }
   async function load(animate){
     try { const r = await fetch('/api/nda/list', {credentials: 'same-origin', cache: 'no-store'}); if (r.ok) { reveal((await r.json()).items || [], animate); return true; } } catch {}

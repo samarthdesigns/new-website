@@ -589,6 +589,7 @@ button{font:inherit;color:inherit}
   .player.is-narrow .pizza svg{width:100%;height:auto}
   .player.is-narrow .roles__r{margin-left:0!important;grid-template-columns:1fr}
   .player.is-narrow .stats b,.player.is-narrow .res2 b{font-size:52px}
+  .player.is-narrow .t-split .stats div{grid-template-columns:1fr;gap:8px;padding:20px 0}
   .seg button{padding:0 9px;font-size:12px}.tsw__n{display:none}
   .player.is-narrow .slide{padding-top:64px}
   .chrome{grid-template-columns:auto 1fr auto}.chrome__l span{display:none}.prog{width:100%}

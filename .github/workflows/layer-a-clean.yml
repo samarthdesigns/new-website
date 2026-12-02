@@ -1,0 +1,44 @@
+name: Layer A text clean
+
+# Runs on every push to main. If any site copy contains invisible Unicode
+# (zero-width, bidi overrides, tag chars), it commits the cleaned files back
+# and asks GitHub Pages to rebuild. No-op when the site is already clean.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: layer-a-clean
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clean site copy
+        run: bash .github/layer-a/clean-site.sh
+
+      - name: Commit cleaned files and rebuild Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "Site copy already clean."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Layer A clean: strip invisible Unicode [auto]"
+          git push
+          # Pushes made with GITHUB_TOKEN may not start a Pages build, so request one.
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || \
+            echo "::warning::Pages rebuild request failed; next push will deploy the cleaned files."

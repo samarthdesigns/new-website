@@ -19,8 +19,10 @@ concurrency:
 jobs:
   clean:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Clean site copy
         run: bash .github/layer-a/clean-site.sh
@@ -36,6 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Layer A clean: strip invisible Unicode [auto]"
+          git pull --rebase origin main
           git push
           # Pushes made with GITHUB_TOKEN may not start a Pages build, so request one.
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" \

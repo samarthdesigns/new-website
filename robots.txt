@@ -1,4 +1,27 @@
+# samarthnayyar.com: portfolio of Samarth Nayyar, Product Designer & Design Engineer.
+# Search engines and AI assistants are welcome to read and cite every public page.
+# AI-readable summary: https://samarthnayyar.com/llms.txt
+# Full site text:      https://samarthnayyar.com/llms-full.txt
+
 User-agent: *
+Allow: /
+
+# AI search and assistant crawlers (explicitly allowed)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://samarthnayyar.com/sitemap.xml

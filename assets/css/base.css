@@ -244,3 +244,5 @@ html.sn-framed,html.sn-framed body{overflow:hidden}
 /* cover reels: poster stays painted underneath; video fades in only once frames play (no flash on touch) */
 video[data-cover]{opacity:1;transition:opacity .35s ease}
 video[data-cover].is-loading{opacity:0}
+.footer__links{display:flex;gap:24px}
+@media (max-width:640px){.footer__meta{flex-wrap:wrap;gap:16px;justify-content:center}.footer__links{order:-1;width:100%;justify-content:center}}

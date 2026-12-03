@@ -1,0 +1,2382 @@
+# Samarth Nayyar: full site text
+
+> Plain-text copy of every public page on samarthnayyar.com, for AI agents and LLM tools. Generated from the live HTML on each deploy. The curated index is at https://samarthnayyar.com/llms.txt. Contact: contact@samarthnayyar.com.
+
+
+---
+
+## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
+
+URL: https://samarthnayyar.com/
+Last updated: 2026-11-30
+
+Summary: Samarth Nayyar is a product designer and design engineer in San Francisco building AI-native products and design systems. Shipped to 100M+ users at Paytm, helped close $500M+ in enterprise deals.
+
+7+ years fueled by home-brewed coffee  **3** today and too many running shoes  **1,284** km, I build things people (& designers) actually enjoy using.
+
+# Samarth Nayyar, Product Designer & Design Engineer
+
+## Featured Work
+
+### [AI Native Design System](<case-studies/ai-native-design-system.html>) AI-assisted
+
+Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.
+
+[Open ](<case-studies/ai-native-design-system.html>)
+
+(01)
+
+### [Paytm Chat](<case-studies/paytm-chat.html>)
+
+Users were leaving for Google Pay's chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.
+
+[Open ](<case-studies/paytm-chat.html>)
+
+(02)
+
+### [Paytm Insider](<case-studies/insider-vibes.html>)
+
+COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.
+
+[Open ](<case-studies/insider-vibes.html>)
+
+(03)
+
+## Fun Projects
+
+Random ideas at 2 AM, fuelled by caffeine and paid for with baggy eyes the next morning. These projects bring me joy!
+
+  * [](<fun/poptalk.html>)
+
+### [PopTalk](<fun/poptalk.html>) AI-assisted
+
+Google Meet calls as a tiny island and speaker bubbles that float over your work.
+
+[Open ](<fun/poptalk.html>)
+
+  * [](<fun/emoji-popup.html>)
+
+### [Emoji Popup](<fun/emoji-popup.html>) AI-assisted
+
+Press one key and a small card shows three emojis that fit what you just wrote.
+
+[Open ](<fun/emoji-popup.html>)
+
+  * [](<case-studies/group-alarm.html>)
+
+### [Group Alarm](<case-studies/group-alarm.html>)
+
+Five alarms, one intention: get me up. I designed alarm groups with one switch each: 1,000+ downloads.
+
+[Open ](<case-studies/group-alarm.html>)
+
+## My craft
+
+(01)
+
+### My design style
+
+I came up through code, graphics and marketing, so I sweat the pixels and the business goals together. I design for the people using it and the team building it.
+
+**100M+** people reached by products I’ve shipped
+
+(02)
+
+### Working with AI
+
+It started as ~~panic~~ “is AI taking my job?” Now it’s my fastest teammate. I set the vision, AI speeds up the making, and I build the systems that let a whole team work that way.
+
+  * **Claude Code, Claude Design, Figma Make, BMAD and Copilot** I turn a design direction into a working prototype, often the same day. Claude Code also keeps Voyage evolving.
+
+[**3/wk** proposals with Voyage, up from 3 a month ](<case-studies/ai-native-design-system.html>)
+
+## About Me
+
+I'm Samarth, a designer with 7+ years of experience who comes from a background in development and marketing. Funnily enough, my first career choice was to code, but I realized that what I cared about most in code was how people use it. So I pivoted, and what a pivot it was (Chandler, this is how you PIVOT!).  
+  
+Since then I have spent my career designing clean, simple experiences with a big focus on balancing visuals and UX. Over time I have explored the operations behind designing these experiences, and I bring expertise in design systems, both the traditional kind and AI-native ones.
+
+7+Years of Experience
+
+100M+Users Reached
+
+$500M+Enterprise Deals Supported
+
+5+Design Systems Created
+
+## Places that let me build things
+
+Current
+
+Past
+
+## Always up for a conversation about UX, design systems or AI-native tooling
+
+[Get in touch](<mailto:contact@samarthnayyar.com>) [View All Projects](<case-studies.html>) [Download Resume](<assets/Samarth-Nayyar-Resume.pdf>)
+
+---
+
+## Resume | Samarth Nayyar, Product Designer & Design Engineer
+
+URL: https://samarthnayyar.com/resume.html
+Last updated: 2026-11-30
+
+Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco with 7+ years across fintech, AI and enterprise products at Mphasis, Paytm and MakeMyTrip. Download the PDF.
+
+# Samarth Nayyar
+
+Product Designer
+
+San Francisco, CA[512-590-5817](<tel:+15125905817>)[contact@samarthnayyar.com](<mailto:contact@samarthnayyar.com>)[LinkedIn](<https://www.linkedin.com/in/samarthnayyar>)[samarthnayyar.com](<https://www.samarthnayyar.com>)
+
+[Download PDF ](<assets/Samarth-Nayyar-Resume.pdf>)
+
+## Summary
+
+Product Designer with 7+ years across fintech, AI, and enterprise products at Mphasis, Paytm, and MakeMyTrip. I built Voyage, an AI-native design system of 84,000 elements used by 5+ teams, and shipped chat payments to 100M+ users. Demos I built at Mphasis won $500M+ in deals in one year.
+
+## Experience
+
+### Product Designer, Mphasis
+
+Jul 2024 - Present
+
+Austin, TX
+
+  * Architected Voyage, an AI-friendly design system of 84,000 elements with white-label theming across 20+ client brands, built from research with 50+ designers and adopted by 5+ teams. It cut design turnaround 30%, then another 50% once it went AI-native, taking my team from 3 proposals a month to 3 a week.
+  * Directed AI-assisted prototypes in Claude Code, Dyad, and Figma for enterprise fintech workflows at leading US banks and asset managers. These demos won $500M+ in deals in one year, a sales result.
+  * Unified designers and engineers around 1 Storybook component library with documented specs, states, and patterns across 9 enterprise clients, cutting back-and-forth.
+
+### Lead Product Designer, Carolinas Psychiatric Institute
+
+Jan 2024 - May 2024
+
+Austin, TX Capstone Industrial Experience
+
+  * Led 3 designers and 2 developers, working with product managers and the business, on an AI-based digital doctor app that impacted 10,000+ medical service helpers.
+  * Established 1 design system in Figma and Storybook, scoped for current business needs and future leadership goals, with developer-ready components.
+  * Shaped the product vision and merged 4 services into 1 offering. Successful funding achieved.
+
+### Senior Product Designer, ThinkQ AI
+
+May 2023 - Jul 2023
+
+Austin, TX Summer Industrial Experience
+
+  * Pioneered the 0-1 design of an AI-ready, gamified travel product in 3 months, ending in developer-ready components.
+  * Orchestrated developers, business leaders, marketing, and visual designers (4 functions) in an agile setting around 1 design system.
+  * Cultivated brand positioning from 2 angles, product and social media, which set the visual direction.
+
+### Product Designer, Paytm
+
+Jun 2020 - Jul 2022
+
+Gurugram, India
+
+  * Drove research for Paytm Chat with 10+ current and 10+ lapsed users. Payment was the reason people opened a chat, and pay-first onboarding cut drop-off from 34% to 12% versus chat-first, a model competitors copied within 6 months.
+  * Built Paytm Chat's chat-payments primitives with 2 designers and 5 developers over 6 months, clearing legal, business, and management sign-off and shipping to 100M+ users.
+  * Spearheaded Insider Vibes, a 0-1 events platform with 3 user roles, onboarding 50,000+ paying users in month one at a 62% return rate. A test where 70% disliked QR codes on a moving background led me to same-wifi recognition and code sharing.
+  * Scaled 3 cross-platform design libraries and UI kits used by 250+ designers across 12 teams.
+
+### Product Designer, MakeMyTrip
+
+Dec 2019 - May 2020
+
+Gurugram, India Moved into a new role
+
+  * Streamlined the bus checkout flow for 82M monthly users, delivering 72% faster checkout and 34% lower drop-off while keeping cross-sell revenue by changing when it appeared.
+  * Engineered 1 universal seat-selection system that adapted to 4 bus layouts instead of one-off screens.
+  * Designed illustrated airport cab instructions and A/B tested 2 versions, picking the winner with support-call data.
+
+### Product Designer (Intern), Airtel Payments Bank
+
+May 2019 - Jul 2019
+
+Gurugram, India Internship
+
+  * Transformed a 60-feature merchant app for 1M+ non-technical users on low-power devices around the 2-3 features field research showed they used, delivering 14% faster feature discovery and lower support load.
+  * Delivered 100+ custom icons grouped by category for at-a-glance recognition without reading.
+
+### Product Designer / Web Developer, Vicara
+
+Dec 2017 - Jul 2019
+
+Remote Part time during university
+
+  * Owned 1 design system for the KAI wearable's new brand and product, plus a desktop toolkit, and coded the website in Webflow, Framer, React.js, and Node.js.
+  * Championed the Indiegogo launch, designing the page and writing the content for a campaign that raised over $100,000.
+
+## Education
+
+  * M.S., Information Systems, UX Specialization, University of Texas at Austin, Aug 2022 - May 2024 (GPA 4.0/4.0)
+  * B.Tech, Electronics and Communication Engineering, Vellore Institute of Technology, Aug 2016 - May 2020 (GPA 3.6/4.0)
+
+## Skills
+
+### Design & Research
+
+Product Design, UX Design, Design Systems, AI Product Design, Human-AI Interaction, Interaction Design, User Research, Research Synthesis, Usability Testing, Prototyping, User Flows, Enterprise UX, Fintech, Accessibility (WCAG)
+
+### Tools
+
+Figma, FigJam, Claude Code, Dyad, Storybook, ProtoPie, Rive, React.js, Sketch, Miro, JIRA, Framer
+
+---
+
+## Product Design Case Studies | Samarth Nayyar, Product Designer & Design Engineer
+
+URL: https://samarthnayyar.com/case-studies.html
+Last updated: 2026-12-02
+
+Summary: Product design case studies by Samarth Nayyar: enterprise design systems, fintech at 100M+ user scale, healthcare and consumer apps, with the research, tradeoffs and results behind each.
+
+Case Studies · (13)
+
+# Case Studies
+
+  * Real World Projects 
+  * Student Projects 
+  * Personal Projects 
+
+(08)
+
+## Real World Projects
+
+[](<case-studies/makemytrip.html>)
+
+(03)
+
+### [MakeMyTrip](<case-studies/makemytrip.html>)
+
+Bus bookings dropped at checkout. I redesigned the flow: 72% faster checkout, 34% lower drop-off.
+
+[Open ](<case-studies/makemytrip.html>)
+
+[](<case-studies/poll-police.html>)
+
+(06)
+
+### [Poll Police](<case-studies/poll-police.html>)
+
+Voters didn't know where or whether to vote. I ran field research and designed the app, deployed in 3 districts.
+
+[Open ](<case-studies/poll-police.html>)
+
+[](<case-studies/ai-native-design-system.html>)
+
+(01)
+
+### [AI Native Design System](<case-studies/ai-native-design-system.html>)
+
+Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.
+
+[Open ](<case-studies/ai-native-design-system.html>)
+
+[](<case-studies/insider-vibes.html>)
+
+(04)
+
+### [Paytm Insider](<case-studies/insider-vibes.html>)
+
+COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.
+
+[Open ](<case-studies/insider-vibes.html>)
+
+[](<case-studies/winuall.html>)
+
+(07)
+
+### [Winuall](<case-studies/winuall.html>)
+
+Coaching institutes had to go online overnight. As the only designer, I shipped 4 products for 12,000 students.
+
+[Open ](<case-studies/winuall.html>)
+
+[](<case-studies/paytm-chat.html>)
+
+(02)
+
+### [Paytm Chat](<case-studies/paytm-chat.html>)
+
+Users were leaving for Google Pay's chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.
+
+[Open ](<case-studies/paytm-chat.html>)
+
+[](<case-studies/airtel.html>)
+
+(05)
+
+### [Airtel](<case-studies/airtel.html>)
+
+60+ features on one small screen. I redesigned navigation for 1M+ merchants: 14% faster feature discovery.
+
+[Open ](<case-studies/airtel.html>)
+
+[](<case-studies/hope-house.html>)
+
+(08)
+
+### [Hope House](<case-studies/hope-house.html>)
+
+Teens had no safe place to ask about growing up. As the only designer, I built an anonymous Q&A app for an NGO.
+
+[Open ](<case-studies/hope-house.html>)
+
+## NDA Projects
+
+Enter the password you were given.
+
+Password
+
+(04)
+
+## Student Projects
+
+[](<case-studies/snapshot.html>)
+
+(09)
+
+### [Snapshot](<case-studies/snapshot.html>)
+
+Photo apps help only after the shot. I led research and design, and SUS rose from 76.25 to 82.27.
+
+[Open ](<case-studies/snapshot.html>)
+
+[](<case-studies/moneylingo.html>)
+
+(12)
+
+### [MoneyLingo](<case-studies/moneylingo.html>)
+
+Young people avoid learning about money. 12 interviews and 3 rounds of testing turned a board game into a quiz app.
+
+[Open ](<case-studies/moneylingo.html>)
+
+[](<case-studies/planteria.html>)
+
+(10)
+
+### [Planteria](<case-studies/planteria.html>)
+
+Plant care advice is scattered and contradictory. I designed the app and its own design system, tested with 8+ users.
+
+[Open ](<case-studies/planteria.html>)
+
+[](<case-studies/storewell.html>)
+
+(11)
+
+### [Storewell](<case-studies/storewell.html>)
+
+People overbuy groceries, then waste them. I shadowed shoppers, then designed and tested 5 flows with 10+ people.
+
+[Open ](<case-studies/storewell.html>)
+
+(01)
+
+## Personal Projects
+
+[](<case-studies/divergent-minds-convergent-design.html>)
+
+(13)
+
+### [Divergent Minds, Convergent Design](<case-studies/divergent-minds-convergent-design.html>)
+
+Does "faster horses" hold up? I designed and ran an 8-person study and wrote the paper.
+
+[Open ](<case-studies/divergent-minds-convergent-design.html>)
+
+---
+
+## Story | How Samarth Nayyar Became a Product Designer & Design Engineer
+
+URL: https://samarthnayyar.com/story.html
+Last updated: 2026-11-30
+
+Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the design work along the way, told as a story.
+
+# Aye good choice on the story version
+
+Who likes being normal innit? Scroll down to go through my journey in a story format.
+
+Scroll
+
+Chapter 01
+
+## Long long time ago
+
+Born in Lucknow a mischievous child moved to Gurgaon at the age of four where his interest in design was sparked… nah nah that's corny we're not going that far back.
+
+Chapter 02
+
+## Where it all started
+
+An enthusiastic Samarth Nayyar joined Vellore Institute of Technology in 2016 with his goals set straight, he wanted to be a web developer. The path was planned, to join the most reputed community for developers, Google Developers Student Club VIT . Well, that worked out but a week into the community he was asked to learn design tools to help the short-staffed design team.
+
+A few days after downloading and using the tools followed by taunts of "no design sense", he fell in love with creating experiences before developing them. He asked to be permanently shifted to the design team and focused on building skills for it.
+
+Chapter 03
+
+## Stepping into Communities
+
+### THE START
+
+Sitting in his room getting tasks for posters and social media graphics , getting feedback from seniors, and making changes to learn would be the summary for the first 6 months. Then came the flagship event where he met all the other members and made lifelong friends.
+
+Since that day he never skipped a meeting and started getting involved in projects with other developers and seniors to venture into the field of UI/UX and motion graphics. The next year was filled with tagging along seniors in projects to learn the processes.
+
+### ON PAPER "DESIGN LEAD"
+
+Soon due to the commitment of senior members and as a reward for his commitment to the design team, he informally took charge of the design team handling the learning of new members and managing the branding of the whole community.
+
+This was followed by a few UI/UX and branding projects which were led by him. Some of these projects were:
+
+[](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
+
+### [GDG VIT Vellore Organizing Team](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
+
+Branding to announce the 2017 GDSC VIT board
+
+[Open ](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
+
+[](<https://www.behance.net/gallery/62471851/Red-Alert>)
+
+### [Red A!ert](<https://www.behance.net/gallery/62471851/Red-Alert>)
+
+A UI/UX concept for an image-sharing app
+
+[Open ](<https://www.behance.net/gallery/62471851/Red-Alert>)
+
+GDG VIT Vellore Organizing Team
+
+A branding project to announce the board of GDSC VIT of 2017.
+
+[Learn More](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
+
+Red A!ert
+
+A UI/UX project for an application designed to share images.
+
+[Learn More](<https://www.behance.net/gallery/62471851/Red-Alert>)
+
+[SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
+
+Chapter 04
+
+## Working Part Time with VICARA
+
+During his second and third years in university after learning the basics of design from the community, he wanted to gain some industrial experience.
+
+He joined a startup as a part-time Motion Graphics and Product Designer, where he worked for 18 months to hone his skills in the field of design. While also learned about the marketing and business side of things to combine with various people from diverse backgrounds to launch a product called KAI, which raised $100,000+ in crowdfunding on Indiegogo.
+
+[VICARA Website](<https://vicara.co>)
+
+Chapter 05
+
+## Industrial Internship Experience
+
+### FIRST INTERNSHIP AT OFBUSINESS
+
+The first year was completed and the plan was to go industrial experience as an intern at a reputed company to see how things work in the real world with time crunch and deadlines.
+
+He joined ofbusiness in Gurgaon for a period of 2 months as a Motion Graphics and Product Designer. Helping create branding for a sub-brand and creating videos to attract investors for the next round of funding.
+
+### SECOND INTERNSHIP AT AIRTEL PAYMENTS BANK
+
+After completing two years at the university, he had more knowledge about the field of design and wanted to get experience at a company which has a clever design team with a focus on building applications.
+
+He joined Airtel Payments Bank for 2 months as a product designer helping them rebuild their merchant application.
+
+[Read about the internship experience](<case-studies/airtel.html>)
+
+Chapter 06
+
+## Growing more with the Community
+
+### BECOMING THE COMMUNITY LEAD
+
+After 2 years of being part of the Google Developers Student Club community, he was named as the new community lead. Responsible for guiding the community in a new direction.
+
+Over the next 12 months, he focused on improving the community's output in events and projects. Conducting over ten events in a year.
+
+Also working on 20+ projects in a calendar year with a few of them getting large-scale recognition due to being partnered with the University, The Local Police, The Government and NGOs. A couple of them are highlighted below:
+
+[](<case-studies/hope-house.html>)
+
+(08)
+
+### [Hope House](<case-studies/hope-house.html>)
+
+Teens had no safe place to ask about growing up. As the only designer, I built an anonymous Q&A app for an NGO.
+
+[Open ](<case-studies/hope-house.html>)
+
+[](<case-studies/poll-police.html>)
+
+(07)
+
+### [Poll Police](<case-studies/poll-police.html>)
+
+Voters didn't know where or whether to vote. I ran field research and designed the app, deployed in 3 districts.
+
+[Open ](<case-studies/poll-police.html>)
+
+Cultivating Hope: Empowering Adolescents Through 'Hope House'
+
+This case study explores the collaborative project titled "Hope House," undertaken in partnership with a NGO based in Vellore.
+
+[Learn More](<case-studies/hope-house.html>)
+
+"Election Eye" - Ensuring Secure Voting
+
+This case study delves into the collaborative project known as "Election Eye," a groundbreaking initiative conducted in partnership with the Tamil Nadu Police.
+
+[Learn More](<case-studies/poll-police.html>)
+
+[SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
+
+Chapter 07
+
+## BECOMING THE COMMUNITY LEAD
+
+A few months after becoming the lead due to the community and his contributions to the Google Student circle, he was selected as one of the top 5 performing leads out of 500+ leads over the world for the year.
+
+He was invited to attend Google I/O 2019 and visit the Google office in California. He spent 15 days in the United States sponsored by Google to learn more about communities and Google with 4 other leads.
+
+[Google I/O Trip Experience](<https://www.instagram.com/p/BzXSTznhLwo/>)
+
+Chapter 08
+
+## Working for the University
+
+After 3 years of arduous work in the community, he was selected by the university for their latest project called "VIT Hack" a large-scale international hackathon and the university wanted the performing students in the university to host it.
+
+He was selected as the Design Lead and was involved in creating a branding for the whole project from scratch while also building a design system which would be used for years to come by the university.
+
+Coming together with 8 other people who were the best in their field, they conducted a Hackathon unlike any other in the university. People from 10+ countries, 20+ speakers, multiple events, and 2 days of continuous product building.
+
+[Read more about VIT Hack](<https://medium.com/@VIT_Hack/the-dream-of-vit-hack-cc692d3ebf94>)
+
+Chapter 09
+
+## Moving into the Professional World
+
+### INTERNSHIP AT MAKEMYTRIP (GOIBIBO)
+
+While in the second last semester of undergraduate, the search for an internship during the semester started and a list of about ten companies was made to target.
+
+The aim was to get experience in a company whose design team and culture inspired him. One of those companies was MakeMyTrip and after a few interviews, he was given an opportunity to work as a Product Design Intern in the Bus and Cabs department.
+
+He worked on improving the visual identity of the cabs product and re-imagining the user flows for booking buses to make it easier for the users reducing customer failure rates.
+
+[Read more about the internship](<case-studies/makemytrip.html>)
+
+Chapter 10
+
+## Making the most out of Breaks
+
+### FREELANCE AT WINUALL
+
+During his break after his internship at MakeMyTrip, he has a short stint as a freelance Product Designer at Winuall. He was responsible for creating a contemporary design system and branding for the product, then incorporating it into their admin and student products.
+
+[Read more about the project](<case-studies/winuall.html>)
+
+Chapter 11
+
+## Successfully a Full Time Product Designer
+
+### 2 YEARS AT PAYTM AND PAYTM INSIDER
+
+After his internships, he moved into a full-time role as a Product Designer at Paytm Insider. His role here was to build design systems for the new products launched during COVID to help the company make the best out of the digital space. Read more about the projects below:
+
+[](<case-studies/paytm-chat.html>)
+
+(03)
+
+### [Paytm Chat](<case-studies/paytm-chat.html>)
+
+Users were leaving for Google Pay's chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.
+
+[Open ](<case-studies/paytm-chat.html>)
+
+[](<case-studies/insider-vibes.html>)
+
+(02)
+
+### [Paytm Insider](<case-studies/insider-vibes.html>)
+
+COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.
+
+[Open ](<case-studies/insider-vibes.html>)
+
+Paytm Chat
+
+Chat and payments in one thread, right on Paytm's homepage. Send texts, photos and money to friends, split a group bill by sliding pizza slices, and react to every payment with custom stickers, all built from scratch in one of India's most regulated spaces.
+
+[Learn More](<case-studies/paytm-chat.html>)
+
+Paytm Insider Vibes
+
+The ultimate social platform where you can build and join vibrant communities of like-minded individuals. Engage in meaningful discussions, earn experience levels, and even participate in exciting community events through polls.
+
+[Learn More](<case-studies/insider-vibes.html>)
+
+[SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
+
+Chapter 12
+
+## Time to get Education in Design
+
+4 internships, 1 full-time position, multiple freelance projects, and 2+ years of experience in designing. He decided it was time to get educated and clear the concepts about the cores of designing.
+
+He applied to a few top universities for a Master's in the field of UX Design and got selected by the University of Texas at Austin.
+
+Chapter 13
+
+## Getting Part Time Experience
+
+During his first semester and second semester he has been getting part-time experience as a Graphic Designer for a department at the university. Learning about the culture and work style of a different country while also adding Graphic Design experience to his arsenal.
+
+Chapter 14
+
+## Summer Internship at ThinkQ AI
+
+During my summer internship at ThinkQ AI in Dallas, Texas, I had the opportunity to make a significant impact on the user experience (UX) of our product. Over the course of four months, I worked remotely to implement UX flows that transformed early-stage ideas into tangible solutions.
+
+One of my key achievements was overhauling the design system, setting the stage for alpha testing with potential customers. Throughout the internship, I honed my skills in wireframing, user interface design, and tools like Figma and After Effects, while also contributing to graphic design, UX, and web design projects. It was an exciting and rewarding experience that allowed me to apply my UX design skills in a real-world context.
+
+Chapter 15
+
+## Capstone Project at Carolinas Psychiatric Institute
+
+Soon to graduate and during my final semester as University of Texas at Austin I joined Carolinas Psychiatric Institute as a Product Designer to help merge the gap between Artificial Intelligence and Medical Practitioners. Responsible for creating a design system that embodies trust with professional looks to help onboarding doctors onto the platform to build a community where medical professionals can help each other help the world around them.
+
+Chapter 16
+
+## Graduating an Experience
+
+### UNIVERSITY OF TEXAS AT AUSTIN
+
+Spending two years at UT Austin completing projects and research papers which align to my vision of UX solving daily problems. Building my expertise in design systems and growing into a designer with much more process and business understanding to his arsenal.
+
+[](<case-studies/snapshot.html>)
+
+(10)
+
+### [Snapshot](<case-studies/snapshot.html>)
+
+Real-time photo guidance while you shoot, not after. SUS up from 76 to 82
+
+[Open ](<case-studies/snapshot.html>)
+
+[](<case-studies/divergent-minds-convergent-design.html>)
+
+(13)
+
+### [Divergent Minds, Convergent Design](<case-studies/divergent-minds-convergent-design.html>)
+
+Research paper: do designers and everyday users see the same problems?
+
+[Open ](<case-studies/divergent-minds-convergent-design.html>)
+
+Snapshot
+
+A camera that coaches you while you shoot, not after. Templates, pose guidance and live feedback built from 10 interviews and a survey, lifting usability (SUS) from 76 to 82.
+
+[Learn More](<case-studies/snapshot.html>)
+
+Divergent Minds, Convergent Design
+
+A research paper testing the "faster horses" myth. Eight people across four backgrounds reviewed the same screens, showing how artistic training and industry experience shape what we notice in a design.
+
+[Learn More](<case-studies/divergent-minds-convergent-design.html>)
+
+Chapter 17
+
+## Growing in the professional work
+
+### BLINK UX
+
+Moving into the ‘corporate America’ world stepping into a role which is very different from my previous product focus roles. This brought new processes to learn and new challenges to solve; working on the systems behind designs is a big focus building design systems to help the organization ship faster AND better. Revenue is a big metric and AI is the new age; becoming a specialist in designing with AI and being the guide for the AI has been a focus!
+
+[](<case-studies/ai-native-design-system.html>)
+
+(01)
+
+### [AI Native Design System](<case-studies/ai-native-design-system.html>)
+
+Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.
+
+[Open ](<case-studies/ai-native-design-system.html>)
+
+AI Native Design System
+
+Voyage, an AI-native design system I built from zero on research with 50+ designers, now used by 5+ teams. It cut design turnaround 30%, then 50% more, and powers the demos behind $500M+ in enterprise deals.
+
+[Learn More](<case-studies/ai-native-design-system.html>)
+
+Chapter 18
+
+## What's next?
+
+The story has just started, what's next? Would you like to add to the story? Check out all the projects, case studies and extra design stuff below:
+
+## PROJECTS AND CASE STUDIES
+
+[PROJECTS](<case-studies.html>)
+
+You can also download these for offline use:
+
+[RESUME](<assets/Samarth-Nayyar-Resume.pdf>) [PORTFOLIO](<https://drive.google.com/file/d/1bBmD4FJaW9ZZ8T7O8aJsZbnHA0g7524v/view?usp=drive_link>)
+
+Want to add to the story? Reach out at [contact@samarthnayyar.com](<mailto:contact@samarthnayyar.com>)
+
+---
+
+## AI Native Design System | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/ai-native-design-system.html
+Last updated: 2026-12-02
+
+Summary: How I built Voyage, the design system behind $500M+ in supported deals, then made it AI-native with a human in the loop. My team went from 3 proposals a month to 3 a week.
+
+# AI Native Design System
+
+The Design System Behind $500M+ In Enterprise Deals
+
+A
+
+Timeline: 2024 - Current
+
+Role: Product Designer
+
+Tools: Figma · Storybook · Claude Code · Chromatic · Adobe Creative Suite
+
+Proposals from my team: 3/mo → 3/wk
+
+Design turnaround: −30%, then −50% more
+
+Deals supported in one year: $500M+
+
+Biggest deal won: $100M+
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Pre-sales demos were built in silos. Each one was so tied to one client that reusing it meant a rebuild, and no two demos looked alike.
+
+  * ### What was my role?
+
+Product Designer on the pre-sales team. I owned it end to end: the research, the system, the rollout, and later the AI versions.
+
+  * ### What decisions did I make?
+
+One parent system instead of more one-off demos, with child systems for each team. When designers moved to AI tools, I gave every component a contract and a context file, then built a flow where AI reuses first, writes down what it can't do in a gaps.md, and a human decides what gets built. The cost was months of system work on a team that sells every week.
+
+  * ### What was the outcome?
+
+My team went from 3 proposals a month to 3 a week. Turnaround fell 30%, then another 50% with the AI version. Voyage and the demos built on it supported $500M+ in deals in one year, including a $100M+ win.
+
+## The Problem
+
+I joined the pre-sales team, the group that builds demos and experiences for client proposals. The work was good, but none of it carried over to the next pitch.
+
+Every demo was built in a silo, shaped so tightly around one client that reusing it meant starting over. Nothing looked the same from one proposal to the next, and designers kept rebuilding patterns someone had already made.
+
+WHAT WE NEEDED
+
+One source of truth that could work as a product line and still fit any client or proposal.
+
+## Research
+
+I spent six months on research before the system took shape. I wanted to know where demo work hurt, what we could learn from systems that already existed, and what the brand should feel like.
+
+### Designers
+
+I interviewed 50+ designers about where demo work had hurt them over the last 10 years.
+
+### Existing systems
+
+I studied the design systems already out there. None fit as they were, so I built Voyage from scratch on what they taught me.
+
+### Brand
+
+I worked with marketing on the company's brand vision, so the system would be on-brand from its first release.
+
+The interviews kept landing in the same three places. Every pitch started from scratch. Demos were so tied to one client that reusing one meant rebuilding it. And no two demos looked like they came from the same company.
+
+WHAT IT SHOWED
+
+Different clients, same patterns, rebuilt from scratch every time. The answer was one source of truth.
+
+## Building Voyage
+
+### A system first, demos second
+
+I built an MVP, then spent six months building it out and several more months in feedback sessions with designers. Faster one-off demos would only have made more of the problem.
+
+### Level 1: one source of truth
+
+The first version was the documentation every designer built from. It starts with the brand philosophy, then goes deep on each component with usage guides and the reasoning behind every decision. It also sets direction on fonts, colors, illustration, data visualization and content.
+
+Behind it sits a central repository, kept up to date with design standards for Android, iOS, web and accessibility. Each Voyage product went on to serve 10+ clients.
+
+### One parent, many children
+
+Voyage is the parent system. Teams build child systems that add or change components for their own work, and weekly feedback sessions merge the useful changes back into Voyage. That kept teams inside the system instead of working around it.
+
+### White-label by toggle
+
+Sales kept asking for demos in the client's own look. So I added fast switching between versions and themes: white-label by default, styled per client when a deal needs it. What used to be a rebuild became a toggle.
+
+Over the following year, the company started showing products under its own name, built on Voyage.
+
+Every demo became reusable across proposals. Design turnaround dropped 30%, and the output finally looked consistent. Five or more teams adopted it.
+
+## Making it AI-native
+
+With AI, designers started building outside Figma, in Claude Code, Copilot, Claude Design and other tools. The system had to follow them there.
+
+### Level 2: docs for agents AI-assisted
+
+### Contracts
+
+Every component and every group of components got a contract: what it is for and the rules it follows.
+
+### Context files
+
+Context docs explain how to use each component. A context markdown file explains why it exists, so an agent can reason about it.
+
+### Developer versions
+
+Every component was translated into a stack-agnostic developer version, so any AI tool can build experiences that match.
+
+It helped, but AI output still drifted: screens came out looking less and less like Voyage. Documentation alone was not enough.
+
+### Level 3: Voyage AI, a process for agents AI-assisted
+
+The next version added a plugin and process contracts for every AI tool. AI builds only from existing components and writes anything it can't map into gaps.md. The screen always gets built, with the gaps marked. A designer decides which gaps are real. Only those get built, after agents check the related parent and child components. A Voyage admin approves anything joining the system, and Chromatic checks every component for accessibility, visuals and code. At each step the AI offers three options. Design turnaround fell a further 50%.
+
+## Output
+
+Screens built with Voyage across products. One of them was made with the AI flow above.
+
+## The result
+
+Deals supported in one year: $500M+
+
+Biggest deal won: $100M+
+
+Proposals from my team: 3/mo → 3/wk
+
+Teams using it: 5+
+
+My team went from 3 proposals a month to 3 a week. Designers build with AI and the output stays on Voyage, and the system keeps itself maintained through the same flow. The clients included some of the leading banks and financial firms in the US.
+
+## What I learned
+
+### Docs alone didn't stop drift. A process did.
+
+Level 2 had contracts and context files, and AI still drifted. What worked was making reuse the only path and putting every gap in front of a person.
+
+### A system has to let teams change it
+
+Child systems and weekly merges let teams change Voyage for their own work without leaving it.
+
+## AI tools
+
+### Building outside Figma
+
+In Claude Code, Claude Design, BMAD and Copilot, designers started building outside Figma. Voyage’s contracts and context files go with them, find the gaps, and write down what it takes to fill each one.
+
+### Automated checks
+
+Chromatic checks every component for accessibility, visuals and code before it joins the system.
+
+Note from Future Samarth
+
+If I started Voyage again, I’d build the gaps.md flow on day one, not after the docs. More docs felt like progress, but drift only stopped once a person reviewed every gap. Process first, docs second.
+
+---
+
+## Airtel Payments Bank Merchant App | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/airtel.html
+Last updated: 2026-12-02
+
+Summary: Simplifying a cluttered merchant app for non-tech-savvy users on low-power devices, cutting feature-discovery time by 14%.
+
+# Airtel
+
+Designing for tech with lower power
+
+Timeline: May 2019 - Jun 2019
+
+Role: Product Designer
+
+Tools: Illustrator · Adobe XD
+
+Faster Feature Discovery: 14%
+
+Merchants Served: 1M+
+
+Features Reorganized: 60+
+
+Custom Icons Created: 100+
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Airtel's merchant app put 60+ features on one home screen. It was built for desktop, but shopkeepers used it on small, low-powered Android phones between customers.
+
+  * ### What was my role?
+
+Product Designer. I worked from the research team's field data, mapped journeys, and redesigned navigation and icons.
+
+  * ### What decisions did I make?
+
+I didn't hide the less-used features. A feature used by 5% of a million merchants is still fifty thousand people. Favorites and recents sit on top, with categories as filters. I stuck to company standards, because in a money app familiarity is trust.
+
+  * ### What was the outcome?
+
+14% faster feature discovery and a measurable drop in support load, plus 100+ custom icons for merchants who speak many languages.
+
+## The Problem
+
+The merchant app had 60+ features that people used regularly. All of them were on the home screen, because nobody had decided what mattered more than anything else.
+
+Worse: it had been designed for desktop. The actual users were shopkeepers on low-powered Android phones with small screens, many with limited formal education, using this between serving customers not sitting at a desk. Dense desktop UI, tiny screens, text-heavy navigation, low reading comfort. Every constraint pointing the same way.
+
+## Research
+
+### Collaboration with Research Team
+
+Colleagues had already collected field data on how merchants used the platform. I dug into it for what was used most, what was dead weight, and whether anyone customized anything. Mostly they didn't.
+
+### Journey Mapping
+
+Do they search? Browse categories? Set favorites? Range widely or return to the same few things?
+
+### Key Learning
+
+The finding that shaped everything: most merchants use two or three features constantly and almost nothing else.
+
+## The decision
+
+The tempting move was to surface the top features and bury the rest. I didn't ; "the rest" still mattered to someone, and a feature used by 5% of a million merchants is fifty thousand people. I also stuck tightly to company design standards rather than inventing a new visual language. In an app handling people's money, familiarity is trust.
+
+## What I built
+
+### Choice vs Discovery
+
+Favorites and recently-used pinned to the top, then categories acting as filters over a running list, not folders you enter and exit. A merchant who only ever uses two things never navigates at all. Someone hunting across categories moves across categories rather than scanning all options
+
+### Iconography over text
+
+A distinct style was created for an audience that is not very education plus every merchant talks in a different language. Icons were considered universally easy to understand and 100+ custom icons were created to represent sections of the application.
+
+## The result
+
+Faster Feature Discovery: 14%
+
+With a measurable drop in support load.
+
+NOTE FROM FUTURE SAMARTH
+
+Looking back at these icons I'm worried about scalability. Would they translate to phone screens with super small zoomed-out content? I designed them at a comfortable size on a comfortable screen; which is exactly the mistake the original desktop-first app made. I should have considered talking to the design system team to understand the reasons behind such choices.
+
+---
+
+## Divergent Minds, Convergent Design: UX Research Study | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/divergent-minds-convergent-design.html
+Last updated: 2026-12-02
+
+Summary: A research study on how designers from artistic versus non-artistic backgrounds spot usability issues, based on 8 interviews across 4 backgrounds.
+
+# Divergent Minds, Convergent Design
+
+Timeline: 2024
+
+Role: UX Researcher
+
+Interviews: 8
+
+Background Groups: 4
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Henry Ford's 'faster horses' line gets used to justify not listening to users. I wanted to find out whether it actually holds up.
+
+  * ### What was my role?
+
+UX Researcher. I designed and ran the study and wrote the paper.
+
+  * ### What decisions did I make?
+
+I tested 8 people from 4 backgrounds on the same two screens, measuring how fast they found problems, how many, and what they cared about.
+
+  * ### What was the outcome?
+
+An artistic background mattered more than industry experience. Everyday users weren't blind to design, they cared about what a product gave them. The industry seems to make designers more critical, and more conformist.
+
+## A short framing
+
+Every UX practitioner has heard the Henry Ford line: "if I had asked people what they wanted, they would have said faster horses." It gets used to justify not listening to users. I wanted to find out whether it actually holds up.
+
+So I ran a study. Eight people across four backgrounds: designers, developers and PMs, artistic non-designers, non-artistic non-designers; all looking at the same two interface screens, while I measured how fast they found problems, how many they found, and what they chose to care about.
+
+The findings surprised me in places. Artistic background mattered more than industry experience. General users weren't blind to design. They simply cared about what a product gave them rather than how it looked. And the industry appears to make designers more critical and, uncomfortably, more conformist.
+
+The full paper follows, unchanged.
+
+View Full Research Paper
+
+---
+
+## Group Alarm: App Designed and Built Solo | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/group-alarm.html
+Last updated: 2026-12-02
+
+Summary: A solo-designed and built alarm app in Framer that lets one toggle disable an entire group of alarms at once. 1,000+ downloads, 20+ reviews.
+
+# Group Alarm
+
+Organized Mornings
+
+G
+
+Timeline: 2019
+
+Role: Product Designer
+
+Tools: Figma
+
+Downloads: 1,000+
+
+Reviews: 20+
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Alarm apps treat five wake-up alarms as five unrelated things, when they're really one intention: get me up for work.
+
+  * ### What was my role?
+
+Product Designer. The concept, flows and visual design.
+
+  * ### What decisions did I make?
+
+Groups were the real behavior, but single alarms were the more frequent action. So the app works like the one you know, and groups sit on top. One switch turns a whole group off, and each group gets its own color theme.
+
+  * ### What was the outcome?
+
+1,000+ downloads and 20+ reviews.
+
+## Where it came from
+
+A celebrity posted a screenshot of their alarms. A gazillion of them, no structure, one for every conceivable purpose.
+
+And I thought: why do we organize our files, our photos, our email and not this? Why not sets of alarms for different kinds of days?
+
+I have five alarms between 6:45 and 7:30 so that I'm actually up by 7:30. You probably have something similar. Every alarm app treats those five as five unrelated objects.
+
+## The Insight
+
+### Single Alarms
+
+One on, One off. Wake me at 6 tomorrow, I have a thing.
+
+### Group Alarms
+
+Schedule-driven, repeating, and almost never actually one alarm. Get me up for work. In practice: 6:45, 6:55, 7:05, 7:15, 7:30. Five alarms, one intention.
+
+Schedule-driven, repeating, and almost never actually one alarm. Get me up for work. In practice: 6:45, 6:55, 7:05, 7:15, 7:30. Five alarms, one intention.
+
+## The decision
+
+The design question was where to put the weight. Groups are the real behavior, but single alarms are the more frequent action; you add a one-off far more often than you build a new group.
+
+## What was shipped
+
+### All Alarms
+
+The app works exactly like the one you already know, and added groups as the thing on top for people who want the structure. Familiar first, innovation optional.
+
+### Group vs Single Alarms
+
+Adding a normal alarm stays as fast as it's ever been. Groups are a deliberate construct: name one ("Morning run"), see every alarm inside it, edit one or change something across all of them.
+
+And the piece that made it worth building: toggle an entire group off in one action. Not running this week? One switch. Five separate alarms could never give you that.
+
+### The Design
+
+Type and color tuned for legibility, because people scan long alarm lists rather than reading them. And each group gets its own theme; so you know which group you're in without reading its name. Visual cues doing the work that labels would otherwise have to.
+
+Setting alarms isn't a daily activity, so every screen had to be efficient rather than beautiful. Mostly.
+
+## The result
+
+Downloads: 1,000+
+
+Reviews: 20+
+
+---
+
+## Hope House: Mental Health App for an NGO | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/hope-house.html
+Last updated: 2026-12-02
+
+Summary: Designing a mental health support app for an NGO where the central decision was making anonymity the default, not an afterthought.
+
+# Hope House
+
+A safe place to ask what you can't ask
+
+H
+
+Timeline: 2019
+
+Role: Design Lead
+
+Tools: Figma
+
+Built for adolescents in an orthodox society: Teens
+
+By design, style and structure: Anonymous
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Teens in an orthodox society had no safe, credible place to ask about growing up, so they asked nobody, or the internet.
+
+  * ### What was my role?
+
+Design Lead and the only designer on a team of five developers. Identity, user flows, design system and every screen.
+
+  * ### What decisions did I make?
+
+Anonymity is the feature, not a setting. No profiles, no followers, nothing to perform for. Learning and asking live in two separate tabs, because asking takes nerve.
+
+  * ### What was the outcome?
+
+A two-tab app for the NGO: a source-backed post each day, and anonymous questions answered by verified NGO professionals. It launched to a university of 50,000+ students.
+
+## The Problem
+
+An NGO in Vellore came to us with something genuinely hard: adolescents had no secure, credible place to get information about the world they were growing up in, or about themselves.
+
+The problem wasn't scarcity; it was the opposite. Information overload, uneven credibility, and a social context where asking certain questions out loud carries real cost. In an orthodox society a teenager can't ask a parent about half of what they need to know. So they don't ask, or they ask the internet and take whatever it gives them.
+
+## My Role
+
+### Solo Designer
+
+On a team of five; everyone else was a developer. Identity, user flows, design system, all screens.
+
+## The Identity
+
+### Design Style
+
+The design system stayed deliberately plain; clean readable type, soothing simple palette, scalable to both mobile and web. It's a text-heavy product about difficult things. Restraint was the point.
+
+### The Logo
+
+We wanted warm, welcoming, and instantly recognizable. We played with a simple "H" for recognition and a house for safety, and the final mark combines them: the letter sitting inside the shape. The idea underneath: your house is your hope.
+
+## The decision
+
+The whole product turns on one choice: anonymity is the feature, not a setting.
+
+Every instinct in social product design pushes toward identity: profiles, reputation, follower counts, the things that drive engagement. All of them would have destroyed this. A teenager asking something they're afraid to ask their parents will not attach their name to it, however good the answer is.
+
+So the entire experience sits behind an anonymous cloak by default. No profile-building, no social capital, no reason to perform
+
+## What I built
+
+### Visually separate learning from asking
+
+Reading a post and asking a question are different emotional acts; one is passive and safe, the other takes nerve. Collapsing them into one feed would have made asking feel more exposed than it needed to. The design system draws a clear line, and the product has exactly two tabs.
+
+### Home
+
+A post a day, by category. Pets, relationships, sexuality, language, whatever the NGO identified as needed. Every post carries its source, so users know where information came from. A short AI summary for the gist, full article for depth. A calendar so you can reach any day's post, at your own pace.
+
+The design system stayed deliberately plain: clean readable type, soothing simple palette, scalable to both mobile and web. It's a text-heavy product about difficult things. Restraint was the point.
+
+### Doubts
+
+Browse what others have asked, filtered by category, answered by verified NGO professionals. Ask your own in one tap. The system auto-categorizes so it routes to the right person, with manual override if it guesses wrong.
+
+NOTE FROM FUTURE SAMARTH
+
+Almost every engagement pattern I knew would have made this product worse. Sometimes the job is knowing which best practices to throw out; and I'd like to say I knew that going in, but honestly the NGO knew their users better than I did and I mostly had the sense to listen.
+
+---
+
+## Paytm Insider Vibes: Virtual Events Platform | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/insider-vibes.html
+Last updated: 2026-12-02
+
+Summary: When COVID killed an events business overnight, I helped build its replacement in six months. 50,000 paying users in month one, 62% came back.
+
+# Insider Vibes
+
+0 to 50,000 paying users in one month
+
+Timeline: June 2020 - July 2021
+
+Role: Lead Designer & Design System Manager
+
+Tools: Figma · After Effects · ProtoPie · Rive · CleverTap
+
+paying users in month one: 50,000+
+
+Return rate achieved: 62%
+
+Design system from scratch: 1
+
+## TLDR
+
+  * ### What problem did I solve?
+
+COVID wiped out Insider's offline events business in about three weeks. We had six months of runway and needed a product people would pay for.
+
+  * ### What was my role?
+
+Lead Designer and Design System Manager. Research, all three user roles, every device, and the design system underneath.
+
+  * ### What decisions did I make?
+
+I built the design system plug-and-play from day one, even though it slowed the first weeks. When engineering moved from Angular to React midway, the interface barely felt it. I also gave polls a different pattern on each device: a bottom sheet on mobile, a corner box on desktop. And when 70% of testers hated pairing their phone to the TV with a QR code, we switched to same-wifi recognition plus a share code.
+
+  * ### What was the outcome?
+
+50,000+ paying users in month one, and a 62% return rate. That second number tells me the rooms were worth coming back to.
+
+## The Problem
+
+Insider's entire business was offline events. Ticketing, in-person shows, the kind of thing that requires people to be in the same room. Then COVID happened, and the business that had built the company disappeared in about three weeks.
+
+We had six months of runway and no product. Not a slow decline we could plan around, a business model that stopped existing overnight. The mandate was simple to say and hard to do: build something people would pay for, fast, with no idea yet what that something was.
+
+## Research
+
+: 1
+
+I looked at Clubhouse and Google Meet, not because they were perfect comparisons, but because between them they covered the two things I thought we needed: the intimacy of audio-first rooms and the structure of scheduled, hosted sessions. I broke the comparison into five pieces: audio versus video, exclusivity, community building, moderation, and monetization.
+
+: 2
+
+Then user interviews on how people actually attend events, and what changes about that expectation when the event is online. Before any screens, we mapped a value stream . What the product needed to do, and specifically what a user was accomplishing when they came back a second time. I took that to the business and we argued until the design value stream and the business needs actually lined up.
+
+## Understanding the users
+
+Most platforms design for the third and bolt on tooling for the first two. We designed all three properly, because a community with weak moderation isn't a community for very long.
+
+Three roles, and they needed genuinely different products inside the same product:
+
+### Admin
+
+Create rooms, manage users, oversee content, set rules.
+
+### Moderators
+
+Support admins, monitor discussions, de-escalate conflict, report upward.
+
+### Participants
+
+Participate, follow rules, build the community, personalize their profile.
+
+## Research: the TV
+
+This is one example of the many research rounds we ran on this project. Insider Vibes had to work on every platform, and our audience research showed that most people would cast events to their TV. So the goal became keeping people engaged on a screen across the room.
+
+That raised three questions: how do you chat from a TV, how do you send video reactions, and how do you keep the chat accessible on top of a live stream?
+
+### The first version: QR codes
+
+In the launched version, the TV showed the stream and your phone did the rest. You scanned a QR code on the TV to connect your phone, then used it to chat and react. We ran user tests on it, and 70% of people hated scanning a QR code over a moving background.
+
+DECISION TAKEN
+
+We dropped the QR code. If your phone and TV were on the same wifi, they recognized each other. If not, you could share a short code instead.
+
+WHAT HAPPENED
+
+People accepted it far better. The design system also gained two versions of transparency and blur, made for accessibility on TV.
+
+## The decision
+
+I built the design system plug-and-play from day one, knowing it would slow us down at the start.
+
+DECISION TAKEN
+
+The decision that mattered most wasn't a screen. It was building the design system to be genuinely flexible, plug-and-play down to fonts, colors, and components, when every instinct on a six-month runway says just ship the fastest version and fix it later.
+
+WHAT HAPPENED
+
+That slowed the first few weeks down. It also meant that when engineering rebuilt the entire stack from Angular to React midway through the project, a decision made without me and one I didn't see coming, the interface barely felt it. If I'd built rigid, one-off screens instead of a real system, that migration would have cost us weeks we didn't have.
+
+I also made a smaller call I'd defend again: the poll interaction wasn't the same component reused on every screen. Mobile got a bottom sheet, desktop got a corner box. Small difference, but it meant the feature never felt bolted on to whichever platform wasn't the primary target.
+
+## What shipped
+
+### Three roles, fully designed
+
+Admins running rooms and setting rules, Moderators keeping sessions on track, Room Joinees showing up to participate. A joining flow that told people upfront what the platform could see and hear from them, camera and mic controls front and center before anyone entered a room, not buried in settings.
+
+### Device based design
+
+An information-dense left panel that resized on interaction, giving people more room to scan detail without a second screen or a separate tab. Animated states for live polls, built in ProtoPie and Rive, appearing as an unobtrusive bottom sheet on mobile and a corner box on desktop.
+
+### Design system underneath all of it
+
+Plug-and-play from day one, translated into React components with the dev team so it could scale past the first version without a redesign.
+
+## What I still like
+
+### The expanding Panel
+
+The bottom half is information-dense and some users want to live in it. Rather than a separate view, the top half shrinks as you scroll so the bottom can breathe. Small thing. Removes a whole navigation step.
+
+### Polls
+
+A bottom sheet on mobile, an unobtrusive box in the top-right on desktop. Polls should interrupt you just enough to answer and not enough to lose your place in the conversation.
+
+## The result
+
+paying users in month one: 50,000+
+
+Return rate achieved: 62%
+
+The first number is the one that kept the company alive. The second number is the one I actually care about. Fifty thousand people trying something new during a crisis tells you the offer worked. Sixty-two percent returning tells you the room itself was worth coming back to, not just the novelty of it.
+
+NOTE FROM FUTURE SAMARTH
+
+I set up CleverTap to A/B test post-launch, and then moved teams before I ever saw the results. I don't know today which version of which screen actually won. That's a real gap in this story, not a humble-brag, an actual loose thread I'd handle differently now: I'd hand off the test with a clear owner and a date to check back, not just switch it on and walk away.
+
+I'd also push back harder, in hindsight, on being kept out of the Angular-to-React decision. It happened to work out because the system was flexible. It could just as easily not have, and I got lucky that the bet I made for a different reason (plug-and-play components) also happened to save us on a problem I didn't see coming.
+
+---
+
+## MakeMyTrip Bus Checkout Redesign | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/makemytrip.html
+Last updated: 2026-12-02
+
+Summary: Redesigning checkout for a bus booking platform serving 82M monthly users, improving speed by 72% and cutting drop-off by 34%.
+
+# MakeMyTrip
+
+Cutting checkout time 72% for 82M monthly travelers
+
+Timeline: Dec 2019 - May 2020
+
+Role: Product Designer, Buses & Cabs
+
+Tools: Sketch · After Effects · Illustrator
+
+Monthly Users: 82M+
+
+Faster Checkout: 72%
+
+Lower Drop-off: 34%
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Users were dropping off at seat selection and payment for buses, then calling support because key information never reached their screen.
+
+  * ### What was my role?
+
+Product Designer for Buses and Cabs. I started with a month-long audit, then designed search, seat selection and checkout.
+
+  * ### What decisions did I make?
+
+I didn't strip the flow down, because the review page carries cross-sell that matters to the business. I changed when information appears instead: step by step, with a live review always in view. Seat selection became one system that adapts to any bus layout.
+
+  * ### What was the outcome?
+
+72% faster checkout and 34% lower drop-off. In interviews people said they felt less lost, and support calls dropped.
+
+## The Problem
+
+Users were dropping off hard during bus seat selection and at payment. And people who did book kept coming back with questions, because key information had never made it onto their screen.
+
+## The process
+
+I spent my first month not designing anything.
+
+Instead I audited the whole buses and cabs experience, built a flowchart mapping how every part of the company connected, and put together a deck on what I thought was broken. Inconsistent design system, wasted space, visual hierarchy that had quietly given up. I also critiqued Goibibo's app while I was at it, unprompted.
+
+I presented it expecting to be told which parts I'd got wrong. Instead they put me on the biggest problem in it: the drop-off in seat selection and payment.
+
+I also ran user interviews with 15 people, all avid bus users on the platform.
+
+## The decision
+
+The obvious fix was to strip it down. Fewer steps, less information, faster to payment. I didn't, and this is the part worth explaining.
+
+DECISION TAKEN
+
+MakeMyTrip needs to cross sell. Flights, hotels, trains, cars: the review page is among the most commercially valuable real estate on the platform. A pure simplification would have improved my metric and quietly cost the business money.
+
+WHAT HAPPENED
+
+So I restructured when information appeared instead of removing it. Step-by-step navigation, clear transitions, a live review of selections always visible. Cross-sell stayed, repositioned so it never competes with the thing the user came to do.
+
+## What I built
+
+### Filtered Searches
+
+Actually narrowed things down: departure time, bus type, amenities.
+
+### Loading and error states
+
+Silence reads as broken. Plus ghost loaders, so waiting felt like progress rather than a stall.
+
+### A universal seat selection system
+
+This was the hard one. Buses have wildly different layouts: sleeper, semi-sleeper, seater, double-decker, and each needs its own representation. I built a step-by-step mechanism that adapts to whatever layout it's handed, rather than twelve special cases.
+
+### Checkout
+
+Clear coupon actions and a step-by-step payment guide.
+
+## The second project: Airport Cabs
+
+Same principle, worse conditions: people landing at an airport, stressed, dragging luggage, trying to find their cab.
+
+I built step-by-step illustrated boarding instructions and we A/B tested two versions. Version two won, chosen on support-call volume plus feedback from the staff working the airport booths, not on which one I preferred.
+
+## The result
+
+Faster Checkout: 72%
+
+Lower Drop-off: 34%
+
+User interviews confirmed people felt less lost hunting for bus information, and support calls dropped.
+
+NOTE FROM FUTURE SAMARTH
+
+Looking at that cab onboarding again, would bigger steps have worked better? The distinction between 1, 2, 3 isn't strong enough. And "Take a left from taxi counters to reach the Goibibo parking and get into your cab" is a mouthful for someone reading it one-handed with a suitcase in the other.
+
+---
+
+## MoneyLingo: Financial Literacy App | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/moneylingo.html
+Last updated: 2026-12-02
+
+Summary: A financial literacy app that pivoted from a board game to a quiz and stock simulation after testing showed the game felt too stressful.
+
+# MoneyLingo
+
+The problem wasn't financial literacy
+
+Timeline: 2024
+
+Role: Product Designer
+
+Tools: Figma
+
+Interviews: 12
+
+Rounds of Feedback and Design: 3
+
+Custom Icons: 50+
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Young people carry debt with low savings, and they avoid learning about money because they feel judged asking.
+
+  * ### What was my role?
+
+Product Designer. Interviews, concept testing, and the app's learning flow and visuals.
+
+  * ### What decisions did I make?
+
+Feedback never punishes you. It shows what to work on and cheers what you got right. We also dropped the board game concept after testing and kept the game mechanic as an app.
+
+  * ### What was the outcome?
+
+12 interviews and 3 rounds of feedback and design shaped the final app, with changes to navigation, onboarding and section explanations.
+
+## The Problem
+
+Millennials carry disproportionate debt and low savings compared to older generations. So: teach people to build wealth.
+
+## Research
+
+### Understanding the need
+
+We spoke to students and young adults about loans, investments, debt, and how they learned any of it. They worried most about being beholden to repayment, or being taken advantage of. Their approaches to investing varied wildly.
+
+### No Single Source of Truth
+
+They got financial information, answers ranged from "friends and family" to "the internet", specifically Reddit.
+
+They got financial information, answers ranged from "friends and family" to "the internet", specifically Reddit.
+
+### Gap wasn't Education
+
+It was that personal finance knowledge isn't accessible from anywhere reliable, especially for students and people feel judged asking, so they don't.
+
+## Adjusted Problem Statement
+
+### Dave
+
+A graduate student who wants to secure himself financially, needs a way to approach financial decision-making, because everyone around him says something different.
+
+## First attempt, and its failure
+
+### Exploring options
+
+We explored a range, from a board game to an educational app offering a safe space to talk about money. We built deliberately plain low-fidelity wireframes, keeping execution ugly so feedback landed on the idea.
+
+### Gamification Landed
+
+Users liked the idea of a game but found the board game confusing and enormous in scope. The app tested better on two specific grounds: it was easy to learn and it reached more people easily. We kept the mechanic and threw away the format.
+
+## The decision
+
+The design decision I'd defend hardest: the feedback loop never punishes you.
+
+The learning flow is three actions: Learning → Answering → Feedback. Learning and answering are a quiz. But feedback is built to show what you need to work on while cheering you on for what you got right. Never a negative framing.
+
+That's not softness. Our entire research finding was that people avoid this topic because they feel judged. A product that marked them down at every question would have rebuilt the exact problem it existed to solve.
+
+## What was shipped
+
+### A Palette that calms
+
+Blue and dark blue, calm and professional; chosen specifically so people wouldn't drop off over the trust anxiety that money products carry. Type: Lato, across the whole platform.
+
+### Simple yet Feature Rich
+
+Onboarding kept simple and playful, with questions to tailor the experience without overloading anyone up front. A homepage tying the parts together. A statistics-based profile so progress is comparable.
+
+Post-feedback changes: navigation visuals, a better introduction to the stock practice flow, more context on onboarding questions, and section-level explanations to kill confusion.
+
+## The result
+
+Interviews: 12
+
+Rounds of Feedback and Design: 3
+
+Custom Icons: 50+
+
+Sponsorship converting in-app coins into real investable money · partnerships with investment platforms or advisors to bridge learning and doing · a full curriculum for schools · micro-credentials people can share professionally.
+
+NOTE FROM FUTURE SAMARTH
+
+The best thing that happened here was a concept failing in front of ten people, early, before we'd fallen in love with it. I'd want that failure even earlier now; we built wireframes before we tested the format, and paper would have told us the same thing a week sooner.
+
+---
+
+## Paytm Chat: Chat Payments for 100M+ Users | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/paytm-chat.html
+Last updated: 2026-12-02
+
+Summary: How I designed pay-first chat for Paytm's 100M monthly users. An A/B test cut drop-off from 34% to 17%, and a later merge took it to 12% and lifted repeat payments 45%.
+
+# Paytm Chat
+
+Social Payments for 100M+ Monthly Users
+
+Timeline: 2020 - 2021
+
+Role: Product Designer
+
+Tools: Figma · Storybook
+
+Monthly users it launched to: 100M
+
+Left a chat without paying: 34% → 12%
+
+Repeat payments in chat: +45%
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Paytm was losing users to apps with faster payments across banks and payment features built around community. An earlier chat attempt had already been dropped.
+
+  * ### What was my role?
+
+Product Designer. I ran the user research, built the chat patterns from scratch, and worked with compliance and payments on what every payment could show.
+
+  * ### What decisions did I make?
+
+Users wanted chat added onto payments, the opposite of what competitors built. We A/B tested two launch flows and shipped pay-first. After launch I merged it with chat-first, once feedback showed people talk before they pay.
+
+  * ### What was the outcome?
+
+People who opened a chat and left without paying fell from 34% to 17% at launch, then to 12%. Repeat payments, meaning pay button taps inside a chat, rose 45%, and competitors followed within months.
+
+## The Problem
+
+I joined a team that was losing users. Competitors had adopted new technology faster, and people were moving to apps with faster payments across banks and payment features built around community.
+
+Paytm had tried chat two years earlier and dropped it. It ran on a third party, messages weren't instant, and payments made in it were hard to trace.
+
+THE NEED
+
+A native chat built around payments, to start conversations, build community and bring people back to pay again.
+
+## Constraints
+
+### 100M users a month
+
+Chat would be the first thing people saw when they opened the app. With a base that large, serving existing users came first.
+
+### Regulated payments
+
+Compliance decided what a payment could show, which icons the RBI allowed, and which payment patterns were off limits.
+
+### No chat in the system
+
+Paytm's design system had no chat patterns. I built them from the ground up, aligned to the rest of the app.
+
+## Research
+
+I started with user research: interviews with 10+ current users and 10+ who hadn't used the app in a while. It disagreed with the market research. Competitors were adding payments into chats. Our users wanted chat added onto payments.
+
+WHAT A USER TOLD US
+
+"I come to Paytm to make payments, let me do that fast."
+
+### Competitors
+
+I studied WhatsApp, Hike, Instagram, Signal, Telegram, WeChat and Messages. The goal was not to reinvent chat. Our edge was payments, so chat had to feel familiar.
+
+### Priorities
+
+I mapped what the business expected at launch against what users expected, then ran a priority matrix with the business. Stickers, split payments, document sharing, audio and images made the cut, because each one supports paying or talking.
+
+## The A/B test
+
+With 100M users landing on it, we didn't want to bet on one way in. We built two launch experiences and tested them. In A, you open a chat and find Pay in the menu. In B, paying opens the chat and the pay button stays in view.
+
+In A, 34% left the chat without paying. In B, 17% did. B halved the drop, so we shipped it. Competitors moved to a similar model within months.
+
+## Building the chat
+
+Paytm's design system had no chat patterns, so I built them from scratch. People reach chat from other parts of the app, so hierarchy and style had to match what they had just seen.
+
+Every payment shows up in the chat as a card. I worked with the regulation, compliance and payments teams on what each card could show: status, traceability and the icons the RBI allowed. We didn't always agree, and some of their screens changed because of my input.
+
+### Split payments
+
+I designed split bills as a pizza instead of a form. Drag a slice, and everyone's share updates.
+
+### QA against the best
+
+I ran QA with the developers on every case I could find: one sticker and many, stacked payment cards, split payments, emoji-only and text-only messages, very long and very short ones. Each was compared against the apps we had studied.
+
+The Paytm design system team led coordination and the animation work.
+
+## Then we iterated
+
+Feedback after launch showed something the A/B test missed: people often want to talk before they pay. So I merged B with chat-first.
+
+When a chat has no payment yet, the pay button moves into the menu so people see where it went. An empty chat puts a big pay button in the middle.
+
+## The result
+
+Left a chat without paying: 34% → 12%
+
+Repeat payments in chat: +45%
+
+Monthly users it launched to: 100M
+
+## What I learned
+
+### Ask users before copying the market
+
+The market said chat first. Our users said pay first, and the A/B test backed them.
+
+### A test winner isn't the end
+
+B won, but it still missed that people talk before paying. Listening after launch took the drop from 17% to 12%.
+
+---
+
+## Planteria: Plant Care App Prototype | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/planteria.html
+Last updated: 2026-12-02
+
+Summary: A plant care app prototype tested with 8 users across 8 tasks, validated with SUS scoring, from UT Austin's UX Prototyping course.
+
+# Planteria
+
+A plant care app that learns from its community
+
+Timeline: 2023
+
+Role: Product Designer
+
+Tools: Figma · After Effects · Illustrator
+
+Users tested: 8+
+
+Validated process: SUS
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Plant owners struggle to keep plants alive because care advice is scattered and contradictory.
+
+  * ### What was my role?
+
+Product Designer. Competitive audit, personas, feature priority, our own design system, and the animation work.
+
+  * ### What decisions did I make?
+
+I argued for our own design system over an off-the-shelf one, despite having no time. A generic kit would have made a calm, nature-led app feel like every other app. Features shipped in order of where all three personas overlapped.
+
+  * ### What was the outcome?
+
+Tested with 8+ users and validated with SUS. People liked the palette and animations. The home page confused them, and the flows needed cutting down.
+
+## The Problem
+
+People who buy plants mostly don't know how to keep them alive, and the available information is a mess; contradictory, scattered, rarely specific to the plant in front of you.
+
+Our idea had two halves: structure that information properly, then build a community so people posting about how they grow feed the loop and the next person gets better answers.
+
+## Research
+
+### Competitive Audit
+
+We studied two products closely. Planta and Nature ID; building a feature list with screenshots to establish a baseline of what people already expect versus where something could stand out.
+
+### Story Mapping
+
+Ideas (everything, good or bad), Product Goals (merged into real-world actions), Users (scenarios), and Personas: Cassandra, time-poor and curious; Matt, new and interested; Emma, experienced and passionate.
+
+Ideas (everything, good or bad), Product Goals (merged into real-world actions), Users (scenarios), and Personas: Cassandra, time-poor and curious; Matt, new and interested; Emma, experienced and passionate.
+
+### Feature Priority Matrix
+
+Feature priority came from where personas overlapped, not from opinion. If all three needed something, it shipped first.
+
+## Understanding the users
+
+### Cassandra
+
+### Time-poor and curious
+
+### Matt
+
+### New and interested
+
+### Emma
+
+Experienced and passionate.
+
+## The decision
+
+I argued for building our own design system rather than adopting an existing one.
+
+The case against was time, we had none. The case for was that a generic system would have made a plant app feel like every other app, and this product's entire pitch is calm, tactile, close to nature.
+
+## Design System
+
+### Fonts and Colors
+
+Nature-inspired color, earthy tones with green accents. Work Sans for clean modern clarity, Maitree as a serif for character. Then icons, components, and states; filters, forms, textboxes, labels, all with proper active and inactive treatments.
+
+### Animations/Microinteractions
+
+Which is where I spent the most care: changes to existing elements for coherence, bounces for new content entering, sliding page transitions like turning pages in a book. Plus Lottie work; a plant-watering sequence, a checkmark fill that gives an action a small moment of joy.
+
+## What was shipped
+
+### Onboarding
+
+The onboarding feature helps new users learn the app's key features while authentication ensures privacy and security. Collecting user data allows for personalization and relevant recommendations. The home page and profile feature are tailored to the user's preferences for an enjoyable experience.
+
+### Find Plants
+
+The finding plants flow is an efficient way for plant lovers to find, purchase, and care for their plants. It features a vast search with filters, a list of sellers nearby, the ability to add plants to a cart, and the ability to track orders.
+
+### Journaling
+
+A journaling feature in a plant care app can help users track their plant's progress, learn more about their plants, and share their experiences with others.
+
+## The result
+
+Users Tested: 8+
+
+Validated process: SUS
+
+The results were properly mixed, which is the useful kind. People liked the palette and the micro-animations. They found the home page confusing to navigate and wanted information re-prioritized. Icons and buttons needed simplifying. Plant addition and journaling flows needed cutting down.
+
+NOTE FROM FUTURE SAMARTH
+
+I'm still a bit proud of the animation work and a bit suspicious of it. Users liked it; but the same test said the home page was confusing. I'd polished the moments and under-invested in the structure underneath.
+
+---
+
+## Poll Police: Election Security App | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/poll-police.html
+Last updated: 2026-12-02
+
+Summary: A Flutter app built with the Tamil Nadu Police and Government of India, serving three voter, officer, and administrator roles across 70M+ people.
+
+# Poll Police
+
+Election information for 70 million people
+
+P
+
+Timeline: 2019
+
+Role: Product Designer
+
+Tools: Figma
+
+People served in Tamil Nadu: 70M+
+
+Districts deployed on launch: 3
+
+Built for low-powered devices: Lite
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Tamil Nadu voters often didn't know where to vote or whether it was safe to go. Officers couldn't see what their colleagues were seeing on election day.
+
+  * ### What was my role?
+
+Product Designer on a team of five from Google Developer Group at VIT, where I was Community Lead. I ran field research and designed for voters, officers and police heads.
+
+  * ### What decisions did I make?
+
+We built in Flutter and designed for the worst phone in the field, not the best. That ruled out heavy maps and rich media. Each district got its own color so officers could tell districts apart at a glance.
+
+  * ### What was the outcome?
+
+Deployed across 3 districts on launch, built to serve Tamil Nadu's 70M+ people.
+
+Not everyone likes to read too much nowadays (thanks TikTok). See a comic strip or 30 second video to understand this project?
+
+## The Problem
+
+The Tamil Nadu Police came to us; me and four others from the Google Developer Group at VIT, where I was Community Lead. With a problem they'd identified themselves.
+
+Two things were going wrong: People didn't reliably know where to go to vote. And in a lot of places, people didn't feel safe going; violence and pressure around polling stations were real, and the information gap made it worse. Police had their own problem: officers working the same election couldn't easily see what other officers were seeing.
+
+## Research
+
+### Field Research
+
+We went into the field and talked to officers and to people across Tamil Nadu, specifically about what devices they were actually holding, because that would define everything else.
+
+### User base diversity
+
+Two findings shaped the whole build. Tamil Nadu is linguistically diverse, so text-heavy interfaces exclude people by default; visuals are understood universally. And the device reality across 70 million+ people skewed heavily toward older, low-powered phones.
+
+## Understanding the users
+
+### General Voters
+
+Find your polling station, know when it's safe. Select a district from a list or a map, zoom in, tap a station, get everything.
+
+### Police Officers on Duty
+
+Navigate the city, track police vehicles, coordinate coverage.
+
+### Police In-Charges
+
+Oversee the operation, manage resources, see the whole picture.
+
+## The decision
+
+We built in Flutter and designed against the worst device in the field, not the best.
+
+## What I built
+
+### Designed for the worst devices on market
+
+That killed a lot of otherwise-good ideas early: heavy maps, rich media, anything assuming a modern handset or a stable connection. Flutter let us serve both older low-power devices and the web from one codebase, which mattered more than any individual feature would have.
+
+### Color for coordination not aesthetic
+
+Each of the three districts got its own theme, held consistently across backgrounds and containers, with contrast tuned so even plain black text stayed effortlessly readable.
+
+That sounds cosmetic. It isn't. An officer glancing at a colleague's screen knows the district instantly, without asking. Mid-election, that removes an entire category of miscommunication.
+
+## The result
+
+People Served in Tamil Nadu: 70M+
+
+Districts Deployed on launch: 3
+
+NOTE FROM FUTURE SAMARTH
+
+Three districts shipped. We designed for seventy million and deployed to a fraction of that, and I've never fully stopped thinking about the gap. Also I'd fight harder for a proper offline mode. We optimized for weak connections but never truly designed for no connection, which on election day in rural Tamil Nadu is not an edge case.
+
+---
+
+## Snapshot: Content-First Photo App | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/snapshot.html
+Last updated: 2026-12-02
+
+Summary: A content-first photo app that deliberately excluded a social feed, raising SUS scores from 76.25 to 82.27 through iterative testing.
+
+# Snapshot
+
+Real-time feedback while you shoot, not after
+
+Timeline: 2023
+
+Role: Product Designer
+
+Tools: Figma · After Effects · Illustrator
+
+Interviews: 10
+
+Survey responses: 80+
+
+Jump in SUS: 76.25 → 82.27
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Photo apps only help after the shot, in edit mode. The moment that matters is when you're holding the camera up.
+
+  * ### What was my role?
+
+Product Designer. 10 interviews, an 80+ response survey, Crazy 8s, wireframes and two rounds of usability testing.
+
+  * ### What decisions did I make?
+
+We cut the community feed, because adding one would have made a worse version of six existing apps. We kept templates even though only 38% of survey respondents ranked them high, because they were the differentiator.
+
+  * ### What was the outcome?
+
+SUS rose from 76.25 to 82.27, and some testers asked when they could start using it.
+
+## The Problem
+
+There are hundreds of photo apps, and almost none of them help you take a better photo. Every suggestion arrives afterwards, in edit mode; which is exactly the wrong moment. The critical time is while you're holding the camera up.
+
+Our starting concept came from a shared interest in music, photography, and film: recreate famous photos and movie scenes based on where you're standing. That grew into something wider: templates, pose guidance, and real-time feedback.
+
+## Research
+
+### 10 Interviews
+
+With people across a range of photography skill, friends and family included. What devices, when they shoot, what frustrates them. People overwhelmingly use phones, shoot most when traveling or somewhere new, and want something nice enough to share, but not everyone's a professional and the effort is real.
+
+### Qualtrics Survey
+
+80+ responses, asking what apps they use, what their goals are, which features they'd want, and to rank those features. We selected nine essential features from it.
+
+### Competitive Analysis
+
+Across Instagram, Snapchat, TikTok, VSCO, AiryCam, and Ulike confirmed the gap: nobody was doing real-time guidance during capture.
+
+## The decision
+
+WE CUT THE COMMUNITY FEED
+
+For a photo app this is close to heresy; social is the obvious growth engine, and every competitor we studied leaned on it. We chose content creation over social networking and deliberately left the feed out. The product does one thing: help you take a better picture. Adding a feed would have made it a worse version of six apps that already exist.
+
+WE KEPT TEMPLATES CONTRARY TO SURVEY RESULTS
+
+Only 38% ranked photo/video templates as high priority, under our own bar. We kept the feature anyway, because it was the differentiator and because a survey measures what people can imagine, not what they'd use once it existed. The concept tests backed that up: pose recommendations and spot suggestions were what people responded to most.
+
+## Process
+
+### Crazy 8s
+
+Eight sketches each in eight minutes, then presenting to find common themes. Camera flow, search, and map integration surfaced immediately.
+
+Then wireframes, then concept testing with hand-drawn sketches deliberately kept rough so people understood it was a work in progress and felt free to criticize it.
+
+### Medium Fidelity
+
+Moderated usability testing over Zoom and Figma, thinking aloud. SUS: 76.25. Above the 68 average, not good enough. We fixed four things: specific search instructions like "Search Barton Springs", a progress indicator, clearer real-time feedback, and a browsing function in maps.
+
+## What was shipped
+
+### High Fidelity Designs
+
+Building upon our mid-fidelity screens, we elevated the design to a high-fidelity level. We developed a design system, incorporating a color palette and iconography for a cohesive visual identity. High-fidelity screens aimed to enhance the app's visual appeal while maintaining user-friendliness.
+
+### Unmoderated Usability Testing
+
+With high-fidelity screens in place, we conducted unmoderated usability testing using UserTesting.com. This phase involved 10 participants who completed specific tasks within the app. The feedback gathered helped fine-tune the app, addressing issues like instruction clarity and user understanding of features. Achieving an SUS score of 82.27 indicated improved usability
+
+## The result
+
+Interviews: 10
+
+Survey Responses 76.25 to 82.27 Jump in SUS: 80+
+
+Feedback was strong enough that some participants asked when they could actually use it. Error, action, and success colors were praised for clarity, and people specifically liked that the step messaging felt human. Icons around editing and saving still confused people.
+
+NOTE FROM FUTURE SAMARTH
+
+We tested with 10 and got a good SUS score, and I'd treat that with more suspicion now. A camera app lives or dies in real conditions; bad light, moving subjects, one hand full. Every test we ran was someone calmly holding a phone in a quiet room.
+
+---
+
+## Storewell: Grocery Inventory App | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/storewell.html
+Last updated: 2026-12-02
+
+Summary: A grocery inventory app built after shadowing revealed people buy more in person than online, using a fridge-shelf metaphor for stock.
+
+# Storewell
+
+Grocery management for people with no time
+
+Timeline: 2023
+
+Role: Product Designer
+
+Tools: Figma · After Effects · Illustrator
+
+Interviews + Shadowing: 10+
+
+Tested Flows: 5
+
+## TLDR
+
+  * ### What problem did I solve?
+
+Busy people and students overbuy groceries, then waste them. Food, money and meal plans all go off by Wednesday.
+
+  * ### What was my role?
+
+Product Designer. Surveys, interviews, shadowing shoppers, personas, and five designed and tested flows.
+
+  * ### What decisions did I make?
+
+Shadowing showed people buy more in store than online, so the app had to help before and during the shop, not after. I borrowed familiar metaphors: a shopping list, and stock shown like fridge shelves.
+
+  * ### What was the outcome?
+
+5 flows tested with 10+ people. They wanted it built, but found it cluttered. That told me five flows was too many for a first release.
+
+## The Problem
+
+People with busy schedules struggle to buy groceries well and struggle harder to manage what they've bought. Food goes off, money gets wasted, and meal prep gets abandoned somewhere around Wednesday. For students there's a budget dimension, and behind all of it a food-waste problem that's bigger than any one kitchen.
+
+## Research
+
+### Competitors
+
+NoWaste (inventory and expiration tracking), FridgePal (fast product entry), Olio (surplus food redistribution). Each solved a slice.
+
+### Survey
+
+On habits and pain points, deliberately used to narrow scope rather than pile on features.
+
+On habits and pain points, deliberately used to narrow scope rather than pile on features.
+
+### Interviews + WAAD
+
+For behavioral depth: buying, cooking, storing, and where it breaks down. These fed a WAAD, a flow model, work roles, and later personas.
+
+### Shadowing
+
+We tailed people while they actually bought groceries. Not asking. Watching.
+
+## The decision
+
+Shadowing produced the finding the product turned on: people buy more in person than they do online.
+
+That sounds small. It reshapes everything. It means the in-store trip is where over-purchasing originates, which means it's where waste originates, which means an app that only helps you manage what you've already bought is arriving too late. The intervention had to sit before and during the shop, not after it.
+
+## Understanding the users
+
+### Kaylee
+
+International student, first time away from home, no experience buying or storing food, throws a lot away because portion sizes are guesswork.
+
+### Joe
+
+Student athlete, punishing schedule, cares about a balanced diet, doesn't know what he can cook at home so overspends on restaurants.
+
+## What was shipped
+
+### An interface built on metaphors
+
+The survey told us grocery shopping is an experience for people, not a chore to be abstracted. So we called it a "shopping list," not notes.
+
+Groceries became "stock," because people stock things. And the stocking list UI was built to look like fridge shelves; because that's the mental model people already have, and borrowing it costs nothing.
+
+### Designed + Tested
+
+Five flows: build a shopping list · add bought items to stock · find storing tips · find recipes from what you have · find nearby food banks to share surplus.
+
+## The result
+
+Interviews + Shadowing: 10+
+
+Tested Flows: 5
+
+People wanted it built. But: the app was too cluttered and complex, icons were hard to find, and language needed to be clearer with onboarding to support it. Storing tips landed well, and people were genuinely excited about video content.
+
+NOTE FROM FUTURE SAMARTH
+
+"Too cluttered" is the feedback I'd take most seriously now. We ran good research and then tried to honor all of it at once, five flows in a first release is three too many. The metaphor work was right; the restraint wasn't there yet.
+
+---
+
+## Winuall Ed-Tech Design System | Case Study by Samarth Nayyar
+
+URL: https://samarthnayyar.com/case-studies/winuall.html
+Last updated: 2026-12-02
+
+Summary: A freelance ed-tech app with light mode default for students and dark mode default for teachers, designed around when each actually uses it.
+
+# Winuall
+
+Moving paper-based education online
+
+Timeline: May 2019 - Jun 2019
+
+Role: Lead Product Designer
+
+Tools: Figma
+
+User base served: 500,000+
+
+Design System Built from Zero: 1
+
+Product Shipped: 4
+
+## TLDR
+
+  * ### What problem did I solve?
+
+When COVID closed classrooms, paper-based coaching institutes had no way to teach online, and nobody involved was comfortable with digital tools.
+
+  * ### What was my role?
+
+Lead Product Designer and the only designer. Design system, landing page, web portal, student and admin apps, illustrations, icons and tutorials.
+
+  * ### What decisions did I make?
+
+I kept one design system for students and teachers, and made it flex instead of splitting it. Students got light mode by day, teachers dark mode by night. Tutorials live inside the product, where people get stuck, not in a one-time tour.
+
+  * ### What was the outcome?
+
+4 products shipped for 3 major institutes, covering 12,000 students, with a projected reach of 500,000+ users.
+
+Not everyone likes to read too much nowadays (thanks TikTok). See a comic strip or 30 second video to understand this project?
+
+## The Problem
+
+COVID broke Indian education overnight. A huge amount of teaching; especially outside major cities ran on paper. Notebooks, printed papers, physical submissions. When classrooms closed, that had nowhere to go.
+
+Winuall was the bridge: get paper-based coaching institutes online without assuming anyone involved was comfortable with digital anything. We worked with institutes each serving thousands of students, all of them rooted in decades of traditional methods.
+
+## My Role
+
+### Solo Designer
+
+Design system, landing page, web portal, student mobile app, admin mobile app, illustrations, icons, tutorials.
+
+## The decision
+
+The interesting problem: the same system had to serve teenagers and their teachers, and those two groups want opposite things. Students disengage from anything institutional. Teachers distrust anything that feels like a toy. Most people would split it ; two systems, two languages. I kept one and made it flex: type leaning playful, color staying clean and formal. Vibrancy where engagement mattered, restraint where credibility did.
+
+## What I built
+
+### User Based Design System
+
+Light mode by default for students, dark mode by default for teachers. Not aesthetic; scheduling. Students use this during the day, in class, and a dark interface in daylight pushed them toward drowsy. Teachers use it at night, after they've finished teaching, when a bright screen is punishing. Both could switch. Most didn't need to.
+
+### Guidance Layer
+
+Tutorials as a layer inside the product, not a one-time onboarding tour. These users were moving from notebooks to software with no prior mental model. A skippable intro would have been useless. Guidance had to live where people actually got stuck, and we iterated on it with institute administrators until it clicked.
+
+### Customizability
+
+Every institute had its own way of doing things and change wasn't their strong suit. Most of the portal could be reshaped to match.
+
+Color-coded actions in the admin app, so similar tasks couldn't be confused mid-tap.
+
+### Feedback in UX
+
+We found this audience loved double-checking their work. Popups and notifications throughout, confirming what had just happened.
+
+## The result
+
+User base served: 500,000+
+
+Product Shipped: 4
+
+The product suite supported by the adaptive design system was shipped out for 3 major education institutes helping cover 12,000 local students and having a reach of 500,000+ user base projected in the next ten years,
+
+NOTE FROM FUTURE SAMARTH
+
+I built four products and one design system as one person, and the system carried it. But I'd document the customization rules far more tightly now; I made it flexible without defining where flexibility stops, which is how design systems quietly become suggestions.
+
+---
+
+## Emoji Popup: One Key, Three Emojis That Fit What You Wrote | Side Project by Samarth Nayyar
+
+URL: https://samarthnayyar.com/fun/emoji-popup
+Last updated: 2026-11-30
+
+Summary: Emoji Popup is a free desktop app for Windows, Mac and Linux. Press one key and a small card shows three emojis that fit what you wrote. Designed solo, with Claude as the engineer.
+
+# Emoji Popup
+
+One key, three emojis that fit what you wrote
+
+## Overview
+
+I put an emoji on almost every message I send. Finding the right one is slower than writing the message: open the picker, guess the name, scroll, give up, settle for 👍.
+
+So I built Emoji Popup. You type like normal, press one key, and a small card shows three emojis that match what you just wrote. Press 1, 2 or 3 and it lands at the end of your message.
+
+## Role & Context
+
+Solo Product Designer · 2 days · 2026
+
+## Toolbox
+
+## Highlights
+
+1 key
+
+From a finished message to the right emoji
+
+3 systems
+
+Windows, Mac and Linux, from one codebase
+
+0 servers
+
+It runs on your computer and talks only to the AI you pick, with your own key. No accounts, no analytics.
+
+## Solution
+
+### A card that reads the room
+
+The card opens in the middle of the screen with the three picks already loading. They're based on your whole message, not one keyword, so "I refuse to ship a launch on decaf" gets 💀 ☕ 😤 and not just a coffee cup. If none of them fit, type a vibe into the card and it tries again.
+
+There are two shortcuts. **AI emojis** uses the AI you connected. **On this computer** never sends anything: it matches your last words against a list of about 6,000 words and slang that ships with the app.
+
+### Setup in the same card
+
+There's no settings window to learn. The first launch opens the same card the emojis use and walks through three steps: shortcuts, popup delay and AI. It's done in under a minute.
+
+## Behind the build
+
+### Me designing, Claude coding
+
+I designed the card, the motion and the setup, and Claude wrote the code. I used it every day on my own Linux machine and told Claude what felt off. One example: the popup kept reading nothing because my fingers were still on the shortcut keys when it copied the text. The fix was to wait until the keys are up, and that became the popup delay setting in setup.
+
+## Reflection
+
+### The best feature is the one you don't open
+
+I didn't want another app to manage. Emoji Popup has no window, just a key and a card that's gone as soon as I pick. I reach for it without thinking, and that's how I know it works.
+
+It's free and open source on [GitHub](<https://github.com/samarthdesigns/emoji-popup>).
+
+[Download](<https://github.com/samarthdesigns/emoji-popup/releases/latest>)[View on GitHub](<https://github.com/samarthdesigns/emoji-popup>)
+
+Windows 10/11, macOS 13+, and Fedora with KDE Plasma 6. Not affiliated with Slack.
+
+---
+
+## PopTalk: Calls That Stay Out of the Way | Side Project by Samarth Nayyar
+
+URL: https://samarthnayyar.com/fun/poptalk
+Last updated: 2026-11-30
+
+Summary: PopTalk turns a Google Meet call into a small island and speaker bubbles that float over your work. Designed and built solo, with Claude as the engineer.
+
+# PopTalk
+
+Calls that stay out of the way
+
+## Overview
+
+I spend half my day on Google Meet calls. The call lives in one tab, and my work lives in all the others. Meet's pop-out window was supposed to help, but it just parks a grid of faces on top of whatever I'm doing.
+
+So I built PopTalk: a tiny island for call controls at the top of my screen, and a few bubbles in the corner that show who's talking.
+
+## Role & Context
+
+Solo Product Designer · 3 days · 2026
+
+## Toolbox
+
+## Highlights
+
+3 days
+
+From first sketch to a Chrome Web Store submission
+
+5 bubbles
+
+The most it shows. Everyone else becomes a count, like "+3"
+
+0 servers
+
+Everything runs on my computer, with no accounts
+
+## Solution
+
+### A call that floats instead of sitting in a window
+
+The island stays small and black until I hover over it, then opens into mute, camera, reactions and leave. The person talking gets a video bubble, and the bubbles swap places when someone new speaks. When I move my cursor near them, they slide out of the way.
+
+## Behind the build
+
+### Me designing, Claude coding
+
+I designed each piece, and Claude wrote the code. I'd try a build on a real call, tell it what felt off, like a spring that was too bouncy or a bubble in the wrong spot, and go again. Then I made a launch video the same way.
+
+## Reflection
+
+### Small enough to forget it's there
+
+That was the whole goal. I barely notice PopTalk until someone starts talking, and that's how I know it works.
+
+PopTalk is free. Get it here:
+
+[Desktop app](<https://github.com/samarthdesigns/poptalk/releases/latest>)[Chrome extension](<https://chromewebstore.google.com/detail/nnmapnaeabbfhbdjjmbeiplcdndaeogg>)[Code and docs](<https://github.com/samarthdesigns/poptalk>)
+
+### Quick start
+
+  1. Add the extension to Chrome, Brave or Edge.
+  2. Optional: install the desktop app so the bubbles float over every app.
+  3. Join a Google Meet call and switch tabs. PopTalk takes over. Alt+P opens it any time.
+
+[Full guide ](<https://github.com/samarthdesigns/poptalk/blob/main/USER-GUIDE.md>)
+
+Works with Google Meet in Chrome, Brave and Edge. Not affiliated with Google.

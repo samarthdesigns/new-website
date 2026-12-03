@@ -1,0 +1,69 @@
+# Samarth Nayyar | Product Designer & Design Engineer (San Francisco)
+
+> Samarth Nayyar is a Product Designer and Design Engineer in San Francisco with 7+ years building AI-native products, design systems and fintech tools at consumer and enterprise scale (Mphasis / Blink UX, Paytm, MakeMyTrip). He built Voyage, an AI-native design system of 84,000 elements adopted by 5+ teams, shipped chat payments to 100M+ users at Paytm, and built the AI-assisted demos behind $500M+ in enterprise deals in one year. He designs and codes (React, HTML/CSS, Node.js, Claude Code).
+
+Contact: contact@samarthnayyar.com · LinkedIn: https://www.linkedin.com/in/samarthnayyar · Location: San Francisco, CA (US)
+Open to: Senior Product Designer, Product Designer, Design Engineer, AI Product Designer and Design Systems roles.
+
+## Key facts
+
+- Current role: Product Designer at Mphasis (Blink UX), Jul 2024 to present. Built Voyage, an AI-friendly design system (84,000 elements, white-label theming across 20+ client brands, research with 50+ designers, adopted by 5+ teams). Turnaround fell 30%, then another 50% once it went AI-native: 3 proposals a month became 3 a week.
+- Enterprise AI prototyping: AI-assisted prototypes in Claude Code, Dyad and Figma for fintech workflows at leading US banks and asset managers. These demos won $500M+ in deals in one year, including one deal over $100M.
+- Consumer fintech at scale: Paytm Chat chat-payments for 100M+ users. Pay-first onboarding cut drop-off from 34% to 12% and lifted repeat payments 45%.
+- 0-to-1: Paytm Insider Vibes, a virtual events platform built in six months during COVID. 50,000+ paying users in month one, 62% return rate.
+- Conversion: MakeMyTrip bus checkout for 82M monthly users. 72% faster checkout, 34% lower drop-off.
+- Design + code: ships working prototypes and production UI himself (React.js, Node.js, HTML/CSS, Storybook, Claude Code, Framer).
+- Education: M.S. Information Systems (UX), The University of Texas at Austin, GPA 4.0. B.Tech Electronics and Communication Engineering, VIT.
+
+## Career timeline
+
+- Jul 2024 to present: Product Designer, Mphasis (Blink UX), full time. Voyage design system; AI-assisted enterprise fintech prototypes.
+- Jan 2024 to May 2024: Lead Product Designer, Carolinas Psychiatric Institute (UT Austin capstone). AI-based clinical app for 10,000+ care providers.
+- May 2023 to Jul 2023: Senior Product Designer, ThinkQ AI (summer industrial experience). 0-to-1 AI travel product.
+- Aug 2022 to May 2024: M.S. student, UT Austin.
+- Jun 2020 to Jul 2022: Product Designer, Paytm, full time. Paytm Chat (100M+ users) and Insider Vibes (0-to-1).
+- Dec 2019 to May 2020: Product Designer, MakeMyTrip, full time. Bus checkout redesign.
+- May 2019 to Jul 2019: Product Designer intern, Airtel Payments Bank.
+- Dec 2017 to Jul 2019: Product Designer / Web Developer, Vicara (part time during university). Design system, website in React/Node, $100K+ Indiegogo campaign.
+
+## Profile
+
+- [Resume (web)](https://samarthnayyar.com/resume.html): full resume as text
+- [Resume (PDF)](https://samarthnayyar.com/assets/Samarth-Nayyar-Resume.pdf): same content, downloadable
+- [Home](https://samarthnayyar.com/): summary and featured work
+- [Story](https://samarthnayyar.com/story.html): career story from developer to product designer and design engineer
+- [All case studies](https://samarthnayyar.com/case-studies.html): index of every project
+
+## Featured case studies
+
+- [AI Native Design System (Voyage)](https://samarthnayyar.com/case-studies/ai-native-design-system.html): the design system behind $500M+ in supported deals, made AI-native with a human in the loop. 3 proposals a month became 3 a week.
+- [Paytm Chat](https://samarthnayyar.com/case-studies/paytm-chat.html): pay-first chat for 100M+ users. Drop-off 34% to 12%, repeat payments +45%.
+- [Paytm Insider Vibes](https://samarthnayyar.com/case-studies/insider-vibes.html): 0-to-1 virtual events platform after COVID. 50,000 paying users in month one, 62% came back.
+- [MakeMyTrip bus checkout](https://samarthnayyar.com/case-studies/makemytrip.html): checkout for 82M monthly users. 72% faster, 34% lower drop-off.
+
+## More case studies
+
+- [Airtel Payments Bank merchant app](https://samarthnayyar.com/case-studies/airtel.html): simplified a 60-feature app for low-power devices; 14% faster feature discovery.
+- [Poll Police](https://samarthnayyar.com/case-studies/poll-police.html): election security app with the Tamil Nadu Police and Government of India; three roles across 70M+ people.
+- [Winuall](https://samarthnayyar.com/case-studies/winuall.html): ed-tech design system with light and dark defaults per role.
+- [Hope House](https://samarthnayyar.com/case-studies/hope-house.html): mental health app for an NGO with anonymity as the default.
+- [Divergent Minds, Convergent Design](https://samarthnayyar.com/case-studies/divergent-minds-convergent-design.html): research study on how designers from different backgrounds find usability issues.
+- [Group Alarm](https://samarthnayyar.com/case-studies/group-alarm.html): solo designed and built alarm app; 1,000+ downloads.
+- [Moneylingo](https://samarthnayyar.com/case-studies/moneylingo.html): financial literacy app.
+- [Snapshot](https://samarthnayyar.com/case-studies/snapshot.html): content-first photo app; SUS 76.25 to 82.27.
+- [Storewell](https://samarthnayyar.com/case-studies/storewell.html): grocery inventory app.
+- [Planteria](https://samarthnayyar.com/case-studies/planteria.html): plant care app prototype, UT Austin.
+
+## Work under NDA
+
+- Two recent enterprise fintech projects (AI prototyping and agent workflows for financial services) are under NDA. Details are available on request at contact@samarthnayyar.com.
+
+## Side projects (design engineering)
+
+- [PopTalk](https://samarthnayyar.com/fun/poptalk): Google Meet calls as a small island with floating speaker bubbles. Designed and built solo, with Claude as the engineer.
+- [Emoji Popup](https://samarthnayyar.com/fun/emoji-popup): desktop app for Windows, Mac and Linux that suggests three emojis for what you wrote. Designed and built solo.
+
+## Optional
+
+- [Full site text](https://samarthnayyar.com/llms-full.txt): every public page as plain Markdown, regenerated on each deploy
+- [Sitemap](https://samarthnayyar.com/sitemap.xml)

@@ -1,4 +1,4 @@
-name: Layer A text clean
+name: Layer A text clean + SEO build
 
 # Runs on every push to main. If any site copy contains invisible Unicode
 # (zero-width, bidi overrides, tag chars), it commits the cleaned files back
@@ -23,9 +23,20 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # SEO build reads each page's real last-edit date from git
 
       - name: Clean site copy
         run: bash .github/layer-a/clean-site.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: SEO build (schema, sitemap, llms-full.txt)
+        run: |
+          pip install --quiet beautifulsoup4==4.15.0 html2text==2025.4.15
+          python3 .github/seo/build.py
 
       - name: Commit cleaned files and rebuild Pages
         env:
@@ -37,7 +48,8 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Layer A clean: strip invisible Unicode [auto]"
+          git add -A sitemap.xml llms-full.txt
+          git commit -am "Layer A clean + SEO build [auto]"
           git pull --rebase origin main
           git push
           # Pushes made with GITHUB_TOKEN may not start a Pages build, so request one.
@@ -45,3 +57,16 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds" || \
             echo "::warning::Pages rebuild request failed; next push will deploy the cleaned files."
+
+      - name: Tell Bing/IndexNow which pages changed
+        if: github.event_name == 'push'
+        run: |
+          KEY=cb956108488b4b429df8115a9817bd5c
+          URLS=$(git diff --name-only ${{ github.event.before }} HEAD -- '*.html' llms.txt llms-full.txt 2>/dev/null \
+            | grep -v '^_\|^404\|^interviews/\|^n/\|^covers/\|^framerusercontent\|mphasis-blinkux' \
+            | sed -e 's#^index.html$##' -e 's#^fun/\(.*\)\.html$#fun/\1#' -e 's#^#https://samarthnayyar.com/#' | sort -u || true)
+          [ -z "$URLS" ] && { echo "No public pages changed."; exit 0; }
+          JSON=$(printf '%s\n' $URLS | python3 -c "import json,sys;print(json.dumps({'host':'samarthnayyar.com','key':'$KEY','keyLocation':'https://samarthnayyar.com/$KEY.txt','urlList':sys.stdin.read().split()}))")
+          sleep 60   # let Pages publish first
+          curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$JSON" || true

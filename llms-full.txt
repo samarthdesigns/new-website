@@ -8,7 +8,7 @@
 ## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
 
 URL: https://samarthnayyar.com/
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Summary: Samarth Nayyar is a product designer and design engineer in San Francisco building AI-native products and design systems. Shipped to 100M+ users at Paytm, helped close $500M+ in enterprise deals.
 
@@ -119,7 +119,7 @@ Past
 ## Resume | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/resume.html
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco with 7+ years across fintech, AI and enterprise products at Mphasis, Paytm and MakeMyTrip. Download the PDF.
 
@@ -391,7 +391,7 @@ Does "faster horses" hold up? I designed and ran an 8-person study and wrote the
 ## Story | How Samarth Nayyar Became a Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/story.html
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the design work along the way, told as a story.
 
@@ -2246,7 +2246,7 @@ I built four products and one design system as one person, and the system carrie
 ## Emoji Popup: One Key, Three Emojis That Fit What You Wrote | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/emoji-popup
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Summary: Emoji Popup is a free desktop app for Windows, Mac and Linux. Press one key and a small card shows three emojis that fit what you wrote. Designed solo, with Claude as the engineer.
 
@@ -2315,7 +2315,7 @@ Windows 10/11, macOS 13+, and Fedora with KDE Plasma 6. Not affiliated with Slac
 ## PopTalk: Calls That Stay Out of the Way | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/poptalk
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 Summary: PopTalk turns a Google Meet call into a small island and speaker bubbles that float over your work. Designed and built solo, with Claude as the engineer.
 

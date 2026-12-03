@@ -8,9 +8,9 @@
 ## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
 
 URL: https://samarthnayyar.com/
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: Samarth Nayyar is a product designer and design engineer in San Francisco building AI-native products and design systems. Shipped to 100M+ users at Paytm, helped close $500M+ in enterprise deals.
+Summary: Samarth Nayyar, product designer and design engineer in San Francisco. I build AI-native products and design systems: 100M+ users at Paytm, $500M+ in deals.
 
 7+ years fueled by home-brewed coffee  **3** today and too many running shoes  **1,284** km, I build things people (& designers) actually enjoy using.
 
@@ -119,9 +119,9 @@ Past
 ## Resume | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/resume.html
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco with 7+ years across fintech, AI and enterprise products at Mphasis, Paytm and MakeMyTrip. Download the PDF.
+Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco. 7+ years across fintech, AI and enterprise at Mphasis, Paytm and MakeMyTrip.
 
 # Samarth Nayyar
 
@@ -226,9 +226,9 @@ Figma, FigJam, Claude Code, Dyad, Storybook, ProtoPie, Rive, React.js, Sketch, M
 ## Product Design Case Studies | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/case-studies.html
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: Product design case studies by Samarth Nayyar: enterprise design systems, fintech at 100M+ user scale, healthcare and consumer apps, with the research, tradeoffs and results behind each.
+Summary: Product design case studies by Samarth Nayyar: enterprise design systems, fintech at 100M+ user scale, healthcare and consumer apps, with the results.
 
 Case Studies · (13)
 
@@ -391,9 +391,9 @@ Does "faster horses" hold up? I designed and ran an 8-person study and wrote the
 ## Story | How Samarth Nayyar Became a Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/story.html
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the design work along the way, told as a story.
+Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the work along the way.
 
 # Aye good choice on the story version
 
@@ -736,9 +736,9 @@ Want to add to the story? Reach out at [contact@samarthnayyar.com](<mailto:conta
 ## AI Native Design System | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/ai-native-design-system.html
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: How I built Voyage, the design system behind $500M+ in supported deals, then made it AI-native with a human in the loop. My team went from 3 proposals a month to 3 a week.
+Summary: How I built Voyage, the design system behind $500M+ in deals, then made it AI-native with a human in the loop. 3 proposals a month became 3 a week.
 
 # AI Native Design System
 
@@ -1590,9 +1590,9 @@ The best thing that happened here was a concept failing in front of ten people, 
 ## Paytm Chat: Chat Payments for 100M+ Users | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/paytm-chat.html
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: How I designed pay-first chat for Paytm's 100M monthly users. An A/B test cut drop-off from 34% to 17%, and a later merge took it to 12% and lifted repeat payments 45%.
+Summary: How I designed pay-first chat for Paytm's 100M monthly users. Drop-off fell from 34% to 12% over two releases and repeat payments rose 45%.
 
 # Paytm Chat
 
@@ -2246,9 +2246,9 @@ I built four products and one design system as one person, and the system carrie
 ## Emoji Popup: One Key, Three Emojis That Fit What You Wrote | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/emoji-popup
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
-Summary: Emoji Popup is a free desktop app for Windows, Mac and Linux. Press one key and a small card shows three emojis that fit what you wrote. Designed solo, with Claude as the engineer.
+Summary: Emoji Popup: a free desktop app for Windows, Mac and Linux. Press one key, get three emojis that fit what you wrote. Designed solo, with Claude as engineer.
 
 # Emoji Popup
 

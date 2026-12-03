@@ -128,6 +128,8 @@ def patch_ld(html, rel):
                 node["author"] = {"@id": PERSON["@id"]}
             elif node.get("@type") in ("ProfilePage", "AboutPage", "CollectionPage"):
                 node["dateModified"] = modified
+                if node.get("@type") == "ProfilePage":
+                    node["mainEntity"] = {"@id": PERSON["@id"]}
         if "@graph" in data:
             data["@graph"] = graph
         return m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + m.group(3)

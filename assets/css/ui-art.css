@@ -10,7 +10,7 @@
 .ua-lbl i{font-style:normal;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#141414;color:#fff;font-size:.8em}
 .ua-lbl em{font-style:normal;font-size:.62em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:99em;background:#2b3d26;color:#fff}
 .ua-stat{display:flex;align-items:baseline;gap:.6em}
-.ua-stat b{font:400 4.4em/1 "Instrument Serif",serif;font-style:italic}
+.ua-stat b{font:400 4.4em/1 "Instrument Serif",serif;font-style:normal}
 .ua-stat span{font-size:1.3em;color:rgba(20,20,20,.6);max-width:9em;line-height:1.2}
 .ua-stat.good b{color:#2b3d26}.ua-stat.bad b{color:#a8475b}
 
@@ -209,7 +209,7 @@
 .ua-dm__btn{align-self:flex-start;padding:.6em 1.3em;color:#fff;background:var(--ac);font-weight:700;font-size:1em;transition-property:transform,opacity,width,height,padding,gap,background-color,color,border-color,font-size;transition-duration:.7s;transition-timing-function:ease;margin-top:auto}
 .ua-demos .d1 .ua-dm{font-family:Georgia,serif}.ua-demos .d1 .ua-dm__k{grid-template-columns:1fr 1fr 1fr 1fr}.ua-demos .d1 .ua-dm__k div{border-width:0 0 0 2px;padding:.2em .5em}.ua-demos .d1 .ua-dm__btn{border-radius:0}.ua-demos .d1 .ua-dm__nav b{border-radius:0}
 .ua-demos .d2 .ua-dm{font-family:ui-monospace,Menlo,monospace;background:#fbfaf4}.ua-demos .d2 .ua-dm__k{grid-template-columns:1fr 1fr}.ua-demos .d2 .ua-dm__k div{border-radius:1.2em}.ua-demos .d2 .ua-dm__btn{border-radius:99em;align-self:stretch;text-align:center}.ua-demos .d2 .ua-dm__nav{flex-direction:row-reverse}.ua-demos .d2 .ua-dm__nav span{margin:0 0 0 auto}.ua-demos .d2 .ua-dm__nav b{border-radius:50%}
-.ua-demos .d3 .ua-dm{font-family:"Instrument Serif",serif;font-style:italic}.ua-demos .d3 .ua-dm__h{font-size:2.1em;font-weight:400}.ua-demos .d3 .ua-dm__k{grid-template-columns:1fr 1fr}.ua-demos .d3 .ua-dm__k div{border-width:0 0 2px 0}.ua-demos .d3 .ua-dm__btn{border-radius:.3em;align-self:flex-end}
+.ua-demos .d3 .ua-dm{font-family:"Instrument Serif",serif;font-style:normal}.ua-demos .d3 .ua-dm__h{font-size:2.1em;font-weight:400}.ua-demos .d3 .ua-dm__k{grid-template-columns:1fr 1fr}.ua-demos .d3 .ua-dm__k div{border-width:0 0 2px 0}.ua-demos .d3 .ua-dm__btn{border-radius:.3em;align-self:flex-end}
 .ua-demos.on .ua-dm{font-family:Manrope,system-ui,sans-serif!important;font-style:normal!important;background:#fff!important}
 .ua-demos.on .ua-dm__h{font-size:1.6em!important;font-weight:700!important}
 .ua-demos.on .ua-dm__k{grid-template-columns:1fr 1fr!important}

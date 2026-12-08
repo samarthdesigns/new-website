@@ -311,7 +311,7 @@ const COVERS = {
     pop(mk(null, 'title', 'Election<br>App', 'left:70px;top:80px;font-size:120px;color:#fff;white-space:normal;width:500px'), .1, { y: 40 });
     pop(mk(null, '', 'For Tamil Nadu Police', 'left:74px;top:322px;font:600 24px Manrope;color:rgba(255,255,255,.85)'), .4, { y: 20 });
     const slide = (src, l, t, r, at) => {
-      const el = mk(null, '', `<img alt="" src="${src}" style="width:100%">`, `left:${l}px;top:${t}px;width:330px;height:330px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(120,10,50,.18),inset 0 0 0 2px #f6d2de`);
+      const el = mk(null, '', `<img alt="" src="${src}" style="width:100%">`, `left:${l}px;top:${t}px;width:330px;height:330px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,20,20,.14),inset 0 0 0 2px #f6d2de`);
       el.firstChild.style.position = 'static';
       tr(el, [[at, { y: 260, r: 0, o: 0, s: .9 }], [at + .7, { y: 0, r, o: 1, s: 1 }, 'back'], ...out(7.0).map(k => [k[0], { ...k[1], r }, k[2]])]);
       return el;

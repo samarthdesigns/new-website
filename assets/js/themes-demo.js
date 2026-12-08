@@ -10,7 +10,7 @@
     const meta = (l, chip) => `<div class="cr__meta">${l ? `<span class="cr__ln">${l}</span>` : '<span></span>'}<span>AI Agents used: <span class="cr__chip">${chip}</span></span></div>`;
     const ex = (k, title, step, txt, chips) => `<div class="cr__ex ${k}"><div><b>${title}</b><span class="cr__badge" style="background:${k === 'bl' ? '#8e1b2b' : '#7d7432'}">${step}</span></div><p>${txt}</p><div class="cr__acts">${chips.map(c => `<span class="cr__chip">${c}</span>`).join('')}<em>Dismiss</em></div></div>`;
     return `<div class="cr cr--base">
-      <div class="cr__hd"><span class="cr__back">← Back to Dashboard</span><span class="cr__av"><i></i>Dan James<u></u><span class="cr__asst">💬 Assistant</span></span></div>
+      <div class="cr__hd"><span class="cr__back">← Back to Dashboard</span><span class="cr__av"><i></i>Dan James<u></u><span class="cr__asst">Assistant</span></span></div>
       <div class="cr__body"><div class="cr__card">
         <div class="cr__prog"><p>43% (3 of 8 steps completed)</p>${crDots([[G, '✓', G], [G, '✓', R], [R, '✕', R], [R, '✕', N], [N, 5, N], [N, 6, N], [N, 7, N], [N, 8, N]])}</div>
         <table><tr><th>Step</th><th>Process Details</th><th>Status</th></tr>
@@ -28,7 +28,7 @@
         </table></div>
         <div class="cr__side">
           <h4>C-6775 | Rent Collection &amp; Reconciliation</h4>
-          <p class="cr__desc">Ensures accurate tracking, recording, and reconciliation of rental payments across all managed properties—without tenant interaction</p>
+          <p class="cr__desc">Ensures accurate tracking, recording, and reconciliation of rental payments across all managed properties, without tenant interaction</p>
           <div class="cr__kv"><div><b>Created on:</b> 7/11/2026</div><div><b>Type:</b> Inquiry</div>
             <div><b>Status:</b><span class="cr__pill" style="background:#fbe1e3;color:#b3233a">👁 Pending Review</span></div>
             <div><b>Priority:</b><span class="cr__pill" style="background:#e3e9f3;color:#36445c">⚑ High</span></div></div>
@@ -68,7 +68,7 @@
         </table></div>
         <div class="cr__side">
           <h4>C-6775&nbsp;&nbsp;Rent Collection &amp; Reconciliation</h4>
-          <p class="cr__desc">Ensures accurate tracking, recording, and reconciliation of rental payments across all managed properties—without tenant interaction</p>
+          <p class="cr__desc">Ensures accurate tracking, recording, and reconciliation of rental payments across all managed properties, without tenant interaction</p>
           <div class="cr__grid"><div><b>Created On:</b>7/11/2026</div><div><b>Type:</b>Inquiry</div><div><b>Status:</b><span style="color:var(--warn);font-weight:600">👁 Pending Review</span></div><div><b>Priority:</b>⚑ High</div></div>
           <div class="cr__hr"></div>
           <div class="cr__hrow"><b>Exceptions and Blockers (4)</b><span class="cr__ln">Open Case History →</span></div>

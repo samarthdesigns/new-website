@@ -22,6 +22,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
+i,em{font-style:normal}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 .line{overflow:clip}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -38,16 +39,17 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ================= DESIGN SYSTEM (from the landing page, after jithinrp.com) =================
-   1340 grid · 45px gutter · 100/50 band rhythm · hairline bands · serif-italic display heads ·
-   pixel accents · joined hairline CTAs with liquid fill · pill nav button. */
+   1340 grid, 45px gutter, 100/50 band rhythm, hairline bands, serif display heads,
+   pixel accents, joined hairline CTAs with liquid fill, pill nav button. */
 :root{--max:1206px;--gutter:45px;--band:90px;--band-sm:45px;--tile:#ebebe7;--tile-2:#dcdcd6;
   --mut:rgba(20,20,20,.6);--mut-2:rgba(20,20,20,.5);--liquid:cubic-bezier(.22,1,.36,1)}
 body{line-height:1.65;overflow-x:clip}
 ::selection{background:var(--pink);color:var(--ink)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 .container{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
 .muted{color:var(--mut)}
 .js [data-reveal]{opacity:0}
-.display{font-family:var(--serif);font-style:italic;font-weight:400;font-size:47px;line-height:1.2;letter-spacing:-.005em;color:var(--ink);margin-block:0}
+.display{font-family:var(--serif);font-style:normal;font-weight:400;font-size:47px;line-height:1.2;letter-spacing:-.005em;color:var(--ink);margin-block:0}
 .display .line{overflow:visible}
 .band,.hero{position:relative}
 .band::after,.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left center;transform:scaleX(var(--draw,1))}
@@ -64,7 +66,7 @@ body{line-height:1.65;overflow-x:clip}
 .nav{width:min(var(--max),100% - 2*var(--gutter));margin:29px auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:margin-top .5s var(--liquid)}
 .navbar.is-scrolled .nav{margin-top:11px}
 .navbar-spacer{height:85px}
-.nav__brand{justify-self:start;font:italic 400 31px/1 var(--serif);white-space:nowrap}
+.nav__brand{justify-self:start;font:400 31px/1 var(--serif);white-space:nowrap}
 /* page tabs: grey track, the current page sits on a white tab */
 .nav__links{display:flex;gap:2px;padding:3.6px;border-radius:899px;background:var(--tile)}
 .nav__links a{height:36px;display:inline-flex;align-items:center;padding:0 18px;border-radius:899px;font-size:14px;font-weight:500;color:var(--mut);transition:color .3s var(--liquid),background .4s var(--liquid),box-shadow .4s var(--liquid)}
@@ -213,7 +215,8 @@ html.sn-framed,html.sn-framed body{overflow:hidden}
 .comic-drawer{position:fixed;inset:0;z-index:120;pointer-events:none;visibility:hidden;transition:visibility 0s .8s}
 .comic-drawer.is-open{pointer-events:auto;visibility:visible;transition:none}
 .comic-drawer__scrim{position:absolute;inset:0;background:rgba(20,20,20,.32);opacity:0;transition:opacity .6s var(--liquid)}
-.comic-drawer__panel{position:absolute;top:0;right:0;bottom:0;width:min(1116px,94vw);display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);transform:translate3d(100%,0,0);transition:transform .8s var(--liquid);outline:0}
+.comic-drawer__panel{position:absolute;top:0;right:0;bottom:0;width:min(1116px,94vw);display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);transform:translate3d(100%,0,0);transition:transform .8s var(--liquid)}
+.comic-drawer__panel:focus-visible{outline:2px solid var(--forest);outline-offset:-3px}
 .comic-drawer.is-open .comic-drawer__scrim{opacity:1}
 .comic-drawer.is-open .comic-drawer__panel{transform:none}
 .comic-drawer__head{display:flex;justify-content:space-between;align-items:center;padding:22px 29px;border-bottom:1px solid var(--line)}

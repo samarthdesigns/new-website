@@ -2,7 +2,7 @@
 [data-theme="site"]{
   --d-bg:var(--bg);--d-ink:var(--ink);--d-text:rgba(20,20,20,.72);--d-mut:var(--mut);--d-line:var(--line);
   --d-tile:var(--tile);--d-tile-2:var(--tile-2);--d-card:#fff;--d-accent:var(--forest);--d-accent-ink:#fff;--d-hl:var(--pink);
-  --d-display:var(--serif);--d-display-style:italic;--d-display-weight:400;--d-display-track:-.01em;
+  --d-display:var(--serif);--d-display-style:normal;--d-display-weight:400;--d-display-track:-.01em;
   --d-body:var(--sans);--d-num:var(--pixel);--d-label:var(--sans);--d-radius:14px;--d-radius-sm:8px
 }
 /* Agoda-inspired, taken from their flight search and checkout screens: my own approximation, not Agoda's design system. */
@@ -427,7 +427,7 @@ button{font:inherit;color:inherit}
 .cr--a .cr__ok{background:#a51f2a}.cr--t .cr__no{background:#e8701a}
 .cr--b{--acc:#0f8a95;--na:#0f8a95;--th:#3d434d;--chip:#e0f3f4;--chip-ink:#0b6b74}
 .cr--b .cr__hd{background:#fff;color:#2b2f36;border-top:6px solid #0f8a95;box-shadow:0 2px 8px rgba(0,0,0,.08);height:70px}
-.cr--b .cr__logo{font:italic 700 19px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;font-variant:small-caps;color:#2b2f36;display:flex;align-items:center;gap:8px}
+.cr--b .cr__logo{font:700 19px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;font-variant:small-caps;color:#2b2f36;display:flex;align-items:center;gap:8px}
 .cr--b .cr__logo::before{content:"";width:16px;height:16px;background:#0f8a95;transform:rotate(45deg)}
 .cr--b .cr__ok{background:#3a8a32}
 .cr--c{--rad:0;--acc:#000;--na:#6b6b6b;--th:#000;--warn:#ff4f1f;--chip:#f0f0f0;--chip-ink:#000;background:#fff;color:#000}
@@ -488,7 +488,7 @@ button{font:inherit;color:inherit}
 .is-editing .img-slot:hover{border-color:var(--d-accent);color:var(--d-accent)}
 .is-editing .slide img[data-o]:hover{outline:3px solid var(--d-accent);outline-offset:-3px}
 .is-editing .slide [data-r]{animation:none}
-.notes [data-f]:empty::before{content:attr(data-empty);opacity:.6;font-style:italic}
+.notes [data-f]:empty::before{content:attr(data-empty);opacity:.6;font-style:normal}
 .ed{position:absolute;right:16px;top:60px;z-index:7;width:min(380px,calc(100% - 32px));display:grid;gap:10px;padding:14px 16px;border-radius:var(--d-radius);background:var(--d-card);border:1px solid var(--d-line);box-shadow:0 18px 50px -24px rgba(0,0,0,.4);font-size:13px}
 .ed[hidden]{display:none}
 .ed__s{font-weight:600}

@@ -24,7 +24,7 @@
 .nda-lock svg{width:24px;height:24px}
 .wcard-nda:hover .nda-lock__ic svg{animation:ndaShake .5s var(--liquid)}
 @keyframes ndaShake{25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
-.nda-lock b{font:400 italic clamp(30px,3vw,40px)/1.1 var(--serif)}
+.nda-lock b{font:400 clamp(30px,3vw,40px)/1.1 var(--serif)}
 .nda-lock .nda-n{font:500 .45em/1 var(--mono);font-style:normal;letter-spacing:.06em;vertical-align:.5em;color:var(--ink)}
 .nda-sub{max-width:24ch;font-size:14px;line-height:1.4;color:var(--ink)}
 .nda-pill{display:inline-flex;align-items:center;height:38px;padding:0 18px;margin-top:4px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:transform .4s var(--liquid)}
@@ -37,7 +37,7 @@
 .nda-out button{border:0;background:none;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:underline;cursor:pointer}
 .nda-dlg{border:1px solid var(--line);border-radius:0;padding:32px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 .nda-dlg::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(4px)}
-.nda-dlg h2{margin:0 0 6px;font:400 italic 32px/1.15 var(--serif)}
+.nda-dlg h2{margin:0 0 6px;font:400 32px/1.15 var(--serif)}
 .nda-dlg p{margin:0 0 18px;color:var(--muted)}
 .nda-dlg label{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 .nda-dlg input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);background:#fff;font:500 15px var(--sans);color:var(--ink)}

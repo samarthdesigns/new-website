@@ -1,5 +1,6 @@
 /* STRIP: the case study as a full-screen 12-bit story */
-.story{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#f6f6f4;color:var(--ink,#141414);opacity:0;transition:opacity .26s ease;outline:none}
+.story{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#f6f6f4;color:var(--ink,#141414);opacity:0;transition:opacity .26s ease}
+.story:focus-visible,.strip:focus-visible{outline:2px solid var(--forest);outline-offset:-3px}
 .story.is-open{opacity:1}
 .story[hidden]{display:none}
 .story__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,3vw,36px) 0}
@@ -14,7 +15,7 @@
 .story__x:hover span{background:#fff;transform:rotate(135deg)}.story__x:hover span+span{transform:rotate(45deg)}
 .story__x:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 
-.strip{flex:1;min-height:0;display:flex;flex-direction:column;outline:none}
+.strip{flex:1;min-height:0;display:flex;flex-direction:column}
 .strip__stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .strip__cv{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
 .strip__says{position:absolute;inset:0;pointer-events:none}

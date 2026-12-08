@@ -1,7 +1,7 @@
 /* STORY — extrafazant.nl structure & motion (image-trail hero, tilted polaroid chapters,
    standard CTAs, pinned featured stack, marquee bands), dressed in the landing design system:
-   pixel + serif-italic type pair, 1340 grid, 90px bands with hairlines, tile chips, liquid CTAs. */
-.pg-story .sf{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.005em}
+   pixel + serif type pair, 1340 grid, 90px bands with hairlines, tile chips, liquid CTAs. */
+.pg-story .sf{font-family:var(--serif);font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.005em}
 .pg-story .hv{font-family:var(--pixel);font-weight:400;text-transform:none;letter-spacing:0}
 .pg-story .hv .wc{display:inline-block;font-variation-settings:"ELSH" var(--elsh,1)}
 .pg-story .hv .ww{display:inline-block;white-space:nowrap}
@@ -70,7 +70,7 @@
 .xproj.single .xslide .wcard__img{aspect-ratio:4/3}
 .xcaps{display:flex;flex-direction:column;justify-content:center;padding:18vh 0}
 .xcap{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;max-width:414px}
-.xcap .t{font:italic 400 36px/1.2 var(--serif);margin:0}
+.xcap .t{font:400 36px/1.2 var(--serif);margin:0}
 .xcap .d{font-size:16px;line-height:1.65;color:rgba(255,255,255,.66);margin:0}
 .xdark .cta{color:#fff;border-color:rgba(255,255,255,.2)}
 .xproj.single .xcap{min-height:0}
@@ -85,7 +85,7 @@
 .xb-track{display:flex;width:max-content;align-items:center;will-change:transform}
 .xb-track>span{font-size:36px;line-height:1;padding-right:.3em;white-space:nowrap}
 .xb-track .hv{font-family:var(--pixel)}
-.xb-track .sf{font-family:var(--serif);font-style:italic}
+.xb-track .sf{font-family:var(--serif);font-style:normal}
 .xb-track .xb-plus{font-family:var(--pixel);font-size:18px;color:var(--forest);padding:0 .9em 0 .6em;transform:translateY(-.08em)}
 
 @media (max-width:991px){

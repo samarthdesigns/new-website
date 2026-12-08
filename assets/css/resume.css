@@ -1,11 +1,12 @@
 /* resume page: flat, hairline bands, site tokens only */
 .rs-hero{padding-block:72px 45px}
 .rs-hero__in{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.rs-name{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.rs-name{font-family:var(--serif);font-style:normal;font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.01em;color:var(--ink)}
 .rs-role0{margin-top:10px;font-size:18px;font-weight:600;color:var(--ink)}
 .rs-contact{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mut)}
 .rs-contact a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .3s}
-.rs-contact a:hover{text-decoration-color:var(--ink)}
+.rs-contact a:hover,.rs-contact a:focus-visible{text-decoration-color:var(--ink)}
+.rs-contact a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 .rs-dot{color:var(--mut-2)}
 .rs-sec{padding-block:var(--band-sm)}
 .rs-grid{display:grid;grid-template-columns:200px 1fr;gap:24px 45px}

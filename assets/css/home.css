@@ -225,7 +225,7 @@ a.craft__stat:hover i{transform:translateX(4px)}
 .fun__b:hover:not(:disabled){color:#fff}.fun__b:hover:not(:disabled)::before{transform:scale(1)}
 .fun__b:disabled{opacity:.35;cursor:default}
 .fun__b:focus-visible,.fun__track:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
-.pg-home .fun__track{display:flex;gap:22px;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:0}
+.pg-home .fun__track{display:flex;gap:22px;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .fun__track::-webkit-scrollbar{display:none}
 .fun__s{flex:0 0 calc((100% - 44px)/3);min-width:0;scroll-snap-align:start;display:flex}
 .fun__s .wcard{flex:1}

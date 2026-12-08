@@ -8,7 +8,7 @@
 ## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
 
 URL: https://samarthnayyar.com/
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: Samarth Nayyar, product designer and design engineer in San Francisco. I build AI-native products and design systems: 100M+ users at Paytm, $500M+ in deals.
 
@@ -84,9 +84,9 @@ I came up through code, graphics and marketing, so I sweat the pixels and the bu
 
 ### Working with AI
 
-It started as ~~panic~~ “is AI taking my job?” Now it’s my fastest teammate. I set the vision, AI speeds up the making, and I build the systems that let a whole team work that way.
+It started as panic: "is AI taking my job?" Now it's my fastest teammate. I set the vision, write custom plugins, skills, and subagents, and ship coded experiences and components with the systems that let a whole team work that way.
 
-  * **Claude Code, Claude Design, Figma Make, BMAD and Copilot** I turn a design direction into a working prototype, often the same day. Claude Code also keeps Voyage evolving.
+  * **Antigravity, Claude Code, Claude Design, Figma Make, BMAD, and Copilot** I turn a design direction into a working coded prototype, often the same day. Antigravity and Claude Code also keep Voyage evolving as it morphs into a B2B service.
 
 [**3/wk** proposals with Voyage, up from 3 a month ](<case-studies/ai-native-design-system.html>)
 
@@ -119,7 +119,7 @@ Past
 ## Resume | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/resume.html
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco. 7+ years across fintech, AI and enterprise at Mphasis, Paytm and MakeMyTrip.
 
@@ -133,18 +133,18 @@ San Francisco, CA[512-590-5817](<tel:+15125905817>)[contact@samarthnayyar.com](<
 
 ## Summary
 
-Product Designer with 7+ years across fintech, AI, and enterprise products at Mphasis, Paytm, and MakeMyTrip. I built Voyage, an AI-native design system of 84,000 elements used by 5+ teams, and shipped chat payments to 100M+ users. Demos I built at Mphasis won $500M+ in deals in one year.
+Product Designer with 7+ years across Enterprise B2B, B2B SaaS, fintech, and AI products at Blink UX / Mphasis, Paytm, and MakeMyTrip. I built Voyage, an AI-native design system of 84,000 elements used by 5+ teams (now morphing into a B2B service), ship coded experiences using Antigravity, Claude Code, and Copilot with custom plugins, skills, and subagents, and shipped chat payments to 100M+ users. Demos I built at Mphasis won $500M+ in deals in one year.
 
 ## Experience
 
-### Product Designer, Mphasis
+### Product Designer, Blink UX / Mphasis
 
 Jul 2024 - Present
 
 Austin, TX
 
-  * Architected Voyage, an AI-friendly design system of 84,000 elements with white-label theming across 20+ client brands, built from research with 50+ designers and adopted by 5+ teams. It cut design turnaround 30%, then another 50% once it went AI-native, taking my team from 3 proposals a month to 3 a week.
-  * Directed AI-assisted prototypes in Claude Code, Dyad, and Figma for enterprise fintech workflows at leading US banks and asset managers. These demos won $500M+ in deals in one year, a sales result.
+  * Architected Voyage, an Enterprise B2B AI-native design system of 84,000 elements with white-label theming across 20+ client brands, built from research with 50+ designers and adopted by 5+ teams. Cut design turnaround 30%, then another 50% once it went AI-native, taking my team from 3 proposals a month to 3 a week; now morphing into a B2B service.
+  * Shipped coded Enterprise B2B prototypes and components using Antigravity, Claude Code, Copilot, and Figma Make, writing custom plugins, skills, and subagents for agentic research and design workflows at leading US banks and asset managers. These demos won $500M+ in deals in one year, a sales result.
   * Unified designers and engineers around 1 Storybook component library with documented specs, states, and patterns across 9 enterprise clients, cutting back-and-forth.
 
 ### Lead Product Designer, Carolinas Psychiatric Institute
@@ -153,9 +153,9 @@ Jan 2024 - May 2024
 
 Austin, TX Capstone Industrial Experience
 
-  * Led 3 designers and 2 developers, working with product managers and the business, on an AI-based digital doctor app that impacted 10,000+ medical service helpers.
+  * Led 3 designers and 2 developers, working with product managers and the business, on a B2B Healthcare SaaS AI digital doctor platform that impacted 10,000+ medical service helpers.
   * Established 1 design system in Figma and Storybook, scoped for current business needs and future leadership goals, with developer-ready components.
-  * Shaped the product vision and merged 4 services into 1 offering. Successful funding achieved.
+  * Shaped the product vision and merged 4 services into 1 B2B SaaS offering. Successful funding achieved.
 
 ### Senior Product Designer, ThinkQ AI
 
@@ -219,14 +219,14 @@ Product Design, UX Design, Design Systems, AI Product Design, Human-AI Interacti
 
 ### Tools
 
-Figma, FigJam, Claude Code, Dyad, Storybook, ProtoPie, Rive, React.js, Sketch, Miro, JIRA, Framer
+Figma, FigJam, Figma Make, Antigravity, Claude Code, Copilot, Claude Design, BMAD, Storybook, ProtoPie, Rive, React.js, Sketch, Miro, JIRA, Framer
 
 ---
 
 ## Product Design Case Studies | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/case-studies.html
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: Product design case studies by Samarth Nayyar: enterprise design systems, fintech at 100M+ user scale, healthcare and consumer apps, with the results.
 
@@ -391,7 +391,7 @@ Does "faster horses" hold up? I designed and ran an 8-person study and wrote the
 ## Story | How Samarth Nayyar Became a Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/story.html
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the work along the way.
 
@@ -451,13 +451,13 @@ GDG VIT Vellore Organizing Team
 
 A branding project to announce the board of GDSC VIT of 2017.
 
-[Learn More](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
+[View Project](<https://www.behance.net/gallery/62118577/GDSC-Organising-Committee>)
 
 Red A!ert
 
 A UI/UX project for an application designed to share images.
 
-[Learn More](<https://www.behance.net/gallery/62471851/Red-Alert>)
+[View Project](<https://www.behance.net/gallery/62471851/Red-Alert>)
 
 [SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
 
@@ -525,13 +525,13 @@ Cultivating Hope: Empowering Adolescents Through 'Hope House'
 
 This case study explores the collaborative project titled "Hope House," undertaken in partnership with a NGO based in Vellore.
 
-[Learn More](<case-studies/hope-house.html>)
+[Open Hope House](<case-studies/hope-house.html>)
 
 "Election Eye" - Ensuring Secure Voting
 
 This case study delves into the collaborative project known as "Election Eye," a groundbreaking initiative conducted in partnership with the Tamil Nadu Police.
 
-[Learn More](<case-studies/poll-police.html>)
+[Open Poll Police](<case-studies/poll-police.html>)
 
 [SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
 
@@ -613,13 +613,13 @@ Paytm Chat
 
 Chat and payments in one thread, right on Paytm's homepage. Send texts, photos and money to friends, split a group bill by sliding pizza slices, and react to every payment with custom stickers, all built from scratch in one of India's most regulated spaces.
 
-[Learn More](<case-studies/paytm-chat.html>)
+[Open Paytm Chat](<case-studies/paytm-chat.html>)
 
 Paytm Insider Vibes
 
 The ultimate social platform where you can build and join vibrant communities of like-minded individuals. Engage in meaningful discussions, earn experience levels, and even participate in exciting community events through polls.
 
-[Learn More](<case-studies/insider-vibes.html>)
+[Open Insider Vibes](<case-studies/insider-vibes.html>)
 
 [SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+SEE ALLPROJECTS+](<case-studies.html>)
 
@@ -683,13 +683,13 @@ Snapshot
 
 A camera that coaches you while you shoot, not after. Templates, pose guidance and live feedback built from 10 interviews and a survey, lifting usability (SUS) from 76 to 82.
 
-[Learn More](<case-studies/snapshot.html>)
+[Open Snapshot](<case-studies/snapshot.html>)
 
 Divergent Minds, Convergent Design
 
 A research paper testing the "faster horses" myth. Eight people across four backgrounds reviewed the same screens, showing how artistic training and industry experience shape what we notice in a design.
 
-[Learn More](<case-studies/divergent-minds-convergent-design.html>)
+[Read Paper](<case-studies/divergent-minds-convergent-design.html>)
 
 Chapter 17
 
@@ -713,7 +713,7 @@ AI Native Design System
 
 Voyage, an AI-native design system I built from zero on research with 50+ designers, now used by 5+ teams. It cut design turnaround 30%, then 50% more, and powers the demos behind $500M+ in enterprise deals.
 
-[Learn More](<case-studies/ai-native-design-system.html>)
+[Open Case Study](<case-studies/ai-native-design-system.html>)
 
 Chapter 18
 
@@ -736,7 +736,7 @@ Want to add to the story? Reach out at [contact@samarthnayyar.com](<mailto:conta
 ## AI Native Design System | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/ai-native-design-system.html
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: How I built Voyage, the design system behind $500M+ in deals, then made it AI-native with a human in the loop. 3 proposals a month became 3 a week.
 
@@ -750,7 +750,7 @@ Timeline: 2024 - Current
 
 Role: Product Designer
 
-Tools: Figma · Storybook · Claude Code · Chromatic · Adobe Creative Suite
+Tools: Figma, Storybook, Antigravity, Claude Code, Copilot, Chromatic, Adobe Creative Suite
 
 Proposals from my team: 3/mo → 3/wk
 
@@ -772,7 +772,7 @@ Product Designer on the pre-sales team. I owned it end to end: the research, the
 
   * ### What decisions did I make?
 
-One parent system instead of more one-off demos, with child systems for each team. When designers moved to AI tools, I gave every component a contract and a context file, then built a flow where AI reuses first, writes down what it can't do in a gaps.md, and a human decides what gets built. The cost was months of system work on a team that sells every week.
+One parent system instead of more one-off demos, with child systems for each team. When we started shipping coded experiences and components outside Figma, I gave every component a contract and a context file, then wrote custom plugins, skills, and subagents so AI reuses first, logs anything missing in gaps.md, and lets a human decide what gets built. The cost was months of system work on a team that sells every week.
 
   * ### What was the outcome?
 
@@ -836,7 +836,7 @@ Every demo became reusable across proposals. Design turnaround dropped 30%, and 
 
 ## Making it AI-native
 
-With AI, designers started building outside Figma, in Claude Code, Copilot, Claude Design and other tools. The system had to follow them there.
+With AI, designers started shipping coded experiences and components outside Figma, in Antigravity, Claude Code, Copilot, Claude Design, and other tools. The system had to follow them there.
 
 ### Level 2: docs for agents AI-assisted
 
@@ -856,7 +856,7 @@ It helped, but AI output still drifted: screens came out looking less and less l
 
 ### Level 3: Voyage AI, a process for agents AI-assisted
 
-The next version added a plugin and process contracts for every AI tool. AI builds only from existing components and writes anything it can't map into gaps.md. The screen always gets built, with the gaps marked. A designer decides which gaps are real. Only those get built, after agents check the related parent and child components. A Voyage admin approves anything joining the system, and Chromatic checks every component for accessibility, visuals and code. At each step the AI offers three options. Design turnaround fell a further 50%.
+The next version added custom plugins, skills, subagents, and process contracts for every AI tool. Agents build coded components and experiences only from existing Voyage parts, and write anything they cannot map into gaps.md. The screen always gets built, with the gaps marked. A designer decides which gaps are real. Only those get built, after subagents check the related parent and child components. A Voyage admin approves anything joining the system, and Chromatic checks every component for accessibility, visuals and code. At each step the AI offers three options. Design turnaround fell a further 50%.
 
 ## Output
 
@@ -872,7 +872,7 @@ Proposals from my team: 3/mo → 3/wk
 
 Teams using it: 5+
 
-My team went from 3 proposals a month to 3 a week. Designers build with AI and the output stays on Voyage, and the system keeps itself maintained through the same flow. The clients included some of the leading banks and financial firms in the US.
+My team went from 3 proposals a month to 3 a week. Designers ship coded experiences with AI and the output stays on Voyage, and the system keeps itself maintained through the same flow. The clients included some of the leading banks and financial firms in the US. Voyage is now being morphed into a B2B service.
 
 ## What I learned
 
@@ -888,7 +888,7 @@ Child systems and weekly merges let teams change Voyage for their own work witho
 
 ### Building outside Figma
 
-In Claude Code, Claude Design, BMAD and Copilot, designers started building outside Figma. Voyage’s contracts and context files go with them, find the gaps, and write down what it takes to fill each one.
+In Antigravity, Claude Code, Claude Design, BMAD, and Copilot, we moved from static mockups to shipping coded experiences and components. I wrote custom plugins, skills, and subagents that carry Voyage's contracts and context files into those tools, find the gaps, and log what it takes to fill each one.
 
 ### Automated checks
 
@@ -903,7 +903,7 @@ If I started Voyage again, I’d build the gaps.md flow on day one, not after th
 ## Airtel Payments Bank Merchant App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/airtel.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: Simplifying a cluttered merchant app for non-tech-savvy users on low-power devices, cutting feature-discovery time by 14%.
 
@@ -992,7 +992,7 @@ Looking back at these icons I'm worried about scalability. Would they translate 
 ## Divergent Minds, Convergent Design: UX Research Study | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/divergent-minds-convergent-design.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A research study on how designers from artistic versus non-artistic backgrounds spot usability issues, based on 8 interviews across 4 backgrounds.
 
@@ -1041,7 +1041,7 @@ View Full Research Paper
 ## Group Alarm: App Designed and Built Solo | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/group-alarm.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A solo-designed and built alarm app in Framer that lets one toggle disable an entire group of alarms at once. 1,000+ downloads, 20+ reviews.
 
@@ -1132,7 +1132,7 @@ Reviews: 20+
 ## Hope House: Mental Health App for an NGO | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/hope-house.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: Designing a mental health support app for an NGO where the central decision was making anonymity the default, not an afterthought.
 
@@ -1225,7 +1225,7 @@ Almost every engagement pattern I knew would have made this product worse. Somet
 ## Paytm Insider Vibes: Virtual Events Platform | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/insider-vibes.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: When COVID killed an events business overnight, I helped build its replacement in six months. 50,000 paying users in month one, 62% came back.
 
@@ -1237,7 +1237,7 @@ Timeline: June 2020 - July 2021
 
 Role: Lead Designer & Design System Manager
 
-Tools: Figma · After Effects · ProtoPie · Rive · CleverTap
+Tools: Figma, After Effects, ProtoPie, Rive, CleverTap
 
 paying users in month one: 50,000+
 
@@ -1372,7 +1372,7 @@ I'd also push back harder, in hindsight, on being kept out of the Angular-to-Rea
 ## MakeMyTrip Bus Checkout Redesign | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/makemytrip.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: Redesigning checkout for a bus booking platform serving 82M monthly users, improving speed by 72% and cutting drop-off by 34%.
 
@@ -1384,7 +1384,7 @@ Timeline: Dec 2019 - May 2020
 
 Role: Product Designer, Buses & Cabs
 
-Tools: Sketch · After Effects · Illustrator
+Tools: Sketch, After Effects, Illustrator
 
 Monthly Users: 82M+
 
@@ -1477,7 +1477,7 @@ Looking at that cab onboarding again, would bigger steps have worked better? The
 ## MoneyLingo: Financial Literacy App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/moneylingo.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A financial literacy app that pivoted from a board game to a quiz and stock simulation after testing showed the game felt too stressful.
 
@@ -1579,7 +1579,7 @@ Rounds of Feedback and Design: 3
 
 Custom Icons: 50+
 
-Sponsorship converting in-app coins into real investable money · partnerships with investment platforms or advisors to bridge learning and doing · a full curriculum for schools · micro-credentials people can share professionally.
+Sponsorship converting in-app coins into real investable money, partnerships with investment platforms or advisors to bridge learning and doing, a full curriculum for schools, and micro-credentials people can share professionally.
 
 NOTE FROM FUTURE SAMARTH
 
@@ -1590,7 +1590,7 @@ The best thing that happened here was a concept failing in front of ten people, 
 ## Paytm Chat: Chat Payments for 100M+ Users | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/paytm-chat.html
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: How I designed pay-first chat for Paytm's 100M monthly users. Drop-off fell from 34% to 12% over two releases and repeat payments rose 45%.
 
@@ -1719,7 +1719,7 @@ B won, but it still missed that people talk before paying. Listening after launc
 ## Planteria: Plant Care App Prototype | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/planteria.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A plant care app prototype tested with 8 users across 8 tasks, validated with SUS scoring, from UT Austin's UX Prototyping course.
 
@@ -1731,7 +1731,7 @@ Timeline: 2023
 
 Role: Product Designer
 
-Tools: Figma · After Effects · Illustrator
+Tools: Figma, After Effects, Illustrator
 
 Users tested: 8+
 
@@ -1838,7 +1838,7 @@ I'm still a bit proud of the animation work and a bit suspicious of it. Users li
 ## Poll Police: Election Security App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/poll-police.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A Flutter app built with the Tamil Nadu Police and Government of India, serving three voter, officer, and administrator roles across 70M+ people.
 
@@ -1922,7 +1922,7 @@ That killed a lot of otherwise-good ideas early: heavy maps, rich media, anythin
 
 ### Color for coordination not aesthetic
 
-Each of the three districts got its own theme, held consistently across backgrounds and containers, with contrast tuned so even plain black text stayed effortlessly readable.
+Each of the three districts got its own theme, held consistently across backgrounds and containers, with contrast tuned so even plain black text stayed readable.
 
 That sounds cosmetic. It isn't. An officer glancing at a colleague's screen knows the district instantly, without asking. Mid-election, that removes an entire category of miscommunication.
 
@@ -1941,7 +1941,7 @@ Three districts shipped. We designed for seventy million and deployed to a fract
 ## Snapshot: Content-First Photo App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/snapshot.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A content-first photo app that deliberately excluded a social feed, raising SUS scores from 76.25 to 82.27 through iterative testing.
 
@@ -1953,7 +1953,7 @@ Timeline: 2023
 
 Role: Product Designer
 
-Tools: Figma · After Effects · Illustrator
+Tools: Figma, After Effects, Illustrator
 
 Interviews: 10
 
@@ -2048,7 +2048,7 @@ We tested with 10 and got a good SUS score, and I'd treat that with more suspici
 ## Storewell: Grocery Inventory App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/storewell.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A grocery inventory app built after shadowing revealed people buy more in person than online, using a fridge-shelf metaphor for stock.
 
@@ -2060,7 +2060,7 @@ Timeline: 2023
 
 Role: Product Designer
 
-Tools: Figma · After Effects · Illustrator
+Tools: Figma, After Effects, Illustrator
 
 Interviews + Shadowing: 10+
 
@@ -2134,7 +2134,7 @@ Groceries became "stock," because people stock things. And the stocking list UI 
 
 ### Designed + Tested
 
-Five flows: build a shopping list · add bought items to stock · find storing tips · find recipes from what you have · find nearby food banks to share surplus.
+Five flows: build a shopping list, add bought items to stock, find storing tips, find recipes from what you have, and find nearby food banks to share surplus.
 
 ## The result
 
@@ -2153,7 +2153,7 @@ NOTE FROM FUTURE SAMARTH
 ## Winuall Ed-Tech Design System | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/winuall.html
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: A freelance ed-tech app with light mode default for students and dark mode default for teachers, designed around when each actually uses it.
 
@@ -2246,7 +2246,7 @@ I built four products and one design system as one person, and the system carrie
 ## Emoji Popup: One Key, Three Emojis That Fit What You Wrote | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/emoji-popup
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 Summary: Emoji Popup: a free desktop app for Windows, Mac and Linux. Press one key, get three emojis that fit what you wrote. Designed solo, with Claude as engineer.
 
@@ -2262,7 +2262,7 @@ So I built Emoji Popup. You type like normal, press one key, and a small card sh
 
 ## Role & Context
 
-Solo Product Designer · 2 days · 2026
+Solo Product Designer, 2 days (2026)
 
 ## Toolbox
 
@@ -2315,7 +2315,7 @@ Windows 10/11, macOS 13+, and Fedora with KDE Plasma 6. Not affiliated with Slac
 ## PopTalk: Calls That Stay Out of the Way | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/poptalk
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 
 Summary: PopTalk turns a Google Meet call into a small island and speaker bubbles that float over your work. Designed and built solo, with Claude as the engineer.
 
@@ -2331,7 +2331,7 @@ So I built PopTalk: a tiny island for call controls at the top of my screen, and
 
 ## Role & Context
 
-Solo Product Designer · 3 days · 2026
+Solo Product Designer, 3 days (2026)
 
 ## Toolbox
 

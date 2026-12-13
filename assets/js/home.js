@@ -538,13 +538,14 @@ varying vec2 v;uniform sampler2D T;uniform vec2 R;uniform vec2 C;uniform float t
   addEventListener('scroll', () => cur && hide(), {passive: true});
   const wop = document.querySelector('.wop-badge');
   if (wop) {
+    const sync = v => { wop.classList.toggle('is-on', v); wop.setAttribute('aria-expanded', String(v)); };
     wop.addEventListener('click', e => {
       if (!matchMedia('(hover:none)').matches && e.detail > 0) return;
-      e.stopPropagation(); wop.classList.toggle('is-on');
+      e.stopPropagation(); sync(!wop.classList.contains('is-on'));
     });
-    document.addEventListener('click', e => { if (!wop.contains(e.target)) wop.classList.remove('is-on'); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') { wop.classList.remove('is-on'); wop.blur(); } });
-    addEventListener('scroll', () => wop.classList.remove('is-on'), {passive: true});
+    document.addEventListener('click', e => { if (!wop.contains(e.target)) sync(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { sync(false); wop.blur(); } });
+    addEventListener('scroll', () => sync(false), {passive: true});
   }
 })();
 

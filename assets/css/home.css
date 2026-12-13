@@ -176,22 +176,39 @@
 .ltip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font:500 12px/1.3 var(--sans);letter-spacing:.01em;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 6px)) scale(.92);transform-origin:50% 100%;transition:opacity .2s var(--liquid),transform .35s var(--liquid)}
 .ltip.is-on{opacity:1;transform:translate(-50%,calc(-100% - 10px)) scale(1)}
 .ltip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:inherit;transform:rotate(45deg);border-radius:1px}
-/* Wall of Portfolios featured card: top right below music pill, top bar sweeps & card expands on hover */
-.wop-badge{position:absolute;top:18px;right:max(var(--gutter),calc((100% - var(--max))/2));z-index:15;width:118px;margin:0;padding:0;border:1px solid var(--line);background:var(--bg);font:inherit;color:inherit;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:width .5s var(--liquid),background-color .4s var(--liquid),border-color .4s var(--liquid)}
-.wop-badge::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--forest);transform-origin:left center;transform:scaleX(0);transition:transform .55s var(--liquid)}
-.wop-badge__in{display:block;padding:10px 11px;transition:padding .5s var(--liquid)}
-.wop-badge__head{display:flex;align-items:center}
-.wop-badge__logo{width:94px;height:44px;flex:none;display:block}
-.wop-badge__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .52s var(--liquid)}
-.wop-badge__copy{display:block;overflow:hidden;min-height:0;width:208px}
-.wop-badge__copy>span{display:block;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font:400 13px/1.5 var(--sans);color:var(--mut);opacity:0;transform:translateY(6px);transition:opacity .3s var(--liquid),transform .5s var(--liquid)}
-.wop-badge:hover,.wop-badge:focus-visible,.wop-badge.is-on{width:min(242px,calc(100vw - 2*var(--gutter)));background:var(--bg2);border-color:rgba(20,20,20,.24)}
-.wop-badge:hover::before,.wop-badge:focus-visible::before,.wop-badge.is-on::before{transform:scaleX(1)}
-.wop-badge:hover .wop-badge__in,.wop-badge:focus-visible .wop-badge__in,.wop-badge.is-on .wop-badge__in{padding:14px 16px}
+/* Wall of Portfolios badge: single clean badge at rest (no outer box), springs open with sparks + top sweep on hover */
+.wop-badge{position:absolute;top:18px;right:max(var(--gutter),calc((100% - var(--max))/2));z-index:15;width:auto;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.34,1.6,.64,1)}
+.wop-badge__card{position:relative;display:block;width:96px;border:1px solid #1d1d1d;border-radius:5px;background:#fff;overflow:hidden;transition:width .5s var(--liquid),border-radius .45s var(--liquid),border-color .4s var(--liquid)}
+.wop-badge__card::before{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:var(--forest);z-index:2;transform-origin:left center;transform:scaleX(0);transition:transform .5s var(--liquid)}
+.wop-badge__top{display:flex;align-items:center;height:16.5px;padding-inline:0;border-bottom:1px solid #1d1d1d;transition:height .45s var(--liquid),padding .45s var(--liquid),border-color .4s var(--liquid)}
+.wop-badge__top img{width:94px;height:16.5px;flex:none;display:block}
+.wop-badge__mid{display:flex;align-items:center;height:27.5px;padding-inline:0;transition:height .45s var(--liquid),padding .45s var(--liquid)}
+.wop-badge__mid img{width:94px;height:27.1px;flex:none;display:block;transform-origin:left center;transition:transform .5s cubic-bezier(.34,1.6,.64,1)}
+.wop-badge__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--liquid)}
+.wop-badge__copy{display:block;overflow:hidden;min-height:0;width:232px}
+.wop-badge__copy>span{display:block;margin:2px 12px 13px;padding-top:10px;border-top:1px solid var(--line);font:400 13px/1.5 var(--sans);color:var(--mut);opacity:0;transform:translateY(8px);transition:opacity .32s var(--liquid),transform .5s var(--liquid)}
+.wop-badge__sparks{position:absolute;inset:0;pointer-events:none}
+.wop-badge__sparks i{position:absolute;width:5px;height:5px;opacity:0;transform:scale(0)}
+.wop-badge__sparks i:nth-child(1){left:-8px;top:-8px;background:var(--gold)}
+.wop-badge__sparks i:nth-child(2){right:-8px;top:-6px;background:var(--pink)}
+.wop-badge__sparks i:nth-child(3){left:-10px;bottom:-6px;background:var(--forest)}
+.wop-badge__sparks i:nth-child(4){right:-8px;bottom:-8px;background:var(--blue)}
+.wop-badge:hover,.wop-badge:focus-visible,.wop-badge.is-on{transform:translateY(-3px)}
+.wop-badge:hover .wop-badge__card,.wop-badge:focus-visible .wop-badge__card,.wop-badge.is-on .wop-badge__card{width:min(234px,calc(100vw - 2*var(--gutter)));border-radius:7px;border-color:rgba(20,20,20,.28)}
+.wop-badge:hover .wop-badge__card::before,.wop-badge:focus-visible .wop-badge__card::before,.wop-badge.is-on .wop-badge__card::before{transform:scaleX(1)}
+.wop-badge:hover .wop-badge__top,.wop-badge:focus-visible .wop-badge__top,.wop-badge.is-on .wop-badge__top{height:28px;padding-inline:12px;border-bottom-color:var(--line)}
+.wop-badge:hover .wop-badge__mid,.wop-badge:focus-visible .wop-badge__mid,.wop-badge.is-on .wop-badge__mid{height:38px;padding-inline:12px}
+.wop-badge:hover .wop-badge__mid img,.wop-badge:focus-visible .wop-badge__mid img,.wop-badge.is-on .wop-badge__mid img{transform:scale(1.05)}
 .wop-badge:hover .wop-badge__more,.wop-badge:focus-visible .wop-badge__more,.wop-badge.is-on .wop-badge__more{grid-template-rows:1fr}
 .wop-badge:hover .wop-badge__copy>span,.wop-badge:focus-visible .wop-badge__copy>span,.wop-badge.is-on .wop-badge__copy>span{opacity:1;transform:none;transition-delay:.08s}
-@media (max-width:900px){.wop-badge{top:14px}.wop-badge__copy{width:min(208px,calc(100vw - 2*var(--gutter) - 34px))}}
-@media (prefers-reduced-motion:reduce){.ltag,.ltag__i,.ltip,.wop-badge,.wop-badge::before,.wop-badge__in,.wop-badge__more,.wop-badge__copy>span{transition:none}}
+.wop-badge:hover .wop-badge__sparks i,.wop-badge:focus-visible .wop-badge__sparks i,.wop-badge.is-on .wop-badge__sparks i{animation:wop-spark .6s var(--liquid) forwards}
+.wop-badge:hover .wop-badge__sparks i:nth-child(2),.wop-badge.is-on .wop-badge__sparks i:nth-child(2){animation-delay:.05s}
+.wop-badge:hover .wop-badge__sparks i:nth-child(3),.wop-badge.is-on .wop-badge__sparks i:nth-child(3){animation-delay:.08s}
+.wop-badge:hover .wop-badge__sparks i:nth-child(4),.wop-badge.is-on .wop-badge__sparks i:nth-child(4){animation-delay:.11s}
+@keyframes wop-spark{0%{opacity:0;transform:translate(0,0) scale(0)}35%{opacity:1;transform:translate(var(--sx,-4px),var(--sy,-4px)) scale(1.1)}100%{opacity:0;transform:translate(calc(var(--sx,-4px)*2.2),calc(var(--sy,-4px)*2.2)) scale(.5)}}
+.wop-badge__sparks i:nth-child(1){--sx:-4px;--sy:-4px}.wop-badge__sparks i:nth-child(2){--sx:4px;--sy:-4px}.wop-badge__sparks i:nth-child(3){--sx:-4px;--sy:4px}.wop-badge__sparks i:nth-child(4){--sx:4px;--sy:4px}
+@media (max-width:900px){.wop-badge{top:14px}.wop-badge__copy{width:min(232px,calc(100vw - 2*var(--gutter) - 2px))}}
+@media (prefers-reduced-motion:reduce){.ltag,.ltag__i,.ltip,.wop-badge,.wop-badge__card,.wop-badge__card::before,.wop-badge__top,.wop-badge__mid,.wop-badge__mid img,.wop-badge__more,.wop-badge__copy>span{transition:none}.wop-badge__sparks i{animation:none!important}}
 
 /* craft cards: content tilts toward the cursor (or with scroll on touch), a soft spotlight follows, proof stat per card */
 .crafts__grid{position:relative}

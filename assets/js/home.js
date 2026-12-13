@@ -157,9 +157,12 @@ SN.hush = p => setTimeout(() => { if (!p.mad) { p.say.textContent = ''; p.say.st
       legs: ['...T....T...', '....T..T....']},
     grok: {c: {K:'#111111', W:'#ffffff'}, rows: [
       '...KKKKKK...','..KKKKKKKW..','.KKKKKKKWKK.','.KWKKWKWKKK.','.KKKKKWKKKK.','.KKKKWKKKKK.','..KKWKKKKK..','..WKKKKKK...'],
-      legs: ['...K....K...', '....K..K....']}
+      legs: ['...K....K...', '....K..K....']},
+    antigravity: {c: {B:'#4285F4', R:'#EA4335', Y:'#FBBC04', G:'#34A853', K:'#1d1d1f'}, rows: [
+      '....BBBB....','...BBBBBB...','..BBRRRRBB..','..BRKRRKRB..','..YYRRRRGG..','.YYYY..GGGG.','.YYY....GGG.','YY........GG'],
+      legs: ['..Y......G..', '...Y....G...']}
   };
-  const SETS = {pd: ['figma', 'sketch', 'illustrator', 'framer'], de: ['claude', 'gpt', 'grok']};
+  const SETS = {pd: ['figma', 'sketch', 'illustrator', 'framer'], de: ['claude', 'gpt', 'grok', 'antigravity']};
   const rects = (rows, c, y0) => rows.map((r, y) => [...r].map((ch, x) => ch === '.' ? '' :
     `<rect x="${x}" y="${y + y0}" width="1.02" height="1.02" fill="${c[ch]}"/>`).join('')).join('');
   const makePet = name => {
@@ -168,7 +171,7 @@ SN.hush = p => setTimeout(() => { if (!p.mad) { p.say.textContent = ''; p.say.st
     el.innerHTML = `<div class="pet__in"><svg viewBox="0 0 ${w} ${h}"><g class="bd">${rects(s.rows, s.c, 0)}</g>` +
       `<g class="f1">${rects([s.legs[0]], s.c, h - 1)}</g><g class="f2">${rects([s.legs[1]], s.c, h - 1)}</g></svg></div>`;
     const say = document.createElement('span'); say.className = 'pet__say'; el.appendChild(say);
-    layer.appendChild(el); const pet = {el, inn: el.firstElementChild, svg: el.querySelector('svg'), say, ar: w / h, flipText: name !== 'illustrator', d: 0, spd: 0, rot: 0, st: 1, fc: 1};
+    layer.appendChild(el); const pet = {el, inn: el.firstElementChild, svg: el.querySelector('svg'), say, ar: w / h, flipText: name !== 'illustrator' && name !== 'antigravity', d: 0, spd: 0, rot: 0, st: 1, fc: 1};
     pet.mb = SN.mblur(pet.inn);
     el.addEventListener('pointerenter', () => annoy(pet)); el.addEventListener('pointerleave', () => calm(pet));
     return pet;

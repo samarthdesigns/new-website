@@ -50,6 +50,7 @@
     });
     tl.from(pcs, {yPercent: 105, duration: .9, stagger: .025}, .05)
       .to(pcs, {'--elsh': 1, duration: 1.1, ease: 'power2.out', stagger: .025}, .15)
+      .from('.wop-badge', {opacity: 0, y: 8, duration: .7}, .15)
       .fromTo('.hero', {'--draw': 0}, {'--draw': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
 
     /* liquidPixels: hover a letter → droplets, elastic settle */
@@ -535,6 +536,16 @@ varying vec2 v;uniform sampler2D T;uniform vec2 R;uniform vec2 C;uniform float t
   document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest(TIP); if (t) show(t); });
   document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest(TIP)) hide(); });
   addEventListener('scroll', () => cur && hide(), {passive: true});
+  const wop = document.querySelector('.wop-badge');
+  if (wop) {
+    wop.addEventListener('click', e => {
+      if (!matchMedia('(hover:none)').matches && e.detail > 0) return;
+      e.stopPropagation(); wop.classList.toggle('is-on');
+    });
+    document.addEventListener('click', e => { if (!wop.contains(e.target)) wop.classList.remove('is-on'); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { wop.classList.remove('is-on'); wop.blur(); } });
+    addEventListener('scroll', () => wop.classList.remove('is-on'), {passive: true});
+  }
 })();
 
 /* craft cards: content leans toward the cursor with a soft white sheen; on touch screens the card in the middle

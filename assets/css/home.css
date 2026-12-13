@@ -176,7 +176,17 @@
 .ltip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font:500 12px/1.3 var(--sans);letter-spacing:.01em;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 6px)) scale(.92);transform-origin:50% 100%;transition:opacity .2s var(--liquid),transform .35s var(--liquid)}
 .ltip.is-on{opacity:1;transform:translate(-50%,calc(-100% - 10px)) scale(1)}
 .ltip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:inherit;transform:rotate(45deg);border-radius:1px}
-@media (prefers-reduced-motion:reduce){.ltag,.ltag__i,.ltip{transition:none}}
+/* Wall of Portfolios featured badge: top right below music pill, turns 8-bit + shows tooltip on hover/focus/tap */
+.wop-badge{position:absolute;top:18px;right:max(var(--gutter),calc((100% - var(--max))/2));z-index:5;width:94px;height:44px;margin:0;padding:0;border:0;border-radius:5px;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--liquid)}
+.wop-badge img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .12s steps(2)}
+.wop-badge__px{opacity:0;image-rendering:pixelated;image-rendering:crisp-edges}
+.wop-badge:hover,.wop-badge:focus-visible,.wop-badge.is-on{transform:translateY(-1px)}
+.wop-badge:hover .wop-badge__reg,.wop-badge:focus-visible .wop-badge__reg,.wop-badge.is-on .wop-badge__reg{opacity:0}
+.wop-badge:hover .wop-badge__px,.wop-badge:focus-visible .wop-badge__px,.wop-badge.is-on .wop-badge__px{opacity:1}
+.wop-badge__tip{position:absolute;right:0;top:calc(100% + 10px);z-index:60;pointer-events:none;width:max-content;max-width:min(360px,calc(100vw - 2*var(--gutter)));padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font:500 12px/1.3 var(--sans);letter-spacing:.01em;text-align:left;opacity:0;transform:translateY(-4px) scale(.94);transform-origin:top right;transition:opacity .2s var(--liquid),transform .35s var(--liquid)}
+.wop-badge__tip::after{content:"";position:absolute;right:43px;top:-4px;width:8px;height:8px;background:inherit;transform:rotate(45deg);border-radius:1px}
+.wop-badge:hover .wop-badge__tip,.wop-badge:focus-visible .wop-badge__tip,.wop-badge.is-on .wop-badge__tip{opacity:1;transform:translateY(0) scale(1)}
+@media (prefers-reduced-motion:reduce){.ltag,.ltag__i,.ltip,.wop-badge,.wop-badge img,.wop-badge__tip{transition:none}}
 
 /* craft cards: content tilts toward the cursor (or with scroll on touch), a soft spotlight follows, proof stat per card */
 .crafts__grid{position:relative}

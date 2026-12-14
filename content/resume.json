@@ -1,0 +1,100 @@
+{
+  "name": "Samarth Nayyar",
+  "role": "Product Designer",
+  "location": "San Francisco, CA",
+  "phone": "512-590-5817",
+  "email": "contact@samarthnayyar.com",
+  "summary": "Product Designer with 7+ years across Enterprise B2B, B2B SaaS, fintech, and AI products at Blink UX / Mphasis, Paytm, and MakeMyTrip. I built Voyage, an AI-native design system of 84,000 elements used by 5+ teams (now morphing into a B2B service), ship coded experiences using Antigravity, Claude Code, and Copilot with custom plugins, skills, and subagents, and shipped chat payments to 100M+ users. Demos I built at Mphasis won $500M+ in deals in one year.",
+  "experience": [
+    {
+      "role": "Product Designer",
+      "org": "Blink UX / Mphasis",
+      "dates": "Jul 2024 - Present",
+      "meta": "Austin, TX",
+      "bullets": [
+        "Architected Voyage, an Enterprise B2B AI-native design system of 84,000 elements with white-label theming across 20+ client brands, built from research with 50+ designers and adopted by 5+ teams. Cut design turnaround 30%, then another 50% once it went AI-native, taking my team from 3 proposals a month to 3 a week; now morphing into a B2B service.",
+        "Shipped coded Enterprise B2B prototypes and components using Antigravity, Claude Code, Copilot, and Figma Make, writing custom plugins, skills, and subagents for agentic research and design workflows at leading US banks and asset managers. These demos won $500M+ in deals in one year, a sales result.",
+        "Unified designers and engineers around 1 Storybook component library with documented specs, states, and patterns across 9 enterprise clients, cutting back-and-forth."
+      ]
+    },
+    {
+      "role": "Lead Product Designer",
+      "org": "Carolinas Psychiatric Institute",
+      "dates": "Jan 2024 - May 2024",
+      "meta": "Austin, TX · Capstone Industrial Experience",
+      "bullets": [
+        "Led 3 designers and 2 developers, working with product managers and the business, on a B2B Healthcare SaaS AI digital doctor platform that impacted 10,000+ medical service helpers.",
+        "Established 1 design system in Figma and Storybook, scoped for current business needs and future leadership goals, with developer-ready components.",
+        "Shaped the product vision and merged 4 services into 1 B2B SaaS offering. Successful funding achieved."
+      ]
+    },
+    {
+      "role": "Senior Product Designer",
+      "org": "ThinkQ AI",
+      "dates": "May 2023 - Jul 2023",
+      "meta": "Austin, TX · Summer Industrial Experience",
+      "bullets": [
+        "Pioneered the 0-1 design of an AI-ready, gamified travel product in 3 months, ending in developer-ready components.",
+        "Orchestrated developers, business leaders, marketing, and visual designers (4 functions) in an agile setting around 1 design system.",
+        "Cultivated brand positioning from 2 angles, product and social media, which set the visual direction."
+      ]
+    },
+    {
+      "role": "Product Designer",
+      "org": "Paytm",
+      "dates": "Jun 2020 - Jul 2022",
+      "meta": "Gurugram, India",
+      "bullets": [
+        "Drove research for Paytm Chat with 10+ current and 10+ lapsed users. Payment was the reason people opened a chat, and pay-first onboarding cut drop-off from 34% to 12% versus chat-first, a model competitors copied within 6 months.",
+        "Built Paytm Chat's chat-payments primitives with 2 designers and 5 developers over 6 months, clearing legal, business, and management sign-off and shipping to 100M+ users.",
+        "Spearheaded Insider Vibes, a 0-1 events platform with 3 user roles, onboarding 50,000+ paying users in month one at a 62% return rate. A test where 70% disliked QR codes on a moving background led me to same-wifi recognition and code sharing.",
+        "Scaled 3 cross-platform design libraries and UI kits used by 250+ designers across 12 teams."
+      ]
+    },
+    {
+      "role": "Product Designer",
+      "org": "MakeMyTrip",
+      "dates": "Dec 2019 - May 2020",
+      "meta": "Gurugram, India · Moved into a new role",
+      "bullets": [
+        "Streamlined the bus checkout flow for 82M monthly users, delivering 72% faster checkout and 34% lower drop-off while keeping cross-sell revenue by changing when it appeared.",
+        "Engineered 1 universal seat-selection system that adapted to 4 bus layouts instead of one-off screens.",
+        "Designed illustrated airport cab instructions and A/B tested 2 versions, picking the winner with support-call data."
+      ]
+    },
+    {
+      "role": "Product Designer (Intern)",
+      "org": "Airtel Payments Bank",
+      "dates": "May 2019 - Jul 2019",
+      "meta": "Gurugram, India · Internship",
+      "bullets": [
+        "Transformed a 60-feature merchant app for 1M+ non-technical users on low-power devices around the 2-3 features field research showed they used, delivering 14% faster feature discovery and lower support load.",
+        "Delivered 100+ custom icons grouped by category for at-a-glance recognition without reading."
+      ]
+    },
+    {
+      "role": "Product Designer / Web Developer",
+      "org": "Vicara",
+      "dates": "Dec 2017 - Jul 2019",
+      "meta": "Remote · Part time during university",
+      "bullets": [
+        "Owned 1 design system for the KAI wearable's new brand and product, plus a desktop toolkit, and coded the website in Webflow, Framer, React.js, and Node.js.",
+        "Championed the Indiegogo launch, designing the page and writing the content for a campaign that raised over $100,000."
+      ]
+    }
+  ],
+  "education": [
+    "M.S., Information Systems, UX Specialization, University of Texas at Austin, Aug 2022 - May 2024 (GPA 4.0/4.0)",
+    "B.Tech, Electronics and Communication Engineering, Vellore Institute of Technology, Aug 2016 - May 2020 (GPA 3.6/4.0)"
+  ],
+  "skills": [
+    {
+      "category": "Design & Research",
+      "items": "Product Design, UX Design, Design Systems, AI Product Design, Human-AI Interaction, Interaction Design, User Research, Research Synthesis, Usability Testing, Prototyping, User Flows, Enterprise UX, Fintech, Accessibility (WCAG)"
+    },
+    {
+      "category": "Tools",
+      "items": "Figma, FigJam, Figma Make, Antigravity, Claude Code, Copilot, Claude Design, BMAD, Storybook, ProtoPie, Rive, React.js, Sketch, Miro, JIRA, Framer"
+    }
+  ]
+}

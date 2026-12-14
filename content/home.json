@@ -1,0 +1,88 @@
+{
+  "wopNote": "Only 30% of the submissions get featured; so I guess yay!",
+  "featuredWork": [
+    {
+      "no": "(01)",
+      "title": "AI Native Design System",
+      "href": "case-studies/ai-native-design-system.html",
+      "aiAssisted": true,
+      "summary": "Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.",
+      "chips": [
+        "Design Systems",
+        "Agent workflows",
+        "UX Design",
+        "Research"
+      ]
+    },
+    {
+      "no": "(02)",
+      "title": "Paytm Chat",
+      "href": "case-studies/paytm-chat.html",
+      "aiAssisted": false,
+      "summary": "Users were leaving for Google Pay's chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.",
+      "chips": [
+        "UX Design",
+        "Research"
+      ]
+    },
+    {
+      "no": "(03)",
+      "title": "Paytm Insider",
+      "href": "case-studies/insider-vibes.html",
+      "aiAssisted": false,
+      "summary": "COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.",
+      "chips": [
+        "Design Systems",
+        "0→1",
+        "A/B Testing",
+        "Research",
+        "UX Design"
+      ]
+    }
+  ],
+  "funLede": "Random ideas at 2 AM, fuelled by caffeine and paid for with baggy eyes the next morning. These projects bring me joy!",
+  "funProjects": [
+    {
+      "title": "PopTalk",
+      "href": "fun/poptalk.html",
+      "aiAssisted": true,
+      "summary": "Google Meet calls as a tiny island and speaker bubbles that float over your work."
+    },
+    {
+      "title": "Emoji Popup",
+      "href": "fun/emoji-popup.html",
+      "aiAssisted": true,
+      "summary": "Press one key and a small card shows three emojis that fit what you just wrote."
+    },
+    {
+      "title": "Group Alarm",
+      "href": "case-studies/group-alarm.html",
+      "aiAssisted": false,
+      "summary": "Five alarms, one intention: get me up. I designed alarm groups with one switch each: 1,000+ downloads."
+    }
+  ],
+  "aboutParagraphs": [
+    "I'm Samarth, a designer with 7+ years of experience who comes from a background in development and marketing. Funnily enough, my first career choice was to code, but I realized that what I cared about most in code was how people use it. So I pivoted, and what a pivot it was (Chandler, this is how you PIVOT!).",
+    "Since then I have spent my career designing clean, simple experiences with a big focus on balancing visuals and UX. Over time I have explored the operations behind designing these experiences, and I bring expertise in design systems, both the traditional kind and AI-native ones."
+  ],
+  "stats": [
+    {
+      "value": "7+",
+      "label": "Years of Experience"
+    },
+    {
+      "value": "100M+",
+      "label": "Users Reached"
+    },
+    {
+      "value": "$500M+",
+      "label": "Enterprise Deals Supported"
+    },
+    {
+      "value": "5+",
+      "label": "Design Systems Created"
+    }
+  ],
+  "contactHeadline": "Always up for a conversation about UX, design systems or AI-native tooling",
+  "footerNote": "© 2026 Samarth Nayyar. Powered by Caffeine and the love for design."
+}

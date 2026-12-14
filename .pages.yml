@@ -1,0 +1,140 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: home
+    label: Home Page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: wopNote
+        label: Wall of Portfolios Hover Note
+        type: string
+      - name: featuredWork
+        label: Featured Work
+        type: object
+        list: true
+        fields:
+          - name: no
+            label: Number
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: href
+            label: Page URL
+            type: string
+          - name: aiAssisted
+            label: AI-Assisted Tag
+            type: boolean
+          - name: summary
+            label: Summary
+            type: text
+          - name: chips
+            label: Tags
+            type: string
+            list: true
+      - name: funLede
+        label: Fun Projects Intro
+        type: text
+      - name: funProjects
+        label: Fun Projects
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: href
+            label: Page URL
+            type: string
+          - name: aiAssisted
+            label: AI-Assisted Tag
+            type: boolean
+          - name: summary
+            label: Summary
+            type: text
+      - name: aboutParagraphs
+        label: About Me Paragraphs
+        type: text
+        list: true
+      - name: stats
+        label: At a Glance Stats
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Value
+            type: string
+          - name: label
+            label: Label
+            type: string
+      - name: contactHeadline
+        label: Contact Headline
+        type: string
+      - name: footerNote
+        label: Footer Note
+        type: string
+
+  - name: resume
+    label: Resume Page
+    type: file
+    path: content/resume.json
+    format: json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: Primary Role Label
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: email
+        label: Public Email
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: org
+            label: Company
+            type: string
+          - name: dates
+            label: Dates
+            type: string
+          - name: meta
+            label: Location & Context
+            type: string
+          - name: bullets
+            label: Highlights
+            type: text
+            list: true
+      - name: education
+        label: Education
+        type: string
+        list: true
+      - name: skills
+        label: Skills
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Category
+            type: string
+          - name: items
+            label: Items
+            type: text

@@ -33,9 +33,10 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: SEO build (schema, sitemap, llms-full.txt)
+      - name: CMS + SEO build (content sync, schema, sitemap, llms-full.txt)
         run: |
           pip install --quiet beautifulsoup4==4.15.0 html2text==2025.4.15
+          python3 .github/cms/build.py
           python3 .github/seo/build.py
 
       - name: Commit cleaned files and rebuild Pages

@@ -5,7 +5,7 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
 ## Owner & Voice
 - **Owner:** Samarth Nayyar — Product Designer & Design Engineer in San Francisco (7+ years).
 - **Communication:** Be direct, concise, and technical. Ship working code and verify changes live in a browser before reporting success.
-- **Public contact email:** `contact@samarthnayyar.com` (resumes for applications use `samarthnayyar123@gmail.com`).
+- **Public contact email:** `contact@samarthnayyar.com`.
 - **Title rule:** Show both `Product Designer` and `Design Engineer` everywhere (including SEO), except inside individual case-study role rows.
 
 ## Design System Rules

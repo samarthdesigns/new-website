@@ -93,9 +93,6 @@ content:
       - name: location
         label: Location
         type: string
-      - name: phone
-        label: Phone
-        type: string
       - name: email
         label: Public Email
         type: string

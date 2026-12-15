@@ -29,21 +29,7 @@
   Production does the same with a real 302 from the Fly.io link service.
 */
 (function () {
-  // slug -> [destination, company, role]. Test entries only.
-  var LINKS = {
-    "test-alpha": ["/", "test-alpha-co", "Test role A"],
-    "test-beta":  ["/case-studies/ai-native-design-system.html", "test-beta-co", "Test role B"]
-  };
-  var m = location.pathname.toLowerCase().match(/^\/r\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
-  if (!m) { document.getElementById("nf").hidden = false; return; }
-  var slug = m[1];
-  var row = Object.prototype.hasOwnProperty.call(LINKS, slug) ? LINKS[slug] : ["/", "unknown", ""];
-  var app = encodeURIComponent(JSON.stringify({ s: slug, c: row[1], r: row[2] }));
-  document.cookie = "sn_app=" + app + "; Path=/; Max-Age=2592000; SameSite=Lax; Secure";
-  document.cookie = "sn_new=1; Path=/; Max-Age=600; SameSite=Lax; Secure";
-  document.getElementById("go-link").href = row[0];
-  document.getElementById("go").hidden = false;
-  location.replace(row[0]);
+  document.getElementById("nf").hidden = false;
 })();
 </script>
 </body>

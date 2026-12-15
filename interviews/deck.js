@@ -2,7 +2,6 @@
    deck.bin and assets/img/locked/*.bin share one format: salt(16) | iv(12) | AES-256-GCM, PBKDF2-SHA256 250k. */
 (() => {
   const app = document.getElementById('app');
-  const KEY = 'sn-interviews';
   // /interviews/public: view-only. Loads the sanitised deck.json (no hidden slides, no notes); nothing here can edit or publish.
   const PUB = document.documentElement.dataset.mode === 'public';
   const keys = new Map();
@@ -57,7 +56,6 @@
     data = JSON.parse(new TextDecoder().decode(await decrypt(buf, pass)));
     loadedSha = (r.headers.get('etag') || '').replace(/"/g, '');
     pw = pass;
-    sessionStorage.setItem(KEY, pass);
     await loadNda().catch(() => {});
   }
   /* NDA case studies live only in the gated /nda folder (served to this login, never public). They are added to the
@@ -131,6 +129,8 @@
   /* ---------- helpers */
   const fmtDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const pad = n => String(n).padStart(2, '0');
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeHref = h => /^(https?:|mailto:|tel:|#|\/)/i.test(String(h || '').trim()) ? esc(h) : '#';
   /* Base decks ("All"): the intro and each case study on their own. They edit data.sections, the template.
      Company decks carry their own copy in deck.sections, made from the template when the deck is created,
      so editing one company deck never touches the template or another company. */
@@ -147,7 +147,7 @@
   }
   function bindTop(deck) {
     bindTheme(app, deck);
-    app.querySelector('[data-lock]')?.addEventListener('click', async () => { sessionStorage.removeItem(KEY); await fetch('/api/interviews/logout', { method: 'POST' }).catch(() => {}); location.hash = ''; location.reload(); });
+    app.querySelector('[data-lock]')?.addEventListener('click', async () => { pw = null; await fetch('/api/interviews/logout', { method: 'POST' }).catch(() => {}); location.hash = ''; location.reload(); });
   }
 
   /* ---------- hub */
@@ -237,30 +237,30 @@
   function visual(v) {
     if (!v) return '';
     if (v.html) return v.html;
-    if (v.img) return `<img src="${v.img.src}" alt="${v.img.alt || ''}" loading="lazy">`;
-    if (v.stats) return `<div class="stats" style="--n:${v.stats.length}">${v.stats.map(([b, s], j) => `<div><b data-p="visual.stats.${j}.0">${b}</b><span data-p="visual.stats.${j}.1">${s}</span></div>`).join('')}</div>`;
+    if (v.img) return `<img src="${esc(v.img.src)}" alt="${esc(v.img.alt || '')}" loading="lazy">`;
+    if (v.stats) return `<div class="stats" style="--n:${v.stats.length}">${v.stats.map(([b, s], j) => `<div><b data-p="visual.stats.${j}.0">${esc(b)}</b><span data-p="visual.stats.${j}.1">${esc(s)}</span></div>`).join('')}</div>`;
     if (v.imgs) return `<div class="car" data-car><div class="car__track">${v.imgs.map((m, i) => `<figure class="${i ? '' : 'is-on'}">${
-      m.src.startsWith('enc:') ? `<span class="load">Unlocking…</span><img data-o="${m.src}" data-enc="${m.src.slice(4)}" alt="${m.alt}" hidden>` : `<img src="${m.src}" alt="${m.alt}" loading="lazy">`
-    }</figure>`).join('')}</div><div class="car__ui"><span class="car__cap" data-cap>${v.imgs[0].alt}</span>${v.imgs.length > 1
+      m.src.startsWith('enc:') ? `<span class="load">Unlocking…</span><img data-o="${esc(m.src)}" data-enc="${esc(m.src.slice(4))}" alt="${esc(m.alt)}" hidden>` : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy">`
+    }</figure>`).join('')}</div><div class="car__ui"><span class="car__cap" data-cap>${esc(v.imgs[0].alt)}</span>${v.imgs.length > 1
       ? `<span class="car__nav"><button data-d="-1" aria-label="Previous image">‹</button><span data-c>01 / ${pad(v.imgs.length)}</span><button data-d="1" aria-label="Next image">›</button></span>` : ''}</div></div>`;
     return '';
   }
   function slideHtml(s, sec, i) {
     let r = 0;
     const R = () => `data-r style="--i:${r++}"`;
-    const kick = `<div class="s-kick" ${R()}><span class="k">${s.t === 'cover' ? `<b data-f="kicker">${s.kicker}</b>` : `<b data-secn>${sec}</b>${s.kicker ? ` · <span data-f="kicker">${s.kicker}</span>` : ''}`}</span><span class="k" data-g="owner">${data.owner}</span></div>`;
+    const kick = `<div class="s-kick" ${R()}><span class="k">${s.t === 'cover' ? `<b data-f="kicker">${s.kicker}</b>` : `<b data-secn>${esc(sec)}</b>${s.kicker ? ` · <span data-f="kicker">${s.kicker}</span>` : ''}`}</span><span class="k" data-g="owner">${esc(data.owner)}</span></div>`;
     const title = `<h2 class="disp s-title" data-f="title" ${R()}>${s.title}</h2>`;
     const body = s.body ? `<div class="s-body" data-f="body" ${R()}>${s.body}</div>` : '';
     const vis = s.visual ? `<div class="vis" ${R()}>${visual(s.visual)}</div>` : '';
     const ai = s.ai ? `<span class="ai-tag">Contains AI-generated imagery</span>` : '';
     let inner;
     if (s.t === 'cover') inner = `${kick}<div class="s-grid"><div>${title}<p class="lede" data-f="lede" ${R()}>${s.lede}</p>
-      <div class="chips" ${R()}>${s.chips.map((c, j) => `<span class="chip" data-p="chips.${j}">${c}</span>`).join('')}</div>
-      <div class="facts" ${R()}>${s.facts.map(([k, v], j) => `<div><span data-p="facts.${j}.0">${k}</span><b data-p="facts.${j}.1">${v}</b></div>`).join('')}</div></div>${vis}</div>`;
+      <div class="chips" ${R()}>${s.chips.map((c, j) => `<span class="chip" data-p="chips.${j}">${esc(c)}</span>`).join('')}</div>
+      <div class="facts" ${R()}>${s.facts.map(([k, v], j) => `<div><span data-p="facts.${j}.0">${esc(k)}</span><b data-p="facts.${j}.1">${esc(v)}</b></div>`).join('')}</div></div>${vis}</div>`;
     else if (s.t === 'split') inner = `${kick}<div class="s-grid"><div>${title}${body}</div>${vis}</div>`;
     else if (s.t === 'stack') inner = `${kick}<div class="s-head">${title}${body}</div>${vis}`;
     else inner = `${kick}<div style="flex:1;display:flex;flex-direction:column;justify-content:center">${title}${body}${
-      s.contact ? `<div class="contact" ${R()}>${s.contact.map(([l, t, h], j) => `<a href="${h}" target="_blank" rel="noopener noreferrer"><span class="k" data-p="contact.${j}.0">${l}</span><span data-p="contact.${j}.1">${t}</span></a>`).join('')}</div>` : ''}</div>`;
+      s.contact ? `<div class="contact" ${R()}>${s.contact.map(([l, t, h], j) => `<a href="${safeHref(h)}" target="_blank" rel="noopener noreferrer"><span class="k" data-p="contact.${j}.0">${esc(l)}</span><span data-p="contact.${j}.1">${esc(t)}</span></a>`).join('')}</div>` : ''}</div>`;
     // every image remembers its source in the deck data (data-o) so the editor can swap it; enc: sources decrypt on wake
     inner = inner.replace(/<img\b([^>]*?)\ssrc="([^"]+)"/g, (m, a, src) =>
       src.startsWith('enc:') ? `<img${a} data-o="${src}" data-enc="${src.slice(4)}"` : `<img${a} data-o="${src}" src="${src}"`);
@@ -504,7 +504,7 @@
     const base = `#/${deck.id}/play/${ids.join(',')}/`;
     document.title = deck.company + ' deck · ' + data.owner;
     app.innerHTML = `<div class="player">
-      <header class="topb"><div class="topb__l"><a class="lnkb" href="#/${deck.base ? '' : deck.id}" aria-label="${deck.base ? 'Back to all decks' : 'Back to case studies'}">←</a><b>${deck.company}</b></div>
+      <header class="topb"><div class="topb__l"><a class="lnkb" href="#/${deck.base ? '' : esc(deck.id)}" aria-label="${deck.base ? 'Back to all decks' : 'Back to case studies'}">←</a><b>${esc(deck.company)}</b></div>
         <div class="topb__r">${themeSwitch(deck)}<span class="sv" aria-live="polite"></span>
           ${PUB ? '<button class="pill" data-share>Share</button><div hidden>' : ''}<button class="ib ib--t" data-notes aria-pressed="false" aria-label="Speaker notes (N)" title="Speaker notes (N)">N</button>
           <button class="pill" data-more aria-expanded="false" aria-label="Publishing settings">⋯</button>
@@ -514,7 +514,7 @@
       <aside class="rail" aria-label="Slides"></aside>
       <main class="main"><div class="viewport"><div class="stage"></div></div>
         <aside class="notes" hidden><span class="k">Speaker notes</span><p data-f="notes" data-empty="No notes on this slide."></p></aside></main>
-      <nav class="chrome" aria-label="Slide controls"><div class="chrome__l"><b>${deck.company}</b><span></span></div><div class="prog"></div>
+      <nav class="chrome" aria-label="Slide controls"><div class="chrome__l"><b>${esc(deck.company)}</b><span></span></div><div class="prog"></div>
         <div class="chrome__r"><span class="chrome__c"></span>
           <button class="ib" data-nav="-1" aria-label="Previous slide">‹</button><button class="ib" data-nav="1" aria-label="Next slide">›</button>
           <button class="ib" data-x aria-label="Exit (Esc)">×</button></div></nav>
@@ -615,7 +615,7 @@
     };
     const renderRail = () => {
       rail.innerHTML = `<div class="rail__l">${secs.map((s, si) => `<div class="rs${collapsed.has(s.id) ? ' is-col' : ''}" data-s="${si}">
-        <div class="rs__h"${PUB ? '' : ' draggable="true"'}><button class="rs__c" aria-label="Collapse or expand ${s.name}" aria-expanded="${!collapsed.has(s.id)}">⌄</button><span class="rs__n">${s.name}</span><span class="rs__k">${s.slides.length}</span></div>
+        <div class="rs__h"${PUB ? '' : ' draggable="true"'}><button class="rs__c" aria-label="Collapse or expand ${esc(s.name)}" aria-expanded="${!collapsed.has(s.id)}">⌄</button><span class="rs__n">${esc(s.name)}</span><span class="rs__k">${s.slides.length}</span></div>
         <div class="rs__b">${s.slides.length ? '' : '<p class="rs__e">Empty. Drag slides here.</p>'}</div></div>`).join('')}</div>
         ${PUB ? '' : '<button class="rail__add" data-addsec>+ Add section</button>'}`;
       list.forEach((x, i) => {
@@ -921,7 +921,7 @@
       stage.innerHTML = list.map((x, i) => slideHtml(x.s, x.name, i)).join('');
       slides = [...stage.children];
       list.forEach((x, i) => initSlide(slides[i], x));
-      prog.innerHTML = secs.map((s, si) => `<button data-sec="${si}" aria-label="Jump to ${s.name}" title="${s.name}"></button>`).join('');
+      prog.innerHTML = secs.map((s, si) => `<button data-sec="${si}" aria-label="Jump to ${esc(s.name)}" title="${esc(s.name)}"></button>`).join('');
       prog.querySelectorAll('button').forEach((b, si) => b.addEventListener('click', () => show(ord().find(k => list[k].si === si) ?? list.findIndex(x => x.si === si))));
       at = -1;
       renderRail();
@@ -1014,7 +1014,5 @@
       .catch(() => { app.innerHTML = '<div class="page"><section class="head"><h1 class="disp">Couldn’t load the decks</h1><p>Please refresh the page.</p></section></div>'; });
     return;
   }
-  const saved = sessionStorage.getItem(KEY);
-  if (saved) unlock(saved).then(route).catch(() => { sessionStorage.removeItem(KEY); gate(); });
-  else gate();
+  gate();
 })();

@@ -61,7 +61,7 @@
     }));
 
     /* heroKinetics: cursor warmth + idle ripple + scroll speed → --field; velocity spring → skewX */
-    const st = pcs.map((c, i) => ({c, f: 0, x: 0, v: 0, k: Math.max(20, 70 - i * 4)}));
+    const st = pcs.map((c, i) => ({c, p: c.parentElement, t: c.closest('.tline'), f: 0, x: 0, v: 0, k: Math.max(20, 70 - i * 4)}));
     let mx = -1e4, my = -1e4, time = 0;
     if (fine) addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive: true});
     const row = q('.hero__name'), rowOn = SN.watch(row);
@@ -77,6 +77,7 @@
       const ripple = ((time % 6.5) / 1.6) * 1.5 - .25;
       const tgt = gsap.utils.clamp(-9, 9, -vel * .22);
       st.forEach((s, i) => {
+        if (s.t && !s.t.classList.contains('is-on')) return;
         const cx = rr.left + cen[i][0], cy = rr.top + cen[i][1];
         const dx = mx - cx, dy = (my - cy) * 1.3;
         const u = cen[i][0] / rw;
@@ -85,7 +86,7 @@
         s.f += (warm + rip + sp - s.f) * a;
         const f = s.f.toFixed(1); if (f !== s.lf) { s.lf = f; s.c.style.setProperty('--field', f); }
         s.v += (s.k * (tgt - s.x) - 11 * s.v) * step; s.x += s.v * step;
-        const k = s.x.toFixed(2); if (k !== s.lk) { s.lk = k; s.c.parentElement.style.transform = `skewX(${k}deg)`; }
+        const k = s.x.toFixed(2); if (k !== s.lk) { s.lk = k; s.p.style.transform = `skewX(${k}deg)`; }
       });
     });
 

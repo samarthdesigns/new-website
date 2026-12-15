@@ -63,11 +63,16 @@ jobs:
         if: github.event_name == 'push'
         run: |
           KEY=cb956108488b4b429df8115a9817bd5c
-          URLS=$(git diff --name-only ${{ github.event.before }} HEAD -- '*.html' llms.txt llms-full.txt 2>/dev/null \
-            | grep -v '^_\|^404\|^interviews/\|^n/\|^covers/\|^framerusercontent\|mphasis-blinkux' \
-            | sed -e 's#^index.html$##' -e 's#^fun/\(.*\)\.html$#fun/\1#' -e 's#^#https://samarthnayyar.com/#' | sort -u || true)
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            URLS=""
+          else
+            URLS=$(git diff --name-only "$BEFORE" HEAD -- '*.html' llms.txt llms-full.txt 2>/dev/null \
+              | grep -v '^_\|^404\|^interviews/\|^n/\|^covers/\|^framerusercontent\|mphasis-blinkux' \
+              | sed -e 's#^index.html$##' -e 's#^fun/\(.*\)\.html$#fun/\1#' -e 's#^#https://samarthnayyar.com/#' | sort -u || true)
+          fi
           [ -z "$URLS" ] && { echo "No public pages changed."; exit 0; }
-          JSON=$(printf '%s\n' $URLS | python3 -c "import json,sys;print(json.dumps({'host':'samarthnayyar.com','key':'$KEY','keyLocation':'https://samarthnayyar.com/$KEY.txt','urlList':sys.stdin.read().split()}))")
+          JSON=$(printf '%s\n' "$URLS" | python3 -c "import json,sys;print(json.dumps({'host':'samarthnayyar.com','key':'$KEY','keyLocation':'https://samarthnayyar.com/$KEY.txt','urlList':sys.stdin.read().split()}))")
           sleep 60   # let Pages publish first
           curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' -d "$JSON" || true

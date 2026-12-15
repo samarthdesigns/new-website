@@ -165,23 +165,16 @@ def sync_resume():
     set_text(soup.select_one(".rs-role0"), data.get("role", ""))
 
     spans = soup.select(".rs-contact > span:not(.rs-dot)")
-    if len(spans) >= 3:
-        set_text(spans[0], data.get("location", ""))
-        tel_a = spans[1].find("a")
-        if tel_a:
-            set_text(tel_a, data.get("phone", ""))
-            digits = re.sub(r"[^0-9+]", "", data.get("phone", ""))
-            href = f"tel:+1{digits}" if len(digits) == 10 else f"tel:{digits}"
-            if tel_a.get("href") != href:
-                tel_a["href"] = href
-                changed = True
-        mail_a = spans[2].find("a")
-        if mail_a:
-            email = data.get("email", "")
-            set_text(mail_a, email)
-            if mail_a.get("href") != f"mailto:{email}":
-                mail_a["href"] = f"mailto:{email}"
-                changed = True
+    loc_el = spans[0] if spans else None
+    mail_a = next((s.find("a") for s in spans if s.find("a", href=re.compile(r"^mailto:"))), None)
+    if loc_el:
+        set_text(loc_el, data.get("location", ""))
+    if mail_a:
+        email = data.get("email", "")
+        set_text(mail_a, email)
+        if mail_a.get("href") != f"mailto:{email}":
+            mail_a["href"] = f"mailto:{email}"
+            changed = True
 
     set_text(soup.select_one(".rs-summary"), data.get("summary", ""))
 

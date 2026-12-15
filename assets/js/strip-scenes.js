@@ -438,4 +438,5 @@
     {c: 'And the industry makes designers *more critical, and more conformist.*',
       draw(g, t, X) { big(g, X + 64, g.G - 104, 'MORE CRITICAL', g.pop(t, .4, 1.4), DM, 'AND MORE CONFORMIST'); },
       me: win}]);
+  S.boot && S.boot();
 })();

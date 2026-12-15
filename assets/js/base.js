@@ -3,8 +3,7 @@
   document.documentElement.classList.add('js');
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SN = window.SN = {RM, fine: matchMedia('(hover:hover) and (pointer:fine)').matches};
-  gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
-  if (window.Draggable) gsap.registerPlugin(Draggable);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
   if (window.DrawSVGPlugin) gsap.registerPlugin(DrawSVGPlugin);
   const opts = JSON.parse(document.body.dataset.lenis || '{}');
   if (!RM && window.Lenis) {

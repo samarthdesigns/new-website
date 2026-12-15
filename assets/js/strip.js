@@ -490,12 +490,14 @@
   const SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 
   /* ---------- full-screen story, opened from the case study's "Comic Strip" button ---------- */
-  window.SNStrip = {scene: (id, def) => { SCENES[id] = def; }, POSE, P, keys, wig, walkPose, figure, LOOKS, Player};
+  let booted = false;
   const boot = () => {
+    if (booted) return;
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.querySelector('[data-comic-strip]'); if (!box) return;
     const img = box.querySelector('img'), id = box.dataset.strip || (img && (img.getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, ''));
     if (!id || !SCENES[id]) return;
+    booted = true;
     const title = (document.querySelector('.chero__t') || {}).textContent || document.title, lede = (document.querySelector('.chero__lede') || {}).textContent || '';
     const ov = document.createElement('div'); ov.className = 'story'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', `${title}, as a 12-bit story`); ov.tabIndex = -1;
     ov.innerHTML = `<div class="story__top"><p class="story__ttl"><span class="story__kick">The story</span><span>${title}</span></p><span class="story__acts"><button type="button" class="story__snd" aria-pressed="true" aria-label="Sound">${SND_ON}</button><button type="button" class="story__x" aria-label="Close the story"><span></span><span></span></button></span></div><div class="strip"></div>`;

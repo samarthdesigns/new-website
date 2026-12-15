@@ -20,7 +20,7 @@
   if (!app || !app.s) { window.snAppLink = function (t, p) { return p; }; return; }
 
   var fresh = readCookie("sn_new") === "1";
-  if (fresh) document.cookie = "sn_new=; Path=/; Max-Age=0; SameSite=Lax";
+  if (fresh) document.cookie = "sn_new=; Path=/; Max-Age=0; Secure; SameSite=Lax";
 
   function tag(url) {
     try {

@@ -35,17 +35,27 @@
     tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } });
     tr.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
   });
-  /* comic strip drawer: slides in from the right; Esc / scrim / × close; page scroll pauses meanwhile */
-  const dr = q('.comic-drawer');
-  if (dr) {
-    const panel = q('.comic-drawer__panel', dr); let opener = null;
-    const open = e => { opener = e.currentTarget; dr.classList.add('is-open'); dr.setAttribute('aria-hidden', 'false');
-      SN.lenis && SN.lenis.stop(); document.documentElement.style.overflow = 'hidden'; setTimeout(() => panel.focus({preventScroll: true}), 50); };
-    const close = () => { if (!dr.classList.contains('is-open')) return; dr.classList.remove('is-open'); dr.setAttribute('aria-hidden', 'true');
-      SN.lenis && SN.lenis.start(); document.documentElement.style.overflow = ''; opener && opener.focus({preventScroll: true}); };
-    qa('[data-comic-open]').forEach(b => b.addEventListener('click', open));
-    qa('[data-comic-close]', dr).forEach(b => b.addEventListener('click', close));
-    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  /* lazy-load comic strip viewer on hover/focus/click or ?strip query */
+  const stripBtn = q('[data-comic-open]');
+  if (stripBtn) {
+    const jsBase = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : (location.origin + '/assets/js/');
+    let loadingStrip = null;
+    const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const ensureStrip = () => loadingStrip || (loadingStrip = (async () => {
+      if (!q('link[href*="strip.css"]')) {
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/strip.css?v=8', jsBase).href; document.head.appendChild(l);
+      }
+      if (!window.SNStrip) await loadScript(new URL('strip.js?v=16', jsBase).href);
+      await loadScript(new URL('strip-scenes.js?v=11', jsBase).href);
+    })());
+    stripBtn.addEventListener('pointerenter', () => { ensureStrip().catch(() => {}); }, {once: true});
+    stripBtn.addEventListener('focus', () => { ensureStrip().catch(() => {}); }, {once: true});
+    stripBtn.addEventListener('click', e => {
+      if (window.SNStrip) return;
+      e.preventDefault();
+      ensureStrip().then(() => { window.SNStrip && stripBtn.click(); }).catch(() => {});
+    });
+    if (/[?&]strip/.test(location.search)) ensureStrip().then(() => { window.SNStrip && stripBtn.click(); }).catch(() => {});
   }
 
   /* FLOW-IN-PHONE: each step = a screen; data-tap "x,y;x,y" = where the cursor taps (screen fractions) before the next screen. Loops while in view. */

@@ -42,12 +42,16 @@
       }
     }
 
-    /* ---- image trail in the hero */
+    /* ---- image trail in the hero (hydrate images on desktop pointer interaction only) */
     const hero = q('[data-image-trail]'), media = qa('[data-image-trail-media]');
     if (hero && fine && media.length) {
+      let hydrated = false;
+      const hydrateTrail = () => { if (hydrated) return; hydrated = true; media.forEach(m => { if (!m.src && m.dataset.src) m.src = m.dataset.src; }); };
+      hero.addEventListener('pointerenter', hydrateTrail, {once: true});
       let i = 0, lx = 0, ly = 0, z = 1;
       const spacing = () => innerWidth / 8;
       hero.addEventListener('pointermove', e => {
+        hydrateTrail();
         const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
         const dx = x - lx, dy = y - ly;
         if (Math.hypot(dx, dy) < spacing()) return;

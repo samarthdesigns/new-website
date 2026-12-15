@@ -45,7 +45,7 @@
       if (!q('link[href*="strip.css"]')) {
         const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/strip.css?v=8', jsBase).href; document.head.appendChild(l);
       }
-      if (!window.SNStrip) await loadScript(new URL('strip.js?v=16', jsBase).href);
+      if (!window.SNStrip) await loadScript(new URL('strip.js?v=17', jsBase).href);
       await loadScript(new URL('strip-scenes.js?v=11', jsBase).href);
     })());
     stripBtn.addEventListener('pointerenter', () => { ensureStrip().catch(() => {}); }, {once: true});
@@ -55,7 +55,7 @@
       e.preventDefault();
       ensureStrip().then(() => { window.SNStrip && stripBtn.click(); }).catch(() => {});
     });
-    if (/[?&]strip/.test(location.search)) ensureStrip().then(() => { window.SNStrip && stripBtn.click(); }).catch(() => {});
+    if (/[?&]strip/.test(location.search)) ensureStrip().catch(() => {});
   }
 
   /* FLOW-IN-PHONE: each step = a screen; data-tap "x,y;x,y" = where the cursor taps (screen fractions) before the next screen. Loops while in view. */

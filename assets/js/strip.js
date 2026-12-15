@@ -516,5 +516,6 @@
       else if (e.key === ' ' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); pl.toggle(); } });
     if (/[?&]strip/.test(location.search)) open(document.querySelector('[data-comic-open]'));
   };
+  window.SNStrip = {scene: (id, def) => { SCENES[id] = def; }, POSE, P, keys, wig, walkPose, figure, LOOKS, Player, boot};
   document.readyState === 'complete' ? setTimeout(boot) : addEventListener('DOMContentLoaded', () => setTimeout(boot));
 })();

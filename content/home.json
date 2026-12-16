@@ -43,6 +43,12 @@
   "funLede": "Random ideas at 2 AM, fuelled by caffeine and paid for with baggy eyes the next morning. These projects bring me joy!",
   "funProjects": [
     {
+      "title": "ThumbLock",
+      "href": "fun/thumblock.html",
+      "aiAssisted": true,
+      "summary": "An Android lock screen you can run with one thumb."
+    },
+    {
       "title": "PopTalk",
       "href": "fun/poptalk.html",
       "aiAssisted": true,

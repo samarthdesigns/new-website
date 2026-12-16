@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThumbLock: An Android Lock Screen for One Thumb | Side Project by Samarth Nayyar</title>
+<meta name="description" content="ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.">
+<meta property="og:title" content="ThumbLock: An Android Lock Screen for One Thumb | Side Project by Samarth Nayyar">
+<meta property="og:description" content="ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.">
+<meta property="og:image" content="https://samarthnayyar.com/assets/fun/thumblock/cover/thumblock-card-1920x1080.webp">
+<link rel="canonical" href="https://samarthnayyar.com/fun/thumblock">
+<meta property="og:url" content="https://samarthnayyar.com/fun/thumblock">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Samarth Nayyar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThumbLock: An Android Lock Screen for One Thumb | Side Project by Samarth Nayyar">
+<meta name="author" content="Samarth Nayyar">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="twitter:description" content="ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.">
+<meta name="twitter:image" content="https://samarthnayyar.com/assets/fun/thumblock/cover/thumblock-card-1920x1080.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/GeistPixel-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css?v=50">
+<link rel="stylesheet" href="/assets/css/cs.css?v=47">
+<style>
+/* Fun-project page (shared with PopTalk & Emoji Popup): flat frames, no elevation */
+.vz-tag{display:inline-block;padding:2px 6px;font:600 9px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.vz-tag.mark{background:var(--hot-bg,#fbeef1);color:var(--hot,#a8475b);margin-left:6px;vertical-align:2px}
+.mfig video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.mfig.pt-cover video{aspect-ratio:4/3;background:#ffe7d8}
+.mfig figcaption,.pt-cap{margin:11px 0 0;font-size:13px;color:var(--muted)}
+.mfig.pt-has-cap{overflow:visible;background:none}.mfig.pt-has-cap>video,.mfig.pt-has-cap>img{background:var(--tile)}
+.mcar__s--v{aspect-ratio:auto;display:block;background:none;place-items:initial}
+.pt-slide{margin:0}
+.pt-frame{aspect-ratio:16/9;background:var(--tile);overflow:hidden}
+.pt-frame video,.pt-frame img,.mcar__s--v .pt-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.pt-cap b{color:var(--ink);font-weight:600}
+.mres .mcard .statrow__v{display:block;margin-bottom:11px;color:var(--forest)}
+.pt-get p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pt-get{margin-top:29px}
+.pt-get .links{margin-top:18px}
+.pt-steps{margin:11px 0 0;padding:0;list-style:none;counter-reset:st}
+.pt-steps li{counter-increment:st;display:grid;grid-template-columns:29px 1fr;padding:11px 0;border-top:1px solid var(--line)}
+.pt-steps li:last-child{border-bottom:1px solid var(--line)}
+.pt-steps li::before{content:counter(st,decimal-leading-zero);color:var(--muted);font-size:13px;line-height:1.9}
+.pt-small{font-size:13px;color:var(--muted);margin-top:14px}
+@media (max-width:600px){.pt-links{grid-auto-flow:row}.pt-links a{border-left:0}.pt-links a+a{border-top:1px solid var(--line)}}
+/* ThumbLock: portrait app screens shown whole, never cropped */
+.tl-frame{position:relative;aspect-ratio:16/10;background:#f3ece6;overflow:hidden}
+.mcar__s--v .tl-frame img.tl-fit{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;border-radius:0}
+.tl-status{display:inline-block;padding:4px 9px;border:1px solid var(--line);font:600 11px/1.2 var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--forest);margin-bottom:14px}
+.tl-list{margin:18px 0 0;padding:0;list-style:none}
+.tl-list li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:rgba(20,20,20,.78)}
+.tl-list li:last-child{border-bottom:1px solid var(--line)}
+.pt-get .cta{margin-top:18px;padding:0 24px}
+@media (max-width:600px){.tl-frame{aspect-ratio:4/5}.mcar__s--v .tl-frame img.tl-fit{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer integrity="sha384-4EgXbGZLDwcPHcRGrHOxm1OvumWUqhr/ts6eapdZnak6ORZAsSE3fMd0niykaSkw" crossorigin="anonymous"></script>
+<script src="/assets/js/base.js?v=45" defer></script>
+<script src="/assets/js/cs.js?v=45" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ThumbLock","headline":"ThumbLock: An Android Lock Screen for One Thumb","description":"ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.","image":"https://samarthnayyar.com/assets/fun/thumblock/cover/thumblock-card-1920x1080.webp","url":"https://samarthnayyar.com/fun/thumblock","inLanguage":"en-US","author":{"@id":"https://samarthnayyar.com/#person"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}</script>
+<script defer src="/assets/js/app-link.js"></script><script data-before-send="snAppLink" defer src="https://cloud.umami.is/script.js" data-website-id="12ea2061-77c4-4a85-aa50-0a532e9b67d4"></script></head>
+<body class="pg-cs" data-lenis="{&quot;lerp&quot;: 0.09}">
+<div class="navbar"><header class="nav">
+  <a class="nav__brand" href="/index.html" aria-label="Samarth Nayyar, home">Samarth</a>
+  <nav class="nav__links" aria-label="Primary"><a class="" href="/index.html">Index</a><a class="" href="/case-studies.html">Work</a><a class="" href="/story.html">Story</a><a class="" href="/resume.html">Resume</a></nav>
+  <button class="nav__music" type="button" aria-pressed="false" aria-label="Listen to what I like (plays music)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nav__music-t"><span class="nav__music-l">Listen to what I like</span></span></button>
+</header></div>
+<div class="navbar-spacer"></div>
+<div class="progress" aria-hidden="true"><span class="progress__v">0%</span><span class="progress__line"><i></i></span></div>
+<div class="cursor-pill" aria-hidden="true"><span class="cursor-pill__body"></span><span class="cursor-pill__t"></span></div>
+<main id="top">
+<header class="chero hero">
+  <div class="container">
+    <span class="crumb kicker" data-intro-item><a href="/case-studies.html">&larr; Work</a><span>(Side project)</span></span>
+    <h1 class="chero__t" data-intro-lines>ThumbLock</h1>
+    <div class="chero__row">
+      <p class="chero__lede" data-intro-item>An Android lock screen you can run with one thumb</p>
+      <div class="logo-sq"><img src="/assets/fun/thumblock/brand/thumblock-icon.svg" alt="ThumbLock logo" width="43" height="43" decoding="async"></div>
+    </div>
+    <div class="chips" data-intro-item><span class="chip">UX Design</span><span class="chip">Android</span><span class="chip">0→1</span><span class="chip">AI-assisted</span></div>
+    <div class="comic" data-intro-item><p class="muted">Not everyone likes to read too much nowadays. Watch the 62-second version?</p><a class="cta" href="#s1"><span>Launch Video</span></a></div>
+  </div>
+</header>
+<div class="mwrap container">
+<aside class="maside"><div class="aside-stick">
+  <nav class="mindex">
+    <span class="kicker hd">Contents</span>
+    <a class="ni main" href="#top"><span class="no">&#8866;</span><span>ThumbLock</span><i class="prog"></i></a>
+    <a class="ni" href="#s1" data-sec="s1"><span class="no">01</span><span>Overview</span><i class="prog"></i></a><a class="ni" href="#s2" data-sec="s2"><span class="no">02</span><span>Role &amp; Context</span><i class="prog"></i></a><a class="ni" href="#s3" data-sec="s3"><span class="no">03</span><span>Toolbox</span><i class="prog"></i></a><a class="ni" href="#s4" data-sec="s4"><span class="no">04</span><span>Highlights</span><i class="prog"></i></a><a class="ni" href="#s5" data-sec="s5"><span class="no">05</span><span>Solution</span><i class="prog"></i></a><a class="ni" href="#s6" data-sec="s6"><span class="no">06</span><span>Behind the build</span><i class="prog"></i></a><a class="ni" href="#s7" data-sec="s7"><span class="no">07</span><span>Where it is now</span><i class="prog"></i></a>
+  </nav>
+  <nav class="mindex mothers"><span class="kicker hd">Case Studies</span><a class="ni" href="/case-studies/ai-native-design-system.html"><span class="no">01</span><span>AI Native Design System</span></a><a class="ni" href="/case-studies/paytm-chat.html"><span class="no">02</span><span>Paytm Chat</span></a><a class="ni" href="/case-studies/makemytrip.html"><span class="no">03</span><span>MakeMyTrip</span></a><a class="ni" href="/case-studies/insider-vibes.html"><span class="no">04</span><span>Paytm Insider</span></a><a class="ni" href="/case-studies/airtel.html"><span class="no">05</span><span>Airtel</span></a><a class="ni" href="/case-studies/poll-police.html"><span class="no">06</span><span>Poll Police</span></a><a class="ni" href="/case-studies/winuall.html"><span class="no">07</span><span>Winuall</span></a><a class="ni" href="/case-studies/hope-house.html"><span class="no">08</span><span>Hope House</span></a><a class="ni" href="/case-studies/snapshot.html"><span class="no">09</span><span>Snapshot</span></a><a class="ni" href="/case-studies/planteria.html"><span class="no">10</span><span>Planteria</span></a><a class="ni" href="/case-studies/storewell.html"><span class="no">11</span><span>Storewell</span></a><a class="ni" href="/case-studies/moneylingo.html"><span class="no">12</span><span>MoneyLingo</span></a><a class="ni" href="/case-studies/divergent-minds-convergent-design.html"><span class="no">13</span><span>Divergent Minds, Convergent Design</span></a></nav>
+
+</div></aside>
+<div class="mmain">
+<section class="msec bare" id="s0">
+<div class="mbody"><figure class="mfig c-a pt-cover" data-reveal><video data-auto muted loop playsinline preload="none" poster="/assets/covers/thumblock.webp" width="800" height="600" aria-label="ThumbLock thumb character fanning out four app bubbles"><source src="/assets/covers/thumblock.webm" type="video/webm"><source src="/assets/covers/thumblock.mp4" type="video/mp4"></video></figure></div></section>
+<section class="msec" id="s1"><h2 class="display" data-liquid>Overview</h2>
+<div class="mbody"><p data-reveal>Phones got bigger. My thumb didn&#x27;t. Lock screens used to be fun, with zippers and neon sunsets, and then everyone settled for a static clock while the useful controls crept to the top of the screen.</p>
+<p data-reveal>So I built ThumbLock, a lock screen where everything starts under the thumb. It is in testing on Android right now, with a public release planned after changes from tester feedback.</p>
+<figure class="mfig pt-has-cap" data-reveal><video controls playsinline preload="none" poster="/assets/fun/thumblock/video/thumblock-launch-poster.webp" aria-label="ThumbLock 62-second launch video"><source src="/assets/fun/thumblock/video/thumblock-launch-1080p.mp4" type="video/mp4"></video><figcaption>The 62-second launch video. Sound on. The film shows Personal, Work and Selected groups; the real app filters by app instead. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></div></section>
+<section class="msec" id="s2"><h2 class="display" data-liquid>Role &amp; Context</h2>
+<div class="mbody"><p data-reveal>Solo Product Designer, Android 0.1.0 (In testing, 2026)</p></div></section>
+<section class="msec" id="s3"><h2 class="display" data-liquid>Toolbox</h2>
+<div class="mbody"><div class="chips" data-reveal><span class="chip">Creator bot</span><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Android 10+</span></div></div></section>
+<section class="msec mres" id="s4"><h2 class="display" data-liquid>Highlights</h2>
+<div class="mbody"><div class="mcards n3">
+<div class="mcard" data-reveal><span class="statrow__v">1 thumb</span><p>Swipe up for four apps, down for notifications, side to side for your assistant</p></div>
+<div class="mcard" data-reveal><span class="statrow__v">0 ads</span><p>Free on Android 10+, with no internet permission and notifications kept on the phone</p></div>
+<div class="mcard" data-reveal><span class="statrow__v">In testing</span><p>Android only right now. Built and tested on an emulator, now opening to real phones.</p></div>
+</div></div></section>
+<section class="msec" id="s5"><h2 class="display" data-liquid>Solution</h2>
+<div class="mbody"><h3 class="msub" data-reveal>Everything starts under the thumb</h3>
+<p data-reveal>ThumbLock works with your phone&#x27;s own PIN, pattern or fingerprint instead of replacing them. When your phone is unlocked, the gestures open right under your thumb. When it is locked, notifications stay hidden and you still get quick tools.</p>
+<ul class="tl-list" data-reveal>
+<li>Swipe up to fan out four chosen apps around your thumb, then slide to one and let go to open it.</li>
+<li>Swipe down to read your notifications in one list and filter them by up to three apps you pick. (The stylised launch video above groups them into Personal, Work and Selected; the app itself filters by individual app.)</li>
+<li>Shake your thumb side to side to open the assistant you picked: Gemini, ChatGPT or Perplexity.</li>
+<li>While locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth while notifications stay hidden until you unlock.</li>
+</ul>
+<figure class="mfig pt-has-cap" data-reveal><video controls playsinline preload="none" poster="/assets/fun/thumblock/clips/thumblock-preview-poster.webp" aria-label="ThumbLock 27-second real app preview"><source src="/assets/fun/thumblock/clips/thumblock-preview.mp4" type="video/mp4"></video><figcaption>The real app running through each gesture (27 seconds, sound on). Sample names and messages are made up.</figcaption></figure>
+<div class="mcar" data-car data-reveal role="region" aria-roledescription="carousel" aria-label="ThumbLock real app screens"><ul class="mcar__track" tabindex="0"><li class="mcar__s mcar__s--v" aria-label="1 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/1-lock-screen.webp" alt="ThumbLock home lock screen when unlocked, showing time, date and notification summary at thumb height" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Lock screen (unlocked).</b> Time up top, notifications resting at thumb height.</figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="2 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/2-swipe-up-apps.webp" alt="Swiping up fans four app shortcuts around the thumb with a Shake for AI hint at the top" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Swipe up for apps.</b> Four apps fan out in an arc; slide to Music and let go.</figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="3 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/3-notifications.webp" alt="Swiping down opens the main notification list with app filter pills at the bottom" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Swipe down for notifications.</b> One list with app filter pills along the bottom edge.</figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="4 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/4-one-app-filter.webp" alt="Notification list filtered down to a single chosen app" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Filter by app.</b> Tap any of up to three chosen apps to isolate its alerts.</figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="5 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/5-locked.webp" alt="Lock screen while locked, hiding notification contents behind Locked, Unlock to view" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Private when locked.</b> Notifications stay hidden behind your phone&#x27;s PIN, pattern or fingerprint.</figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="6 of 6"><figure class="pt-slide"><div class="pt-frame tl-frame"><img class="tl-fit" src="/assets/fun/thumblock/screens/6-locked-tools.webp" alt="Swiping up while locked reveals flashlight, camera, Wi-Fi and Bluetooth controls" loading="lazy" decoding="async" width="1080" height="1920"></div><figcaption class="pt-cap"><b>Locked quick tools.</b> Flashlight, camera, Wi-Fi and Bluetooth still open while locked.</figcaption></figure></li></ul><div class="mcar__ui"><span class="mcar__n kicker"><b>01</b> / 06</span><button class="mcar__b" data-prev aria-label="Previous artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button><button class="mcar__b" data-next aria-label="Next artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div></div></div></section>
+<section class="msec" id="s6"><h2 class="display" data-liquid>Behind the build</h2>
+<div class="mbody"><h3 class="msub" data-reveal>Me designing, Creator bot building</h3>
+<p data-reveal>I came up with the idea, set the design direction and reviewed each build, while Creator bot wrote the native Kotlin and Jetpack Compose code and put together the launch film. Version 0.1.0 has only run on an emulator so far, so real-phone testing is what this stage is for.</p>
+<p data-reveal>ThumbLock asks for no internet permission and carries no ads. Notifications are read locally on the phone and never leave it.</p></div></section>
+<section class="msec" id="s7"><h2 class="display" data-liquid>Where it is now</h2>
+<div class="mbody">
+<div class="pt-get" data-reveal style="margin-top:0">
+<span class="tl-status">In testing &middot; Android only</span>
+<p>ThumbLock is in testing (version 0.1.0). A public release is planned after changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I&#x27;ll add you.</p>
+<a class="cta" href="https://www.linkedin.com/in/samarthnayyar" target="_blank" rel="noopener"><span>Message me on LinkedIn &#8599;</span></a>
+<p class="pt-small">Runs on Android 10 and newer. Free, no ads, no internet permission. No Play Store link or release date yet.</p></div>
+</div></section>
+</div>
+</div>
+<section class="mmore band" aria-label="Next case studies">
+  <div class="container mmore__head"><h2 class="display" data-liquid>Next case studies</h2><a class="mmore__all" href="/case-studies.html">View all <span aria-hidden="true">&#8599;</span></a></div>
+  <div class="container mmore__grid"><article class="wcard" data-href="/case-studies/ai-native-design-system.html" data-cursor-pill="Open" data-reveal>
+  <a class="wcard__frame" href="/case-studies/ai-native-design-system.html"><span class="wcard__img"><img src="/framerusercontent.com/images/ipg6enpqoeunJSBDdwjeBsglLk__Q__width__E__1600__A__height__E__960.svg" alt="AI Native Design System" loading="lazy" decoding="async"></span></a>
+  <div class="wcard__cap">
+    <span class="wcard__no">(01)</span>
+    <h3 class="wcard__t"><a href="/case-studies/ai-native-design-system.html">AI Native Design System</a></h3>
+    <p class="wcard__d muted">Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.</p>
+    <div class="chips"><span class="chip">Design Systems</span><span class="chip">AI-assisted</span><span class="chip">UX Design</span><span class="chip">Research</span></div>
+    <a class="wcard__open" href="/case-studies/ai-native-design-system.html">Open <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</article><article class="wcard" data-href="/case-studies/insider-vibes.html" data-cursor-pill="Open" data-reveal>
+  <a class="wcard__frame" href="/case-studies/insider-vibes.html"><span class="wcard__img"><img src="/framerusercontent.com/images/QuxZeDIu9ZBi4q7sJx9HIWsJgME__Q__width__E__1920__A__height__E__1080.min.webp" alt="Paytm Insider" loading="lazy" decoding="async" width="1920" height="1080"></span></a>
+  <div class="wcard__cap">
+    <span class="wcard__no">(02)</span>
+    <h3 class="wcard__t"><a href="/case-studies/insider-vibes.html">Paytm Insider</a></h3>
+    <p class="wcard__d muted">COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.</p>
+    <div class="chips"><span class="chip">Design Systems</span><span class="chip">0→1</span><span class="chip">A/B Testing</span><span class="chip">Research</span><span class="chip">UX Design</span></div>
+    <a class="wcard__open" href="/case-studies/insider-vibes.html">Open <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</article><article class="wcard" data-href="/case-studies/paytm-chat.html" data-cursor-pill="Open" data-reveal>
+  <a class="wcard__frame" href="/case-studies/paytm-chat.html"><span class="wcard__img"><img src="/framerusercontent.com/images/Gp546S1zKuQYpMTXluK20aAlus__Q__width__E__1515__A__height__E__795.webp" alt="Paytm Chat" loading="lazy" decoding="async" width="1515" height="795"></span></a>
+  <div class="wcard__cap">
+    <span class="wcard__no">(03)</span>
+    <h3 class="wcard__t"><a href="/case-studies/paytm-chat.html">Paytm Chat</a></h3>
+    <p class="wcard__d muted">Users were leaving for Google Pay&#x27;s chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.</p>
+    <div class="chips"><span class="chip">UX Design</span><span class="chip">Research</span><span class="chip">Mobile</span><span class="chip">Scale</span></div>
+    <a class="wcard__open" href="/case-studies/paytm-chat.html">Open <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</article></div>
+</section>
+</main>
+<section class="contact band" id="contact">
+  <div class="contact__inner container">
+    <h2 class="display" data-liquid>Always up for a conversation about UX, design systems or AI-native tooling</h2>
+    <div class="links" data-reveal><a href="mailto:contact@samarthnayyar.com">Get in touch</a><a href="/assets/Samarth-Nayyar-Resume.pdf" download="Samarth Nayyar Product Designer Resume.pdf" data-cursor-pill="PDF">Download Resume</a></div>
+    
+  </div>
+</section>
+<footer class="footer">
+  <p class="footer__note">&copy; 2026 Samarth Nayyar. Powered by Caffeine and the love for design.</p>
+  <div class="footer__meta"><span>San Francisco &middot; <span data-local-time></span></span><span class="footer__links"><a href="https://www.linkedin.com/in/samarthnayyar" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/samarthdesigns" rel="me noopener" target="_blank">GitHub</a><a href="mailto:contact@samarthnayyar.com" rel="me">Email</a><a href="/resume.html">Resume</a></span><a class="footer__top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a></div>
+</footer>
+<script>
+/* Clips: autoplay muted on loop while on screen (incl. inside the carousel), paused off screen. Reduced motion: no autoplay, controls shown. */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('video[data-auto]').forEach(v=>{v.muted=true;
+ if(RM){v.controls=true;return;}
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.35}).observe(v);});})();
+</script>
+</body>
+</html>

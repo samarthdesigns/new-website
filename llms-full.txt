@@ -2439,13 +2439,31 @@ ThumbLock works with your phone's own PIN, pattern or fingerprint instead of rep
   * Shake your thumb side to side to open the assistant you picked: Gemini, ChatGPT or Perplexity.
   * While locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth while notifications stay hidden until you unlock.
 
-## Behind the build
+## Process
 
-### Me designing, Creator bot building
+### From a paper sketch to a working app
 
-I came up with the idea, set the design direction and reviewed each build, while Creator bot wrote the native Kotlin and Jetpack Compose code and put together the launch film. Version 0.1.0 has only run on an emulator so far, so real-phone testing is what this stage is for.
+  1. #### Idea
 
-ThumbLock asks for no internet permission and carries no ads. Notifications are read locally on the phone and never leave it.
+Phones got bigger and my thumb didn't. I wanted a lock screen I could run with one hand that was fun again.
+
+  2. #### Paper
+
+Rough drawings on paper first, plus some Figma.
+
+  3. #### Web app
+
+I turned the sketches into rough designs in a web app, so I could try the idea before touching Android.
+
+  4. #### Android app
+
+This was a lot of back and forth. Creator bot wrote the Kotlin and Jetpack Compose code while I reviewed each build and asked for changes. It has only run on an emulator so far.
+
+  5. #### Video
+
+The launch video came last. I made it with AI and custom SVGs for the thumb character.
+
+NOTE: I am not an android developer and I don't claim to be one. This is truly vibe designed (plus some figma and sketches), vibe coded and video generation is also AI leveraged with some custom character svgs.
 
 ## Where it is now
 

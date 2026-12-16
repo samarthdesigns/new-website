@@ -8,7 +8,7 @@
 ## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
 
 URL: https://samarthnayyar.com/
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 Summary: Samarth Nayyar, product designer and design engineer in San Francisco. I build AI-native products and design systems: 100M+ users at Paytm, $500M+ in deals.
 
@@ -45,6 +45,14 @@ COVID wiped out live events. As lead designer on the pivot, I helped reach 50,00
 ## Fun Projects
 
 Random ideas at 2 AM, fuelled by caffeine and paid for with baggy eyes the next morning. These projects bring me joy!
+
+  * [](<fun/thumblock.html>)
+
+### [ThumbLock](<fun/thumblock.html>) AI-assisted
+
+An Android lock screen you can run with one thumb.
+
+[Open ](<fun/thumblock.html>)
 
   * [](<fun/poptalk.html>)
 
@@ -2380,3 +2388,71 @@ PopTalk is free. Get it here:
 [Full guide ](<https://github.com/samarthdesigns/poptalk/blob/main/USER-GUIDE.md>)
 
 Works with Google Meet in Chrome, Brave and Edge. Not affiliated with Google.
+
+---
+
+## ThumbLock: An Android Lock Screen for One Thumb | Side Project by Samarth Nayyar
+
+URL: https://samarthnayyar.com/fun/thumblock
+Last updated: 2026-12-16
+
+Summary: ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.
+
+# ThumbLock
+
+An Android lock screen you can run with one thumb
+
+## Overview
+
+Phones got bigger. My thumb didn't. Lock screens used to be fun, with zippers and neon sunsets, and then everyone settled for a static clock while the useful controls crept to the top of the screen.
+
+So I built ThumbLock, a lock screen where everything starts under the thumb. It is in testing on Android right now, with a public release planned after changes from tester feedback.
+
+## Role & Context
+
+Solo Product Designer, Android 0.1.0 (In testing, 2026)
+
+## Toolbox
+
+## Highlights
+
+1 thumb
+
+Swipe up for four apps, down for notifications, side to side for your assistant
+
+0 ads
+
+Free on Android 10+, with no internet permission and notifications kept on the phone
+
+In testing
+
+Android only right now. Built and tested on an emulator, now opening to real phones.
+
+## Solution
+
+### Everything starts under the thumb
+
+ThumbLock works with your phone's own PIN, pattern or fingerprint instead of replacing them. When your phone is unlocked, the gestures open right under your thumb. When it is locked, notifications stay hidden and you still get quick tools.
+
+  * Swipe up to fan out four chosen apps around your thumb, then slide to one and let go to open it.
+  * Swipe down to read your notifications in one list and filter them by up to three apps you pick. (The stylised launch video above groups them into Personal, Work and Selected; the app itself filters by individual app.)
+  * Shake your thumb side to side to open the assistant you picked: Gemini, ChatGPT or Perplexity.
+  * While locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth while notifications stay hidden until you unlock.
+
+## Behind the build
+
+### Me designing, Creator bot building
+
+I came up with the idea, set the design direction and reviewed each build, while Creator bot wrote the native Kotlin and Jetpack Compose code and put together the launch film. Version 0.1.0 has only run on an emulator so far, so real-phone testing is what this stage is for.
+
+ThumbLock asks for no internet permission and carries no ads. Notifications are read locally on the phone and never leave it.
+
+## Where it is now
+
+In testing · Android only
+
+ThumbLock is in testing (version 0.1.0). A public release is planned after changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I'll add you.
+
+[Message me on LinkedIn ↗](<https://www.linkedin.com/in/samarthnayyar>)
+
+Runs on Android 10 and newer. Free, no ads, no internet permission. No Play Store link or release date yet.

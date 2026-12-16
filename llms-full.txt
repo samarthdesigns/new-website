@@ -2404,9 +2404,9 @@ An Android lock screen you can run with one thumb
 
 ## Overview
 
-Phones got bigger. My thumb didn't. Lock screens used to be fun, with zippers and neon sunsets, and then everyone settled for a static clock while the useful controls crept to the top of the screen.
+Phones got bigger. My thumb didn't. Lock screens used to be fun, with zippers and neon sunsets, and then everyone settled for a static clock. The useful controls ended up at the top of the screen, far from my thumb.
 
-So I built ThumbLock, a lock screen where everything starts under the thumb. It is in testing on Android right now, with a public release planned after changes from tester feedback.
+So I built ThumbLock, an Android lock screen I can run with one thumb.
 
 ## Role & Context
 
@@ -2422,22 +2422,22 @@ Swipe up for four apps, down for notifications, side to side for your assistant
 
 0 ads
 
-Free on Android 10+, with no internet permission and notifications kept on the phone
+Free, with no internet permission. Your notifications stay on the phone.
 
 In testing
 
-Android only right now. Built and tested on an emulator, now opening to real phones.
+Android only. I've tested it on an emulator and I'm now looking for people to try it on real phones.
 
 ## Solution
 
 ### Everything starts under the thumb
 
-ThumbLock works with your phone's own PIN, pattern or fingerprint instead of replacing them. When your phone is unlocked, the gestures open right under your thumb. When it is locked, notifications stay hidden and you still get quick tools.
+ThumbLock works with the PIN, pattern or fingerprint already on your phone. Once you unlock, you have three gestures. While the phone is locked, your notifications stay hidden and you still get quick tools.
 
   * Swipe up to fan out four chosen apps around your thumb, then slide to one and let go to open it.
-  * Swipe down to read your notifications in one list and filter them by up to three apps you pick. (The stylised launch video above groups them into Personal, Work and Selected; the app itself filters by individual app.)
+  * Swipe down to read your notifications in one list. You can filter it by up to three apps you pick. The launch video shows groups called Personal, Work and Selected, but the real app filters by app.
   * Shake your thumb side to side to open the assistant you picked: Gemini, ChatGPT or Perplexity.
-  * While locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth while notifications stay hidden until you unlock.
+  * While the phone is locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth.
 
 ## Process
 
@@ -2445,11 +2445,11 @@ ThumbLock works with your phone's own PIN, pattern or fingerprint instead of rep
 
   1. #### Idea
 
-Phones got bigger and my thumb didn't. I wanted a lock screen I could run with one hand that was fun again.
+I wanted a lock screen that was fun again and that I could run with one hand.
 
   2. #### Paper
 
-Rough drawings on paper first, plus some Figma.
+I started with rough drawings on paper, plus some Figma.
 
   3. #### Web app
 
@@ -2467,10 +2467,8 @@ NOTE: I am not an android developer and I don't claim to be one. This is truly v
 
 ## Where it is now
 
-In testing · Android only
-
-ThumbLock is in testing (version 0.1.0). A public release is planned after changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I'll add you.
+ThumbLock 0.1.0 is in testing on Android. I plan to release it publicly after I make changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I'll add you.
 
 [Message me on LinkedIn ↗](<https://www.linkedin.com/in/samarthnayyar>)
 
-Runs on Android 10 and newer. Free, no ads, no internet permission. No Play Store link or release date yet.
+It runs on Android 10 and newer. There is no Play Store link or release date yet.

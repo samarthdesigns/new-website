@@ -5,7 +5,7 @@
   const hero = document.querySelector('.pg-home .hero');
   if (!hero) return;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const VIDEO = 'assets/video/recap-2026.mp4?v=8', POSTER = 'assets/img/recap-2026-poster.jpg?v=8';
+  const VIDEO = 'assets/video/recap-2026.mp4?v=9', POSTER = 'assets/img/recap-2026-poster.jpg?v=9';
   const LABEL = "View Samarth's 2026 recap";
 
   /* ---------- markup ---------- */

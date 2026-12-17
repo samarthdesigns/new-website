@@ -30,10 +30,12 @@
 <link rel="preload" href="assets/fonts/GeistPixel-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css?v=50">
 <link rel="stylesheet" href="assets/css/home.css?v=65">
+<link rel="stylesheet" href="assets/css/recap.css?v=1">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer integrity="sha384-4EgXbGZLDwcPHcRGrHOxm1OvumWUqhr/ts6eapdZnak6ORZAsSE3fMd0niykaSkw" crossorigin="anonymous"></script>
 <script src="assets/js/base.js?v=45" defer></script>
 <script src="assets/js/thumblock-cover.js?v=1" defer></script>
-<script src="assets/js/home.js?v=56" defer></script>
+<script src="assets/js/home.js?v=57" defer></script>
+<script src="assets/js/recap.js?v=1" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://samarthnayyar.com/#person","name":"Samarth Nayyar","givenName":"Samarth","familyName":"Nayyar","jobTitle":["Product Designer","Design Engineer"],"description":"Product designer and design engineer with 7+ years across fintech, AI and enterprise products at Blink UX (Mphasis), Paytm and MakeMyTrip. Built Voyage, an AI-friendly design system used by 50+ designers, shipped chat payments to 100M+ users, and built the demos behind $500M+ in enterprise deals.","url":"https://samarthnayyar.com/","email":"mailto:contact@samarthnayyar.com","image":"https://samarthnayyar.com/assets/img/samarth-about.webp","address":{"@type":"PostalAddress","addressLocality":"San Francisco","addressRegion":"CA","addressCountry":"US"},"worksFor":{"@type":"Organization","name":"Blink UX","url":"https://blinkux.com","parentOrganization":{"@type":"Organization","name":"Mphasis","url":"https://www.mphasis.com"}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"The University of Texas at Austin","sameAs":"https://en.wikipedia.org/wiki/University_of_Texas_at_Austin"},{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology","sameAs":"https://en.wikipedia.org/wiki/Vellore_Institute_of_Technology"}],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"M.S. Information Systems, UX specialization","recognizedBy":{"@type":"CollegeOrUniversity","name":"The University of Texas at Austin"}},"hasOccupation":[{"@type":"Occupation","name":"Product Designer","occupationLocation":{"@type":"City","name":"San Francisco"},"skills":"Product design, UX design, design systems, AI product design, human-AI interaction, user research, prototyping, fintech UX"},{"@type":"Occupation","name":"Design Engineer","occupationLocation":{"@type":"City","name":"San Francisco"},"skills":"React, HTML, CSS, Node.js, Storybook, Claude Code, Figma, Framer"}],"knowsAbout":["Product Design","Design Engineering","UX Design","Design Systems","AI-native product design","Human-AI interaction","Interaction Design","Prototyping","User Research","Fintech UX","Enterprise UX","Front-end Development","Figma","Claude Code","React","Storybook"],"sameAs":["https://www.linkedin.com/in/samarthnayyar","https://github.com/samarthdesigns"]},{"@type":"WebSite","@id":"https://samarthnayyar.com/#site","url":"https://samarthnayyar.com/","name":"Samarth Nayyar, Product Designer & Design Engineer","inLanguage":"en-US","publisher":{"@id":"https://samarthnayyar.com/#person"}},{"@type":"ProfilePage","mainEntity":{"@id":"https://samarthnayyar.com/#person"},"url":"https://samarthnayyar.com/","name":"Samarth Nayyar | Product Designer & Design Engineer","dateModified":"2026-12-16"}]}</script>
 <script defer src="/assets/js/app-link.js"></script><script data-before-send="snAppLink" defer src="https://cloud.umami.is/script.js" data-website-id="12ea2061-77c4-4a85-aa50-0a532e9b67d4"></script></head>
 <body class="pg-home" data-lenis="{&quot;lerp&quot;: 0.09}">
@@ -48,16 +50,6 @@
 
 <main id="top">
 <section class="hero">
-  <button class="wop-badge" type="button" aria-expanded="false" aria-label="Featured on Wall of Portfolios">
-    <span class="wop-badge__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="wop-badge__card">
-      <span class="wop-badge__top"><img src="assets/img/wop-top.svg" width="94" height="16.5" alt="" aria-hidden="true" decoding="async"></span>
-      <span class="wop-badge__mid"><img src="assets/img/wop-brand.svg" width="94" height="27.1" alt="Featured on Wall of Portfolios" decoding="async"></span>
-      <span class="wop-badge__more">
-        <span class="wop-badge__copy"><span>Only 30% of the submissions get featured; so I guess yay!</span></span>
-      </span>
-    </span>
-  </button>
   <p class="hero__lede" data-intro-lines>7+ years fueled by home-brewed coffee <span class="ltag" data-tag="coffee" tabindex="0"><span class="ltag__i" aria-hidden="true">☕</span> <b>3</b> today</span> and too many running shoes <span class="ltag" data-tag="run" tabindex="0"><span class="ltag__i" aria-hidden="true">👟</span> <b>1,284</b> km</span>, I build things people (&amp; designers) actually enjoy using.</p>
   <div class="hero__meta" aria-hidden="true"></div>
   <div class="hero__name-row">

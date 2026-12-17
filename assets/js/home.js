@@ -50,7 +50,6 @@
     });
     tl.from(pcs, {yPercent: 105, duration: .9, stagger: .025}, .05)
       .to(pcs, {'--elsh': 1, duration: 1.1, ease: 'power2.out', stagger: .025}, .15)
-      .from('.wop-badge', {opacity: 0, y: 8, duration: .7}, .15)
       .fromTo('.hero', {'--draw': 0}, {'--draw': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
 
     /* liquidPixels: hover a letter → droplets, elastic settle */

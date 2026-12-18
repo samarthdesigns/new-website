@@ -18,10 +18,14 @@
     try { return await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(16, 28) }, await keys.get(id), u.slice(28)); }
     catch (e) { keys.delete(id); throw e; }
   }
-  const encUrls = new Map();
+  // Decrypted bytes are kept so publishing never has to fetch() a blob: URL (CSP connect-src 'self' blocks that).
+  const encUrls = new Map(), encBytes = new Map();
+  function encData(path) {
+    if (!encBytes.has(path)) encBytes.set(path, authed(path).then(r => r.arrayBuffer()).then(b => decrypt(b, pw)).then(d => new Uint8Array(d)));
+    return encBytes.get(path);
+  }
   function encImg(path) {
-    if (!encUrls.has(path)) encUrls.set(path, authed(path).then(r => r.arrayBuffer()).then(b => decrypt(b, pw))
-      .then(d => URL.createObjectURL(new Blob([d], { type: 'image/webp' }))));
+    if (!encUrls.has(path)) encUrls.set(path, encData(path).then(d => URL.createObjectURL(new Blob([d], { type: 'image/webp' }))));
     return encUrls.get(path);
   }
 
@@ -493,7 +497,7 @@
     let json = publicJson(stripNda(data));
     const imgs = new Map();
     for (const p of new Set((json.match(/enc:\/[^"\\]+/g) || []).map(x => x.slice(4)))) {
-      const bytes = new Uint8Array(await fetch(await encImg(p)).then(r => r.arrayBuffer()));
+      const bytes = await encData(p);
       const name = `${p.split('/').pop().replace(/\.bin$/, '')}.${imgExt(bytes)}`;
       imgs.set(name, bytes);
       json = json.split('enc:' + p).join('/interviews/public/img/' + name);
@@ -845,7 +849,7 @@
         const name = `deck-${Date.now().toString(36)}-${hex(crypto.getRandomValues(new Uint8Array(3)))}.bin`, ref = `enc:/assets/img/locked/${name}`;
         newBins.set(name, await encrypt(webp));
         const i = +hit.closest('.slide').dataset.i, x = list[i], url = URL.createObjectURL(new Blob([webp], { type: 'image/webp' }));
-        encUrls.set(ref.slice(4), Promise.resolve(url));
+        encUrls.set(ref.slice(4), Promise.resolve(url)); encBytes.set(ref.slice(4), Promise.resolve(webp));
         if (hit.matches('.img-slot')) x.o.visual = { img: { src: ref, alt: hit.querySelector('small')?.textContent || '' } };
         else { swap(x.o, hit.dataset.o, ref); }
         undo.length = 0; markDirty(); build(x.o);

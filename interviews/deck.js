@@ -64,7 +64,10 @@
   async function loadNda() {
     const r = await fetch('/api/nda/list', { credentials: 'same-origin', cache: 'no-store' });
     if (!r.ok) return;
-    for (const it of (await r.json()).items || []) {
+    const list = await r.json();
+    /* items are the NDA case studies (also shown on the site). deckSections are deck-only NDA sections, e.g. a short
+       combined version for one company, so they never show up as case-study cards. */
+    for (const it of [...(list.items || []), ...(list.deckSections || [])]) {
       if (!NDA_PATH.test(it.section || '') || !/\.json$/.test(it.section)) continue;
       const j = await fetch(it.section, { credentials: 'same-origin', cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null);
       const cs = j?.caseStudy, sec = j?.section;
@@ -72,10 +75,16 @@
       nda.add(cs.id);
       data.caseStudies[cs.id] = { ...cs, nda: true };
       const add = secs => { if (secs.some(x => x.owner === cs.id)) return; const k = secs.findIndex(x => x.owner === 'close'); secs.splice(k < 0 ? secs.length : k, 0, { ...clone(sec), nda: true }); };
-      add(data.sections);
-      data.decks.forEach(d => { if (d.sections) add(d.sections); if (!d.caseStudies.includes(cs.id)) d.caseStudies.push(cs.id); });
-      for (const u of j.assets?.css || []) if (NDA_PATH.test(u.split('?')[0])) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: u }));
-      for (const u of j.assets?.js || []) if (NDA_PATH.test(u.split('?')[0])) document.head.append(Object.assign(document.createElement('script'), { src: u }));
+      // j.decks limits a section to those company decks (and keeps it out of the template); deck.nda limits a deck to those NDA sections.
+      const only = Array.isArray(j.decks) ? j.decks : null;
+      if (!only) add(data.sections);
+      data.decks.forEach(d => {
+        if ((only && !only.includes(d.id)) || (Array.isArray(d.nda) && !d.nda.includes(cs.id))) return;
+        if (d.sections) add(d.sections); if (!d.caseStudies.includes(cs.id)) d.caseStudies.push(cs.id);
+      });
+      const has = (sel, u) => [...document.querySelectorAll(sel)].some(e => (e.getAttribute('href') || e.getAttribute('src')) === u);
+      for (const u of j.assets?.css || []) if (NDA_PATH.test(u.split('?')[0]) && !has('link[rel=stylesheet]', u)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: u }));
+      for (const u of j.assets?.js || []) if (NDA_PATH.test(u.split('?')[0]) && !has('script[src]', u)) document.head.append(Object.assign(document.createElement('script'), { src: u }));
     }
   }
   function stripNda(d) {
@@ -100,7 +109,7 @@
   }
 
   /* ---------- prefs kept in the URL query (?theme=agoda), so a shared link opens the same way */
-  const THEMES_OK = ['site', 'agoda', 'audyence'];
+  const THEMES_OK = ['site', 'agoda', 'audyence', 'shipt'];
   const pref = (k, def) => new URLSearchParams(location.search).get(k) || def;
   function setPref(k, v, def) {
     const q = new URLSearchParams(location.search);
@@ -199,7 +208,8 @@
   const ownerPos = (deck, id) => secsOf(deck).findIndex(s => s.owner === id);
   function picker(deck) {
     document.title = deck.company + ' · ' + data.owner;
-    const sel = picks[deck.id] ||= deck.caseStudies.filter(id => !nda.has(id));
+    // NDA case studies start unticked, unless the deck asked for them by name (deck.nda)
+    const sel = picks[deck.id] ||= deck.caseStudies.filter(id => !nda.has(id) || (Array.isArray(deck.nda) && deck.nda.includes(id)));
     app.innerHTML = `<div class="page">${top('', deck)}
       <section class="head"><div><a class="back" href="#/">← All decks</a><h1 class="disp" style="margin-top:18px">${deck.company}</h1></div>
         <p>Pick one or more case studies. They sit between the intro and the thank-you.${PUB ? '' : ' Arrange slides and sections once the deck is open.'}</p></section>
@@ -475,6 +485,7 @@
       k.sections = k.sections.filter(s => s.owner === 'intro' || s.owner === 'close' || k.caseStudies.includes(s.owner));
     });
     c.decks = c.decks.filter(k => k.caseStudies.length);
+    c.decks.forEach(k => { delete k.nda; });
     return JSON.stringify(c);
   }
   const imgExt = u => u[0] === 0x89 ? 'png' : u[0] === 0xff ? 'jpg' : u[0] === 0x47 ? 'gif' : u[0] === 0x3c ? 'svg' : 'webp';

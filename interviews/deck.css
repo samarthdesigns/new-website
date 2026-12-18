@@ -56,6 +56,29 @@
 /* notes = their pale plum tint */
 [data-theme="audyence"] .future{background:#f3e5f1;color:#4a1743}
 
+/* Shipt-inspired, taken from shipt.com (geometric sans, near-black ink, black pill CTAs, grey tiles, hairline cards, green brand mark):
+   my own approximation, not Shipt's design system. Figtree stands in for their licensed typeface. */
+[data-theme="shipt"]{
+  --d-bg:#fff;--d-ink:#212121;--d-text:#424242;--d-mut:#6b6b6b;--d-line:#dfdfdf;
+  --d-tile:#f7f7f7;--d-tile-2:#efefef;--d-card:#fff;--d-accent:#212121;--d-accent-ink:#fff;--d-hl:#0e8a47;
+  --sh-green:#23cc6b;
+  --d-display:Figtree,"Helvetica Neue",Arial,sans-serif;--d-display-style:normal;--d-display-weight:600;--d-display-track:-.02em;
+  --d-body:Figtree,"Helvetica Neue",Arial,sans-serif;--d-num:Figtree,"Helvetica Neue",Arial,sans-serif;--d-label:Figtree,"Helvetica Neue",Arial,sans-serif;--d-radius:16px;--d-radius-sm:10px
+}
+[data-theme="shipt"] .disp,[data-theme="shipt"] .gate__t,[data-theme="shipt"] .row__t{font-weight:600}
+[data-theme="shipt"] .row__n,[data-theme="shipt"] .pick__n,[data-theme="shipt"] .stats b,[data-theme="shipt"] .closer b,[data-theme="shipt"] .funnel__row b,[data-theme="shipt"] .steps__v,[data-theme="shipt"] .msg.pay b,[data-theme="shipt"] .res2 b,[data-theme="shipt"] .about__stats b,[data-theme="shipt"] .tl__y,[data-theme="shipt"] .pn,[data-theme="shipt"] .pizza__who b,[data-theme="shipt"] .chrome__c{font-weight:700;letter-spacing:-.02em}
+/* the bright green is their mark colour; it only fills shapes, text uses the darker green for contrast */
+[data-theme="shipt"] .dot{background:var(--sh-green)}
+[data-theme="shipt"] .prog button::after{background:var(--sh-green)}
+[data-theme="shipt"] .s-kick .k b{color:var(--d-hl)}
+[data-theme="shipt"] .seg{background:var(--d-tile)}
+[data-theme="shipt"] .seg button[aria-pressed="true"]{background:var(--d-ink);color:#fff;box-shadow:none}
+[data-theme="shipt"] .cap,[data-theme="shipt"] .car__track{box-shadow:inset 0 0 0 1px var(--d-line)}
+[data-theme="shipt"] .cap.is-on{box-shadow:none}
+[data-theme="shipt"] .car__track{background:#fff}
+/* notes = their pale marketing blue */
+[data-theme="shipt"] .future{background:#e2f1fd;color:#0b3a66}
+
 /* theme switch */
 .tsw{display:inline-flex;align-items:center;gap:10px}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--d-tile)}
@@ -323,6 +346,12 @@ button{font:inherit;color:inherit}
 .pn{font:400 22px var(--d-num);color:var(--d-mut)}
 .principles b{font-family:var(--d-display);font-style:var(--d-display-style);font-weight:400;font-size:38px;line-height:1.1}
 .principles p{margin:0;font-size:17px;line-height:1.55;color:var(--d-text)}
+/* two rows of three (e.g. role fit): row lines instead of a lone top rule, smaller heads */
+.principles--3x2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.principles--3x2 div{padding-top:24px;padding-bottom:24px;gap:10px}
+.principles--3x2 div:nth-child(3n+1){padding-left:0}.principles--3x2 div:nth-child(3n){border-right:0}
+.principles--3x2 div:nth-child(n+4){border-top:1px solid var(--d-line)}
+.principles--3x2 b{font-size:28px}.principles--3x2 p{font-size:16px}
 
 /* widgets */
 .themes{width:100%;display:grid;gap:18px}

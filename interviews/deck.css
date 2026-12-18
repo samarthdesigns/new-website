@@ -78,6 +78,7 @@
 [data-theme="shipt"] .car__track{background:#fff}
 /* notes = their pale marketing blue */
 [data-theme="shipt"] .future{background:#e2f1fd;color:#0b3a66}
+[data-theme="shipt"] .ua-stat b{font-family:var(--d-num);font-weight:700;letter-spacing:-.02em}
 
 /* theme switch */
 .tsw{display:inline-flex;align-items:center;gap:10px}

@@ -103,6 +103,8 @@
 .prow__set{display:flex;align-items:center;gap:65px;padding-right:65px}
 .prow__marquee:hover .prow__track,.prow__marquee.is-off .prow__track{animation-play-state:paused}
 @keyframes prow{to{transform:translate3d(-50%,0,0)}}
+/* reduced motion: no loop, every past logo stands still in wrapped rows */
+@media (prefers-reduced-motion:reduce){.prow__marquee{-webkit-mask-image:none;mask-image:none}.prow__track{width:auto;animation:none!important}.prow__set{flex-wrap:wrap;gap:18px 58px;padding-right:0}.prow__set[aria-hidden]{display:none}}
 .logo img{height:27px;width:auto;max-width:117px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
 .logo:hover img{filter:none;opacity:1}
 

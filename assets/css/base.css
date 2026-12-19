@@ -36,7 +36,7 @@ i,em{font-style:normal}
 .btn.line:hover{background:var(--ink);color:#fff}
 .btn .arr{display:inline-block;transition:transform .4s var(--expo)}
 .btn:hover .arr{transform:translate(3px,-3px)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ================= DESIGN SYSTEM (from the landing page, after jithinrp.com) =================
    1340 grid, 45px gutter, 100/50 band rhythm, hairline bands, serif display heads,

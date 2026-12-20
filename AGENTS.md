@@ -30,5 +30,5 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
   2. `python3 .github/cms/build.py` (syncs `content/*.json` into `index.html` and `resume.html`)
   3. `python3 .github/seo/build.py` (updates JSON-LD `Person`, `dateModified`, `sitemap.xml`, `llms-full.txt`)
   4. Commits generated updates, triggers GitHub Pages rebuild, and notifies Bing/IndexNow.
-- **Code comments:** Describe what the code does. Never name or link outside sites, designers or inspiration in code, comments or commit messages.
+- **Code comments:** Describe what the code does. Never name or link outside sites, designers or inspiration in code, comments or commit messages. The one exception is the visible credit line at the end of the landing page (`.footer__credit`), which stays.
 - **Cache busting:** Bump `?v=N` on edited CSS/JS files in HTML pages.

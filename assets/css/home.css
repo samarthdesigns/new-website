@@ -275,3 +275,7 @@ a.craft__stat:hover i{transform:translateX(4px)}
 .fun__s{flex-basis:calc((100% - 2*var(--fg))/3)}
 @media (max-width:900px){.fun__s{flex-basis:calc((100% - var(--fg))/2)}}
 @media (max-width:700px){.pg-home .fun__track{--fg:22px}.fun__s{flex-basis:84%}}
+/* closing credit line under the footer row */
+.footer__credit{margin:24px var(--gutter) 0;font-size:13px;line-height:1.5;color:var(--mut)}
+.footer__credit a{text-decoration:underline;text-underline-offset:3px;transition:color .3s var(--liquid)}
+.footer__credit a:hover{color:var(--ink)}

@@ -1,4 +1,4 @@
-/* WORK INDEX — extrafazant /werk: staggered columns drift at different speeds with scroll. */
+/* WORK INDEX: staggered columns drift at different speeds with scroll. */
 (function(){
   if (SN.RM) return;
   SN.fontsReady.then(() => {

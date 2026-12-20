@@ -1,4 +1,4 @@
-/* LANDING — jithinrp.com structure. Shared system lives in base.css. */
+/* LANDING. Shared system lives in base.css. */
 .pg-home ul,.pg-home dl,.pg-home dd{margin:0;padding:0;list-style:none}
 
 /* landing headings sit a little looser than the font's baked-in tracking */
@@ -23,7 +23,7 @@
 .hero__name .pc{display:inline-block;will-change:transform}
 .hero__name .sp{display:inline-block;width:.2em}
 
-/* craft cards (after anjaliagrawal.framer.website "Expertise" grid): hairline cells, icon on the site tile chip */
+/* craft cards: hairline cells, icon on the site tile chip */
 /* landing section heads: no hairline under the title, content follows close */
 .pg-home .section-head{padding-block:var(--band) 29px}
 .pg-home .section-head::after{display:none}
@@ -76,7 +76,7 @@
 .work:hover .work__media video{transform:scale(1.04)}
 .work .chips{justify-content:flex-end}
 
-/* about (jithinrp.com "About Me"): text left, plain color photo as tall as the text */
+/* about: text left, plain color photo as tall as the text */
 .about{position:relative}
 .about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left;transform:scaleX(var(--draw,1))}
 .about__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,8vw,126px);align-items:stretch}
@@ -85,7 +85,7 @@
 .about__photo{position:relative;overflow:hidden;align-self:end;width:100%;height:calc(100% - var(--band-sm));min-height:324px;max-height:558px;background:#1a1a1a}
 .about__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 
-/* stats (jithin awards band) */
+/* stats band */
 .awards{padding-block:var(--band-sm)}
 .awards__row{display:flex;justify-content:space-between;gap:29px;flex-wrap:wrap}
 .award{display:flex;align-items:center;gap:18px}

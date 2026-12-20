@@ -1,4 +1,4 @@
-/* STORY — extrafazant.nl motion: line reveals (yPercent 135, 1s expo.out, .07),
+/* STORY motion: line reveals (yPercent 135, 1s expo.out, .07),
    DrawSVG squiggle on hover, proximity weight on heavy caps, image trail,
    pinned featured-stack, polaroid drift, marquee bands. */
 (() => {

@@ -1,4 +1,4 @@
-/* CASE PAGE — mecha's dynamic section index (active item + scrubbed progress); everything else is the shared landing motion. */
+/* CASE PAGE: dynamic section index (active item + scrubbed progress); everything else is the shared landing motion. */
 (function(){
   const {RM, q, qa} = SN;
 

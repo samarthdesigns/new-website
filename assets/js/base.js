@@ -30,7 +30,7 @@
     new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
 })();
 
-/* ================= DESIGN SYSTEM MOTION (from the landing page, after jithinrp.com) ================= */
+/* ================= DESIGN SYSTEM MOTION (shared across all pages) ================= */
 (function(){
   const {RM, fine} = SN;
   const q = (s, r=document) => r.querySelector(s), qa = (s, r=document) => [...r.querySelectorAll(s)];

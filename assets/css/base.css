@@ -38,7 +38,7 @@ i,em{font-style:normal}
 .btn:hover .arr{transform:translate(3px,-3px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* ================= DESIGN SYSTEM (from the landing page, after jithinrp.com) =================
+/* ================= DESIGN SYSTEM (shared across all pages) =================
    1340 grid, 45px gutter, 100/50 band rhythm, hairline bands, serif display heads,
    pixel accents, joined hairline CTAs with liquid fill, pill nav button. */
 :root{--max:1206px;--gutter:45px;--band:90px;--band-sm:45px;--tile:#ebebe7;--tile-2:#dcdcd6;

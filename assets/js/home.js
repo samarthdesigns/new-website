@@ -1,4 +1,4 @@
-/* LANDING — jithinrp.com: intro timeline, liquid pixel name, hero kinetics, velocity marquee, hero parallax.
+/* LANDING: intro timeline, liquid pixel name, hero kinetics, velocity marquee, hero parallax.
    Reveals, liquid heads, hairlines, lean, progress, cursor pill come from base.js. */
 /* motion blur: one tiny SVG gaussian per element, blur follows on-screen velocity (px/s) and eases off at rest */
 (function(){

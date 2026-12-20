@@ -1,4 +1,4 @@
-/* WORK INDEX — extrafazant /werk structure (kicker + big title, staggered framed card columns), landing style. */
+/* WORK INDEX: kicker + big title, staggered framed card columns. */
 .whero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:29px;padding:90px var(--gutter) 81px}
 .whero__t{font-size:min(198px,(100vw - 2*var(--gutter))*.15);margin:0}
 .whero__jump{display:flex;flex-wrap:wrap;justify-content:center;gap:11px 47px;list-style:none;margin:0;padding:0;font-size:13px;line-height:15px;letter-spacing:1.12px;text-transform:uppercase}

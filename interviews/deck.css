@@ -5,7 +5,7 @@
   --d-display:var(--head);--d-display-style:normal;--d-display-weight:400;--d-display-track:-.01em;
   --d-body:var(--sans);--d-num:var(--tech);--d-label:var(--sans);--d-radius:14px;--d-radius-sm:8px
 }
-/* Agoda-inspired, taken from their flight search and checkout screens: my own approximation, not Agoda's design system. */
+/* Agoda theme: my own approximation, not Agoda's design system. */
 [data-theme="agoda"]{
   --d-bg:#fff;--d-ink:#2a2a2e;--d-text:#4a4d55;--d-mut:#6b7079;--d-line:#d5d9e0;
   --d-tile:#eef3fc;--d-tile-2:#dfe9fb;--d-card:#fff;--d-accent:#2067da;--d-accent-ink:#fff;--d-hl:#d0282e;
@@ -31,7 +31,7 @@
 /* notes = their warm checkout banner */
 [data-theme="agoda"] .future{background:#fdeee6;color:#5c2b12}
 
-/* Audyence-inspired, taken from audyence.com (Montserrat, their :root tokens, gradient pill CTAs): my own approximation, not Audyence's design system. */
+/* Audyence theme (Montserrat, their :root tokens, gradient pill CTAs): my own approximation, not Audyence's design system. */
 [data-theme="audyence"]{
   --d-bg:#fff;--d-ink:#181b1f;--d-text:#3e434d;--d-mut:#707480;--d-line:#e9edf4;
   --d-tile:#f7f9fc;--d-tile-2:#f1f3f8;--d-card:#fff;--d-accent:#9d318e;--d-accent-ink:#fff;--d-hl:#f22085;
@@ -56,7 +56,7 @@
 /* notes = their pale plum tint */
 [data-theme="audyence"] .future{background:#f3e5f1;color:#4a1743}
 
-/* Shipt-inspired, taken from shipt.com (geometric sans, near-black ink, black pill CTAs, grey tiles, hairline cards, green brand mark):
+/* Shipt theme (geometric sans, near-black ink, black pill CTAs, grey tiles, hairline cards, green brand mark):
    my own approximation, not Shipt's design system. Figtree stands in for their licensed typeface. */
 [data-theme="shipt"]{
   --d-bg:#fff;--d-ink:#212121;--d-text:#424242;--d-mut:#6b6b6b;--d-line:#dfdfdf;

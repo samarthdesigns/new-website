@@ -2410,7 +2410,7 @@ So I built ThumbLock, an Android lock screen I can run with one thumb.
 
 ## Role & Context
 
-Solo Product Designer, Android 0.1.0 (In testing, 2026)
+Solo Product Designer, Android 0.2.2 (In testing, 2026)
 
 ## Toolbox
 
@@ -2434,10 +2434,19 @@ Android only. I've tested it on an emulator and I'm now looking for people to tr
 
 ThumbLock works with the PIN, pattern or fingerprint already on your phone. Once you unlock, you have three gestures. While the phone is locked, your notifications stay hidden and you still get quick tools.
 
-  * Swipe up to fan out four chosen apps around your thumb, then slide to one and let go to open it.
-  * Swipe down to read your notifications in one list. You can filter it by up to three apps you pick. The launch video shows groups called Personal, Work and Selected, but the real app filters by app.
-  * Shake your thumb side to side to open the assistant you picked: Gemini, ChatGPT or Perplexity.
-  * While the phone is locked, swipe up for flashlight, camera, Wi-Fi and Bluetooth.
+### How it works
+
+  * Swipe up from anywhere low on the screen and your four apps fan out around your thumb. Slide to one and let go to open it.
+  * Come back down without lifting to see your notifications. Slide sideways for All, Personal, Work and Starred. You choose which apps go on each page.
+  * Swipe up, then shake your thumb to open the assistant you picked: Gemini, ChatGPT or Perplexity.
+  * While the phone is locked, you get flashlight, camera, Wi-Fi and Bluetooth. Notifications stay hidden until you unlock.
+
+### New in 0.2
+
+  * Notifications now have pages, so work can wait on its own page.
+  * ThumbLock matches your phone's wallpaper by default. You can also pick a photo or use ours, and turn on blur.
+  * Setup is new. An orange thumb says hi and walks you through it.
+  * Shake to talk opens your assistant on top of ThumbLock.
 
 ## Process
 
@@ -2461,13 +2470,13 @@ This was a lot of back and forth. Creator bot wrote the Kotlin and Jetpack Compo
 
   5. #### Video
 
-The launch video came last. I made it with AI and custom SVGs for the thumb character.
+The video came last. Creator bot made it with AI, using real recordings of the app.
 
 NOTE: I am not an android developer and I don't claim to be one. This is truly vibe designed (plus some figma and sketches), vibe coded and video generation is also AI leveraged with some custom character svgs.
 
 ## Where it is now
 
-ThumbLock 0.1.0 is in testing on Android. I plan to release it publicly after I make changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I'll add you.
+ThumbLock 0.2.2 is in testing on Android. I plan to release it publicly after I make changes from tester feedback. Want to try it? Message me on LinkedIn with the email you use on Google Play and I'll add you.
 
 [Message me on LinkedIn ↗](<https://www.linkedin.com/in/samarthnayyar>)
 

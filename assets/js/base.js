@@ -26,7 +26,7 @@
   SN.fontsReady = (document.fonts ? document.fonts.ready : Promise.resolve());
   /* intro waits only for the two fonts on the first screen (pixel title + body), never more than 0.9s */
   SN.introReady = document.fonts ? Promise.race([
-    Promise.all(['400 1em "Geist Pixel"', '400 1em Manrope'].map(f => document.fonts.load(f).catch(() => {}))),
+    Promise.all(['400 1em "Geist Mono"', '400 1em Manrope'].map(f => document.fonts.load(f).catch(() => {}))),
     new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
 })();
 
@@ -137,19 +137,12 @@
     if (qa('[data-intro-item]').length) tl.from('[data-intro-item]', {y: 14, autoAlpha: 0, duration: .7, stagger: .04}, .1);
     if (q('.hero')) tl.fromTo('.hero', {'--draw': 0}, {'--draw': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
     titles.forEach(t => {
-      const pcs = qa('.pc', t); pcs.forEach(c => c.style.setProperty('--elsh', 20));
+      const pcs = qa('.pc', t);
       const play = () => gsap.timeline({defaults: {ease: ex}})
-        .from(pcs, {yPercent: 105, duration: .9, stagger: .025}, 0)
-        .to(pcs, {'--elsh': 1, duration: 1.1, ease: 'power2.out', stagger: .025}, .1);
+        .from(pcs, {yPercent: 105, duration: .9, stagger: .025}, 0);
       const r = t.getBoundingClientRect();
       if (r.top < innerHeight) tl.add(play(), .05);
       else ScrollTrigger.create({trigger: t, start: 'top 90%', once: true, onEnter: play});
-      /* liquidPixels hover: melt then elastic settle */
-      qa('.char', t).forEach(c => c.addEventListener('pointerenter', () => {
-        const p = c.firstElementChild;
-        gsap.timeline({overwrite: true}).to(p, {'--melt': 19, duration: .5, ease: 'power2.out'})
-          .to(p, {'--melt': 0, duration: 1.4, ease: 'elastic.out(1,.4)'}, '+=.5');
-      }));
     });
   });
 })();

@@ -25,23 +25,6 @@
       }});
     });
 
-    /* ---- proximity melt on pixel words (quickTo .4s, radius 400) — the landing's liquid pixels */
-    if (fine) {
-      const hv = qa('[data-weight-hover] .hv').flatMap(h => SplitText.create(h, {type: 'words,chars', wordsClass: 'ww', charsClass: 'wc'}).chars);
-      const tos = hv.map(c => gsap.quickTo(c, '--elsh', {duration: .4, ease: 'power2.out'}));
-      hv.forEach(c => c.style.setProperty('--elsh', 1));
-      let mx = -1e4, my = -1e4, raf = 0;
-      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, {passive: true});
-      function tick() {
-        raf = 0;
-        hv.forEach((c, i) => {
-          const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-          const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
-          tos[i](d < 400 ? 1 + (1 - d / 400) * 15 : 1);
-        });
-      }
-    }
-
     /* ---- image trail in the hero (hydrate images on desktop pointer interaction only) */
     const hero = q('[data-image-trail]'), media = qa('[data-image-trail-media]');
     if (hero && fine && media.length) {

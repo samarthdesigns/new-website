@@ -157,7 +157,7 @@
   const D = (img, x, y, flip, a = 1) => { const X = (Math.round(x) - cam) * s, Y = Math.round(y) * s; ctx.globalAlpha = a;
     if (flip) { ctx.save(); ctx.translate(X + img.width * s, Y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, img.width * s, img.height * s); ctx.restore(); }
     else ctx.drawImage(img, X, Y, img.width * s, img.height * s); ctx.globalAlpha = 1; };
-  const T = (str, x, y, size, c, align = 'left') => { ctx.font = `${size * s}px "Geist Pixel", monospace`; ctx.textBaseline = 'top'; ctx.textAlign = align; ctx.fillStyle = c;
+  const T = (str, x, y, size, c, align = 'left') => { ctx.font = `${size * s}px "Geist Mono", monospace`; ctx.textBaseline = 'top'; ctx.textAlign = align; ctx.fillStyle = c;
     ctx.fillText(str, Math.round((Math.round(x) - cam) * s), Math.round(y * s)); };
   const sw = (x, on, col = FOREST) => { R(x + 2, G - 11, 1, 11, POST); R(x, G - 15, 5, 7, LINE); R(x + 1, G - 14, 3, 5, '#fff'); R(x + 1, on ? G - 12 : G - 14, 3, 3, on ? col : '#9a9a9a'); };
   const table = (x, w) => { R(x, G - 16, w, 2, '#8a5a3c'); R(x + 2, G - 14, 2, 14, '#8a5a3c'); R(x + w - 4, G - 14, 2, 14, '#8a5a3c'); };
@@ -487,5 +487,5 @@
   resize(); setPaused(paused); enter(); hideCard();
   let last = performance.now();
   const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (visible && !document.hidden) { if (!paused) update(dt); draw(); } requestAnimationFrame(loop); };
-  (document.fonts ? document.fonts.load('10px "Geist Pixel"') : Promise.resolve()).then(() => requestAnimationFrame(loop));
+  (document.fonts ? document.fonts.load('10px "Geist Mono"') : Promise.resolve()).then(() => requestAnimationFrame(loop));
 })();

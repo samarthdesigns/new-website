@@ -3,7 +3,7 @@
   --d-bg:var(--bg);--d-ink:var(--ink);--d-text:rgba(20,20,20,.72);--d-mut:var(--mut);--d-line:var(--line);
   --d-tile:var(--tile);--d-tile-2:var(--tile-2);--d-card:#fff;--d-accent:var(--forest);--d-accent-ink:#fff;--d-hl:var(--pink);
   --d-display:var(--head);--d-display-style:normal;--d-display-weight:400;--d-display-track:-.01em;
-  --d-body:var(--sans);--d-num:var(--pixel);--d-label:var(--sans);--d-radius:14px;--d-radius-sm:8px
+  --d-body:var(--sans);--d-num:var(--tech);--d-label:var(--sans);--d-radius:14px;--d-radius-sm:8px
 }
 /* Agoda-inspired, taken from their flight search and checkout screens: my own approximation, not Agoda's design system. */
 [data-theme="agoda"]{

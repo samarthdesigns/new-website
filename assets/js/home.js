@@ -64,10 +64,10 @@
       });
     });
 
-    /* setupMarquee: base 70px/s + |vel|*38 (cap 1400), direction follows scroll, lean spring, --speed melts pixels */
+    /* setupMarquee: base 70px/s + |vel|*38 (cap 1400), direction follows scroll, lean spring */
     const track = q('.marquee__track');
     if (track) {
-      let x = 0, dir = -1, speed = 70, lean = 0, lv = 0, spd = 0, ls = '', hw = track.scrollWidth / 2;
+      let x = 0, dir = -1, speed = 70, lean = 0, lv = 0, hw = track.scrollWidth / 2;
       const on = SN.watch(track); addEventListener('resize', () => hw = track.scrollWidth / 2);
       gsap.ticker.add((t, dms) => {
         if (!on()) return;
@@ -76,9 +76,7 @@
         speed += (70 + Math.min(1400, Math.abs(v) * 38) - speed) * (1 - Math.exp(-step * 5));
         x += dir * speed * step; const h = hw; if (x <= -h) x += h; if (x > 0) x -= h;
         lv += (60 * (gsap.utils.clamp(-10, 10, -v * .25) - lean) - 10 * lv) * step; lean += lv * step;
-        spd += (Math.min(19, Math.abs(v) * .45) - spd) * (1 - Math.exp(-step * 6));
         track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${lean.toFixed(2)}deg)`;
-        const sv = spd.toFixed(1); if (sv !== ls) { ls = sv; track.style.setProperty('--speed', sv); }
       });
     }
 

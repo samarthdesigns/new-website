@@ -1,11 +1,9 @@
 /* animated custom props: registered + non-inheriting, so tweening them restyles one element, not its whole subtree */
 @property --draw{syntax:"<number>";inherits:false;initial-value:1}
-@property --elsh{syntax:"<number>";inherits:false;initial-value:1}
-@property --melt{syntax:"<number>";inherits:false;initial-value:0}
 @property --field{syntax:"<number>";inherits:false;initial-value:0}
-@property --speed{syntax:"<number>";inherits:false;initial-value:0}
 /* shared tokens — palette from samarthnayyar.com */
-@font-face{font-family:"Geist Pixel";src:url(../fonts/GeistPixel-VF.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Geist Mono, tightened for display: letter advance 600 to 550, space 380 (as in the Geist Pixel it replaced) */
+@font-face{font-family:"Geist Mono";src:url(../fonts/GeistMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 /* headings: Bricolage Grotesque 500, tracking baked in. size-adjust keeps it as wide as the serif it replaced, so font sizes stay as set */
 @font-face{font-family:"Bricolage Grotesque";src:url(../fonts/BricolageGrotesque-500.woff2) format("woff2");font-weight:400 500;font-display:swap;size-adjust:84%}
 :root{
@@ -13,7 +11,7 @@
   --pink:#e38f9f;--blue:#274e7a;--gold:#fdb300;--mint:#f9fff5;
   --sans:"Manrope",system-ui,sans-serif;--inter:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   --head:"Bricolage Grotesque",var(--sans);--serif:var(--head);--cond:"Barlow Condensed",sans-serif;--heavy:"Big Shoulders Display","Barlow Condensed",sans-serif;
-  --pixel:"Geist Pixel",var(--mono);
+  --tech:"Geist Mono",var(--mono);--pixel:var(--tech);
   --expo:cubic-bezier(.16,1,.3,1);--premium:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.22,.61,.36,1);
 }
 *,*:before,*:after{box-sizing:border-box}
@@ -181,11 +179,11 @@ html.sn-framed,html.sn-framed body{overflow:hidden}
   .progress{display:none}
 }
 
-/* kicker label (landing meta row) + shared pixel titles */
+/* kicker label (landing meta row) + shared split-letter titles */
 .kicker{font-size:13px;line-height:15px;letter-spacing:1.12px;text-transform:uppercase;color:var(--mut)}
-[data-pixel-title]{font-family:var(--pixel);font-weight:400;line-height:1;white-space:nowrap;user-select:none;color:var(--ink)}
+[data-pixel-title]{font-family:var(--tech);font-weight:400;line-height:1;white-space:nowrap;user-select:none;color:var(--ink)}
 [data-pixel-title] .char{display:inline-block}
-[data-pixel-title] .pc{display:inline-block;will-change:transform;font-variation-settings:"ELSH" min(20,calc(var(--elsh,1) + var(--melt,0)))}
+[data-pixel-title] .pc{display:inline-block;will-change:transform}
 [data-pixel-title] .sp{display:inline-block;width:.3em}
 .contact__sub{max-width:504px;margin-top:36px}
 

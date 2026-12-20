@@ -10,7 +10,7 @@
 .rs-dot{color:var(--mut-2)}
 .rs-sec{padding-block:var(--band-sm)}
 .rs-grid{display:grid;grid-template-columns:200px 1fr;gap:24px 45px}
-.rs-h{font-family:var(--pixel);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:4px}
+.rs-h{font-family:var(--tech);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:4px}
 .rs-body{max-width:780px}
 .rs-summary{font-size:19px;line-height:1.6;color:var(--ink)}
 .rs-role+.rs-role{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}

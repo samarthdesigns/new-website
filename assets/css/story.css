@@ -2,8 +2,8 @@
    standard CTAs, pinned featured stack, marquee bands), dressed in the landing design system:
    pixel + serif type pair, 1340 grid, 90px bands with hairlines, tile chips, liquid CTAs. */
 .pg-story .sf{font-family:var(--head);font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.005em}
-.pg-story .hv{font-family:var(--pixel);font-weight:400;text-transform:none;letter-spacing:0}
-.pg-story .hv .wc{display:inline-block;font-variation-settings:"ELSH" var(--elsh,1)}
+.pg-story .hv{font-family:var(--tech);font-weight:400;text-transform:none;letter-spacing:0}
+.pg-story .hv .wc{display:inline-block}
 .pg-story .hv .ww{display:inline-block;white-space:nowrap}
 .pg-story .line{overflow:clip;padding-bottom:.08em}
 .pg-story{overflow-wrap:normal;word-break:normal;hyphens:manual}
@@ -84,9 +84,9 @@
 .xband{display:block;overflow:hidden;padding-block:20px 18px;border-bottom:1px solid var(--line);color:var(--ink);user-select:none}
 .xb-track{display:flex;width:max-content;align-items:center;will-change:transform}
 .xb-track>span{font-size:36px;line-height:1;padding-right:.3em;white-space:nowrap}
-.xb-track .hv{font-family:var(--pixel)}
+.xb-track .hv{font-family:var(--tech)}
 .xb-track .sf{font-family:var(--head);font-style:normal}
-.xb-track .xb-plus{font-family:var(--pixel);font-size:18px;color:var(--forest);padding:0 .9em 0 .6em;transform:translateY(-.08em)}
+.xb-track .xb-plus{font-family:var(--tech);font-size:18px;color:var(--forest);padding:0 .9em 0 .6em;transform:translateY(-.08em)}
 
 @media (max-width:991px){
   .xch,.xproj{grid-template-columns:1fr;row-gap:43px}

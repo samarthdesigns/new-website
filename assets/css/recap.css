@@ -52,7 +52,7 @@
 .recap-ov__close:hover{background:rgba(255,255,255,.1)}
 .recap-ov__close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .recap-ov__close svg{width:14px;height:14px;shape-rendering:crispEdges}
-.recap-ov__title{position:absolute;left:max(var(--gutter),calc((100% - 1120px)/2));top:24px;margin:0;font:400 18px/1 var(--pixel);font-variation-settings:"ELSH" 1;letter-spacing:.04em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .4s var(--liquid)}
+.recap-ov__title{position:absolute;left:max(var(--gutter),calc((100% - 1120px)/2));top:24px;margin:0;font:400 18px/1 var(--tech);letter-spacing:.04em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .4s var(--liquid)}
 .recap-ov.is-show .recap-ov__title{opacity:1}
 html.recap-lock,html.recap-lock body{overflow:hidden}
 

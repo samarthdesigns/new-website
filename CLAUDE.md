@@ -14,7 +14,7 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
 - **Palette (`assets/css/base.css`):**
   - `--bg: #f6f6f4`, `--bg2: #fafafa`, `--tile: #ebebe7`, `--ink: #141414`, `--text: #4a4a4a`, `--line: #d1d1d1`
   - `--forest: #2b3d26`, `--gold: #fdb300`, `--pink: #e38f9f`, `--blue: #274e7a`
-- **Fonts:** `Manrope` (`--sans`), `Instrument Serif` (`--serif`), `Geist Pixel` (`--pixel`), `JetBrains Mono` (`--mono`).
+- **Fonts:** `Manrope` (`--sans`), `Bricolage Grotesque` 500 (`--head`, all headings and the landing title), `Geist Pixel` (`--pixel`), `JetBrains Mono` (`--mono`).
 - **Easing:** `--liquid: cubic-bezier(.22,1,.36,1)`. Support `prefers-reduced-motion: reduce`.
 - **AI attribution:** Keep AI-assisted work clearly tagged (`.ai-tag` = `AI-assisted`) as part of the narrative.
 - **Case studies:** Open with a 4-question first-person TLDR carousel (`What problem did I solve?`, `What was my role?`, `What decisions did I make?`, `What was the outcome?`) and bold subheadings above sections.

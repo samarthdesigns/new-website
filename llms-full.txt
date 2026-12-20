@@ -8,7 +8,7 @@
 ## Samarth Nayyar | Product Designer & Design Engineer in San Francisco
 
 URL: https://samarthnayyar.com/
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Samarth Nayyar, product designer and design engineer in San Francisco. I build AI-native products and design systems: 100M+ users at Paytm, $500M+ in deals.
 
@@ -127,7 +127,7 @@ Past
 ## Resume | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/resume.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Resume of Samarth Nayyar, Product Designer and Design Engineer in San Francisco. 7+ years across fintech, AI and enterprise at Mphasis, Paytm and MakeMyTrip.
 
@@ -234,7 +234,7 @@ Figma, FigJam, Figma Make, Antigravity, Claude Code, Copilot, Claude Design, BMA
 ## Product Design Case Studies | Samarth Nayyar, Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/case-studies.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Product design case studies by Samarth Nayyar: enterprise design systems, fintech at 100M+ user scale, healthcare and consumer apps, with the results.
 
@@ -399,7 +399,7 @@ Does "faster horses" hold up? I designed and ran an 8-person study and wrote the
 ## Story | How Samarth Nayyar Became a Product Designer & Design Engineer
 
 URL: https://samarthnayyar.com/story.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: From developer and Google community lead to product designer and design engineer: Google I/O, Airtel, MakeMyTrip, Paytm and the work along the way.
 
@@ -744,7 +744,7 @@ Want to add to the story? Reach out at [contact@samarthnayyar.com](<mailto:conta
 ## AI Native Design System | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/ai-native-design-system.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: How I built Voyage, the design system behind $500M+ in deals, then made it AI-native with a human in the loop. 3 proposals a month became 3 a week.
 
@@ -911,7 +911,7 @@ If I started Voyage again, I’d build the gaps.md flow on day one, not after th
 ## Airtel Payments Bank Merchant App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/airtel.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Simplifying a cluttered merchant app for non-tech-savvy users on low-power devices, cutting feature-discovery time by 14%.
 
@@ -1000,7 +1000,7 @@ Looking back at these icons I'm worried about scalability. Would they translate 
 ## Divergent Minds, Convergent Design: UX Research Study | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/divergent-minds-convergent-design.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A research study on how designers from artistic versus non-artistic backgrounds spot usability issues, based on 8 interviews across 4 backgrounds.
 
@@ -1049,7 +1049,7 @@ View Full Research Paper
 ## Group Alarm: App Designed and Built Solo | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/group-alarm.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A solo-designed and built alarm app in Framer that lets one toggle disable an entire group of alarms at once. 1,000+ downloads, 20+ reviews.
 
@@ -1140,7 +1140,7 @@ Reviews: 20+
 ## Hope House: Mental Health App for an NGO | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/hope-house.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Designing a mental health support app for an NGO where the central decision was making anonymity the default, not an afterthought.
 
@@ -1233,7 +1233,7 @@ Almost every engagement pattern I knew would have made this product worse. Somet
 ## Paytm Insider Vibes: Virtual Events Platform | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/insider-vibes.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: When COVID killed an events business overnight, I helped build its replacement in six months. 50,000 paying users in month one, 62% came back.
 
@@ -1380,7 +1380,7 @@ I'd also push back harder, in hindsight, on being kept out of the Angular-to-Rea
 ## MakeMyTrip Bus Checkout Redesign | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/makemytrip.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Redesigning checkout for a bus booking platform serving 82M monthly users, improving speed by 72% and cutting drop-off by 34%.
 
@@ -1485,7 +1485,7 @@ Looking at that cab onboarding again, would bigger steps have worked better? The
 ## MoneyLingo: Financial Literacy App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/moneylingo.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A financial literacy app that pivoted from a board game to a quiz and stock simulation after testing showed the game felt too stressful.
 
@@ -1598,7 +1598,7 @@ The best thing that happened here was a concept failing in front of ten people, 
 ## Paytm Chat: Chat Payments for 100M+ Users | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/paytm-chat.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: How I designed pay-first chat for Paytm's 100M monthly users. Drop-off fell from 34% to 12% over two releases and repeat payments rose 45%.
 
@@ -1727,7 +1727,7 @@ B won, but it still missed that people talk before paying. Listening after launc
 ## Planteria: Plant Care App Prototype | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/planteria.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A plant care app prototype tested with 8 users across 8 tasks, validated with SUS scoring, from UT Austin's UX Prototyping course.
 
@@ -1846,7 +1846,7 @@ I'm still a bit proud of the animation work and a bit suspicious of it. Users li
 ## Poll Police: Election Security App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/poll-police.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A Flutter app built with the Tamil Nadu Police and Government of India, serving three voter, officer, and administrator roles across 70M+ people.
 
@@ -1949,7 +1949,7 @@ Three districts shipped. We designed for seventy million and deployed to a fract
 ## Snapshot: Content-First Photo App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/snapshot.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A content-first photo app that deliberately excluded a social feed, raising SUS scores from 76.25 to 82.27 through iterative testing.
 
@@ -2056,7 +2056,7 @@ We tested with 10 and got a good SUS score, and I'd treat that with more suspici
 ## Storewell: Grocery Inventory App | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/storewell.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A grocery inventory app built after shadowing revealed people buy more in person than online, using a fridge-shelf metaphor for stock.
 
@@ -2161,7 +2161,7 @@ NOTE FROM FUTURE SAMARTH
 ## Winuall Ed-Tech Design System | Case Study by Samarth Nayyar
 
 URL: https://samarthnayyar.com/case-studies/winuall.html
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: A freelance ed-tech app with light mode default for students and dark mode default for teachers, designed around when each actually uses it.
 
@@ -2254,7 +2254,7 @@ I built four products and one design system as one person, and the system carrie
 ## Emoji Popup: One Key, Three Emojis That Fit What You Wrote | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/emoji-popup
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: Emoji Popup: a free desktop app for Windows, Mac and Linux. Press one key, get three emojis that fit what you wrote. Designed solo, with Claude as engineer.
 
@@ -2323,7 +2323,7 @@ Windows 10/11, macOS 13+, and Fedora with KDE Plasma 6. Not affiliated with Slac
 ## PopTalk: Calls That Stay Out of the Way | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/poptalk
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Summary: PopTalk turns a Google Meet call into a small island and speaker bubbles that float over your work. Designed and built solo, with Claude as the engineer.
 

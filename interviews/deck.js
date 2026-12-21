@@ -88,7 +88,7 @@
       });
       const has = (sel, u) => [...document.querySelectorAll(sel)].some(e => (e.getAttribute('href') || e.getAttribute('src')) === u);
       for (const u of j.assets?.css || []) if (NDA_PATH.test(u.split('?')[0]) && !has('link[rel=stylesheet]', u)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: u }));
-      for (const u of j.assets?.js || []) if (NDA_PATH.test(u.split('?')[0]) && !has('script[src]', u)) document.head.append(Object.assign(document.createElement('script'), { src: u }));
+      for (const u of j.assets?.has-js || []) if (NDA_PATH.test(u.split('?')[0]) && !has('script[src]', u)) document.head.append(Object.assign(document.createElement('script'), { src: u }));
     }
   }
   function stripNda(d) {
@@ -185,8 +185,8 @@
       const box = app.querySelector('[data-nda]'), items = (j?.items || []).filter(it => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(it.deck || '') || (it.id && nda.has(it.id)));
       if (!box || !items.length) return;
       const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      box.querySelector('ol').innerHTML = items.map((it, i) => `<li class="row" tabindex="0" ${it.id && nda.has(it.id) ? `data-to="all-${it.id}"` : `data-href="${it.deck}"`}><span class="row__n">${pad(i + 1)}</span><span class="row__t">${esc(it.title)}</span><span class="k">NDA case study</span><span class="k">${it.id && nda.has(it.id) ? countIn(data.sections, [it.id]) + ' slides' : esc(it.slides || '')}</span><span class="row__go">Open →</span></li>`).join('');
-      box.querySelectorAll('[data-href],[data-to]').forEach(r => { const go = () => { if (r.dataset.to) location.hash = '#/' + r.dataset.to; else location.href = r.dataset.href; }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+      box.querySelector('ol').innerHTML = items.map((it, i) => `<li class="row" tabindex="0" ${it.id && nda.has(it.id) ? `data-to="all-${it.id}"` : `data-link="${it.deck}"`}><span class="row__n">${pad(i + 1)}</span><span class="row__t">${esc(it.title)}</span><span class="k">NDA case study</span><span class="k">${it.id && nda.has(it.id) ? countIn(data.sections, [it.id]) + ' slides' : esc(it.slides || '')}</span><span class="row__go">Open →</span></li>`).join('');
+      box.querySelectorAll('[data-link],[data-to]').forEach(r => { const go = () => { if (r.dataset.to) location.hash = '#/' + r.dataset.to; else location.href = r.dataset.link; }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
       box.hidden = false;
     }).catch(() => {});
     app.querySelectorAll('[data-deck]').forEach(r => {
@@ -274,7 +274,7 @@
     else if (s.t === 'split') inner = `${kick}<div class="s-grid"><div>${title}${body}</div>${vis}</div>`;
     else if (s.t === 'stack') inner = `${kick}<div class="s-head">${title}${body}</div>${vis}`;
     else inner = `${kick}<div style="flex:1;display:flex;flex-direction:column;justify-content:center">${title}${body}${
-      s.contact ? `<div class="contact" ${R()}>${s.contact.map(([l, t, h], j) => `<a href="${safeHref(h)}" target="_blank" rel="noopener noreferrer"><span class="k" data-p="contact.${j}.0">${esc(l)}</span><span data-p="contact.${j}.1">${esc(t)}</span></a>`).join('')}</div>` : ''}</div>`;
+      s.contact ? `<div class="reach" ${R()}>${s.contact.map(([l, t, h], j) => `<a href="${safeHref(h)}" target="_blank" rel="noopener noreferrer"><span class="k" data-p="contact.${j}.0">${esc(l)}</span><span data-p="contact.${j}.1">${esc(t)}</span></a>`).join('')}</div>` : ''}</div>`;
     // every image remembers its source in the deck data (data-o) so the editor can swap it; enc: sources decrypt on wake
     inner = inner.replace(/<img\b([^>]*?)\ssrc="([^"]+)"/g, (m, a, src) =>
       src.startsWith('enc:') ? `<img${a} data-o="${src}" data-enc="${src.slice(4)}"` : `<img${a} data-o="${src}" src="${src}"`);
@@ -599,7 +599,7 @@
       else if (v?.html) { const vis = el.querySelector('.vis'); if (vis) editableEls(vis).forEach((e, i) => { e.dataset.li = i; }); }
       el.querySelectorAll('[data-car]').forEach(carousel);
       el.querySelectorAll('[data-tabs]').forEach(tabs);
-      el.querySelectorAll('.tools').forEach(t => { const sp = t.querySelectorAll(':scope>span'); sp.forEach((e, i) => e.style.setProperty('--a', i * 360 / sp.length - 90)); });
+      el.querySelectorAll('.toolrow').forEach(t => { const sp = t.querySelectorAll(':scope>span'); sp.forEach((e, i) => e.style.setProperty('--a', i * 360 / sp.length - 90)); });
     };
 
     /* thumbnails */

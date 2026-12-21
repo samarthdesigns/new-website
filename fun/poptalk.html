@@ -24,19 +24,19 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
 <link rel="preload" href="/assets/fonts/GeistMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/base.css?v=55">
-<link rel="stylesheet" href="/assets/css/cs.css?v=50">
+<link rel="stylesheet" href="/assets/css/base.css?v=56">
+<link rel="stylesheet" href="/assets/css/cs.css?v=51">
 <style>
 /* PopTalk page: video in the case-study frames (flat, no elevation) */
 .vz-tag{display:inline-block;padding:2px 6px;font:600 9px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
 .vz-tag.mark{background:var(--hot-bg,#fbeef1);color:var(--hot,#a8475b);margin-left:6px;vertical-align:2px}
 .mfig video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.mfig.pt-cover video{aspect-ratio:4/3;background:var(--tile)}
+.mfig.pt-cover video{aspect-ratio:4/3;background:var(--chip-bg)}
 .mfig figcaption,.pt-cap{margin:11px 0 0;font-size:13px;color:var(--muted)}
-.mfig.pt-has-cap{overflow:visible;background:none}.mfig.pt-has-cap>video,.mfig.pt-has-cap>img{background:var(--tile)}
+.mfig.pt-has-cap{overflow:visible;background:none}.mfig.pt-has-cap>video,.mfig.pt-has-cap>img{background:var(--chip-bg)}
 .mcar__s--v{aspect-ratio:auto;display:block;background:none;place-items:initial}
 .pt-slide{margin:0}
-.pt-frame{aspect-ratio:16/9;background:var(--tile);overflow:hidden}
+.pt-frame{aspect-ratio:16/9;background:var(--chip-bg);overflow:hidden}
 .pt-frame video,.pt-frame img,.mcar__s--v .pt-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .pt-cap b{color:var(--ink);font-weight:600}
 .mres .mcard .statrow__v{display:block;margin-bottom:11px;color:var(--forest)}
@@ -53,33 +53,33 @@
 @media (max-width:600px){.pt-links{grid-auto-flow:row}.pt-links a{border-left:0}.pt-links a+a{border-top:1px solid var(--line)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer integrity="sha384-4EgXbGZLDwcPHcRGrHOxm1OvumWUqhr/ts6eapdZnak6ORZAsSE3fMd0niykaSkw" crossorigin="anonymous"></script>
-<script src="/assets/js/base.js?v=47" defer></script>
-<script src="/assets/js/cs.js?v=46" defer></script>
+<script src="/assets/js/base.js?v=48" defer></script>
+<script src="/assets/js/cs.js?v=47" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PopTalk","headline":"PopTalk: Calls That Stay Out of the Way","description":"PopTalk turns a Google Meet call into a small island and speaker bubbles that float over your work. Designed and built solo, with Claude as the engineer.","image":"https://samarthnayyar.com/assets/fun/poptalk/cover/poptalk-card-1920x1080.min.webp","url":"https://samarthnayyar.com/fun/poptalk","inLanguage":"en-US","author":{"@id":"https://samarthnayyar.com/#person"},"datePublished":"2026-11-19","dateModified":"2026-12-20"}</script>
 <script defer src="/assets/js/app-link.js"></script><script data-before-send="snAppLink" defer src="https://cloud.umami.is/script.js" data-website-id="12ea2061-77c4-4a85-aa50-0a532e9b67d4"></script></head>
 <body class="pg-cs" data-lenis="{&quot;lerp&quot;: 0.09}">
-<div class="navbar"><header class="nav">
-  <a class="nav__brand" href="/index.html" aria-label="Samarth Nayyar, home">Samarth</a>
-  <nav class="nav__links" aria-label="Primary"><a class="" href="/index.html">Index</a><a class="" href="/case-studies.html">Work</a><a class="" href="/story.html">Story</a><a class="" href="/resume.html">Resume</a></nav>
-  <button class="nav__music" type="button" aria-pressed="false" aria-label="Listen to what I like (plays music)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nav__music-t"><span class="nav__music-l">Listen to what I like</span></span></button>
+<div class="masthead"><header class="mast">
+  <a class="mast__brand" href="/index.html" aria-label="Samarth Nayyar, home">Samarth</a>
+  <nav class="mast__tabs" aria-label="Primary"><a class="" href="/index.html">Index</a><a class="" href="/case-studies.html">Work</a><a class="" href="/story.html">Story</a><a class="" href="/resume.html">Resume</a></nav>
+  <button class="mast__tune" type="button" aria-pressed="false" aria-label="Listen to what I like (plays music)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mast__tune-t"><span class="mast__tune-l">Listen to what I like</span></span></button>
 </header></div>
-<div class="navbar-spacer"></div>
-<div class="progress" aria-hidden="true"><span class="progress__v">0%</span><span class="progress__line"><i></i></span></div>
-<div class="cursor-pill" aria-hidden="true"><span class="cursor-pill__body"></span><span class="cursor-pill__t"></span></div>
+<div class="mast-gap"></div>
+<div class="readout" aria-hidden="true"><span class="readout__pct">0%</span><span class="readout__bar"><i></i></span></div>
+<div class="hover-tag" aria-hidden="true"><span class="hover-tag__bg"></span><span class="hover-tag__t"></span></div>
 <main id="top">
-<header class="chero hero">
-  <div class="container">
-    <span class="crumb kicker" data-intro-item><a href="/case-studies.html">&larr; Work</a><span>(Side project)</span></span>
-    <h1 class="chero__t" data-intro-lines>PopTalk</h1>
+<header class="chero intro">
+  <div class="wrap">
+    <span class="crumb kicker" data-enter-item><a href="/case-studies.html">&larr; Work</a><span>(Side project)</span></span>
+    <h1 class="chero__t" data-enter-lines>PopTalk</h1>
     <div class="chero__row">
-      <p class="chero__lede" data-intro-item>Calls that stay out of the way</p>
+      <p class="chero__lede" data-enter-item>Calls that stay out of the way</p>
       <div class="logo-sq"><img src="/assets/fun/poptalk/brand/poptalk-mark.svg" alt="PopTalk logo" width="43" height="43" decoding="async"></div>
     </div>
-    <div class="chips" data-intro-item><span class="chip">UX Design</span><span class="chip">Motion</span><span class="chip">0→1</span><span class="chip">AI-assisted</span></div>
-    <div class="comic" data-intro-item><p class="muted">Not everyone likes to read too much nowadays. Watch the 30-second version?</p><a class="cta" href="#s1"><span>Launch Video</span></a></div>
+    <div class="chips" data-enter-item><span class="chip">UX Design</span><span class="chip">Motion</span><span class="chip">0→1</span><span class="chip">AI-assisted</span></div>
+    <div class="comic" data-enter-item><p class="quiet">Not everyone likes to read too much nowadays. Watch the 30-second version?</p><a class="cta" href="#s1"><span>Launch Video</span></a></div>
   </div>
 </header>
-<div class="mwrap container">
+<div class="mwrap wrap">
 <aside class="maside"><div class="aside-stick">
   <nav class="mindex">
     <span class="kicker hd">Contents</span>
@@ -91,32 +91,32 @@
 </div></aside>
 <div class="mmain">
 <section class="msec bare" id="s0">
-<div class="mbody"><figure class="mfig c-a pt-cover" data-reveal><video data-auto muted loop playsinline preload="none" poster="/assets/covers/poptalk.webp" width="800" height="600" aria-label="PopTalk logo animation"><source src="/assets/covers/poptalk.webm" type="video/webm"><source src="/assets/covers/poptalk.mp4" type="video/mp4"></video></figure></div></section>
-<section class="msec" id="s1"><h2 class="display" data-liquid>Overview</h2>
-<div class="mbody"><p data-reveal>I spend half my day on Google Meet calls. The call lives in one tab, and my work lives in all the others. Meet&#x27;s pop-out window was supposed to help, but it just parks a grid of faces on top of whatever I&#x27;m doing.</p>
-<p data-reveal>So I built PopTalk: a tiny island for call controls at the top of my screen, and a few bubbles in the corner that show who&#x27;s talking.</p>
-<figure class="mfig pt-has-cap" data-reveal><video controls playsinline preload="none" poster="/assets/fun/poptalk/video/poptalk-promo-poster.webp?v=2" aria-label="PopTalk 35-second launch video"><source src="/assets/fun/poptalk/video/poptalk-promo-1080p60.mp4?v=2" type="video/mp4"></video><figcaption>The 35-second launch video. Sound on. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></div></section>
-<section class="msec" id="s2"><h2 class="display" data-liquid>Role &amp; Context</h2>
-<div class="mbody"><p data-reveal>Solo Product Designer, 3 days (2026)</p></div></section>
-<section class="msec" id="s3"><h2 class="display" data-liquid>Toolbox</h2>
-<div class="mbody"><div class="chips" data-reveal><span class="chip">Claude</span><span class="chip">React</span><span class="chip">Electron</span><span class="chip">Chrome extension</span><span class="chip">Framer Motion</span></div></div></section>
-<section class="msec mres" id="s4"><h2 class="display" data-liquid>Highlights</h2>
+<div class="mbody"><figure class="mfig c-a pt-cover" data-rise><video data-auto muted loop playsinline preload="none" poster="/assets/covers/poptalk.webp" width="800" height="600" aria-label="PopTalk logo animation"><source src="/assets/covers/poptalk.webm" type="video/webm"><source src="/assets/covers/poptalk.mp4" type="video/mp4"></video></figure></div></section>
+<section class="msec" id="s1"><h2 class="headline" data-settle>Overview</h2>
+<div class="mbody"><p data-rise>I spend half my day on Google Meet calls. The call lives in one tab, and my work lives in all the others. Meet&#x27;s pop-out window was supposed to help, but it just parks a grid of faces on top of whatever I&#x27;m doing.</p>
+<p data-rise>So I built PopTalk: a tiny island for call controls at the top of my screen, and a few bubbles in the corner that show who&#x27;s talking.</p>
+<figure class="mfig pt-has-cap" data-rise><video controls playsinline preload="none" poster="/assets/fun/poptalk/video/poptalk-promo-poster.webp?v=2" aria-label="PopTalk 35-second launch video"><source src="/assets/fun/poptalk/video/poptalk-promo-1080p60.mp4?v=2" type="video/mp4"></video><figcaption>The 35-second launch video. Sound on. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></div></section>
+<section class="msec" id="s2"><h2 class="headline" data-settle>Role &amp; Context</h2>
+<div class="mbody"><p data-rise>Solo Product Designer, 3 days (2026)</p></div></section>
+<section class="msec" id="s3"><h2 class="headline" data-settle>Toolbox</h2>
+<div class="mbody"><div class="chips" data-rise><span class="chip">Claude</span><span class="chip">React</span><span class="chip">Electron</span><span class="chip">Chrome extension</span><span class="chip">Framer Motion</span></div></div></section>
+<section class="msec mres" id="s4"><h2 class="headline" data-settle>Highlights</h2>
 <div class="mbody"><div class="mcards n3">
-<div class="mcard" data-reveal><span class="statrow__v">3 days</span><p>From first sketch to a Chrome Web Store submission</p></div>
-<div class="mcard" data-reveal><span class="statrow__v">5 bubbles</span><p>The most it shows. Everyone else becomes a count, like &quot;+3&quot;</p></div>
-<div class="mcard" data-reveal><span class="statrow__v">0 servers</span><p>Everything runs on my computer, with no accounts</p></div>
+<div class="mcard" data-rise><span class="statrow__v">3 days</span><p>From first sketch to a Chrome Web Store submission</p></div>
+<div class="mcard" data-rise><span class="statrow__v">5 bubbles</span><p>The most it shows. Everyone else becomes a count, like &quot;+3&quot;</p></div>
+<div class="mcard" data-rise><span class="statrow__v">0 servers</span><p>Everything runs on my computer, with no accounts</p></div>
 </div></div></section>
-<section class="msec" id="s5"><h2 class="display" data-liquid>Solution</h2>
-<div class="mbody"><h3 class="msub" data-reveal>A call that floats instead of sitting in a window</h3>
-<p data-reveal>The island stays small and black until I hover over it, then opens into mute, camera, reactions and leave. The person talking gets a video bubble, and the bubbles swap places when someone new speaks. When I move my cursor near them, they slide out of the way.</p>
-<div class="mcar" data-car data-reveal role="region" aria-roledescription="carousel" aria-label="PopTalk clips and screen"><ul class="mcar__track" tabindex="0"><li class="mcar__s mcar__s--v" aria-label="1 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/03-who-is-talking-poster.webp" aria-label="Who&#x27;s talking, at a glance."><source src="/assets/fun/poptalk/clips/03-who-is-talking.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Who&#x27;s talking, at a glance. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="2 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/02-call-island-poster.webp" aria-label="Every control, hidden until I hover."><source src="/assets/fun/poptalk/clips/02-call-island.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Every control, hidden until I hover. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="3 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/06-slides-away-poster.webp" aria-label="Cursor gets close, bubbles get out of the way."><source src="/assets/fun/poptalk/clips/06-slides-away.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Cursor gets close, bubbles get out of the way. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="4 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/04-chat-pops-in-poster.webp" aria-label="Chat pops in under the bubbles."><source src="/assets/fun/poptalk/clips/04-chat-pops-in.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Chat pops in under the bubbles. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="5 of 5"><figure class="pt-slide"><div class="pt-frame"><img src="/assets/fun/poptalk/screens/05-full-desktop.min.webp" alt="PopTalk on a full desktop, with the work still in the middle" loading="lazy" decoding="async" width="3840" height="2160"></div><figcaption class="pt-cap">The whole desktop, with the work still in the middle.</figcaption></figure></li></ul><div class="mcar__ui"><span class="mcar__n kicker"><b>01</b> / 05</span><button class="mcar__b" data-prev aria-label="Previous artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button><button class="mcar__b" data-next aria-label="Next artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div></div></div></section>
-<section class="msec" id="s6"><h2 class="display" data-liquid>Behind the build</h2>
-<div class="mbody"><h3 class="msub" data-reveal>Me designing, Claude coding</h3>
-<p data-reveal>I designed each piece, and Claude wrote the code. I&#x27;d try a build on a real call, tell it what felt off, like a spring that was too bouncy or a bubble in the wrong spot, and go again. Then I made a launch video the same way.</p></div></section>
-<section class="msec" id="s7"><h2 class="display" data-liquid>Reflection</h2>
-<div class="mbody"><h3 class="msub" data-reveal>Small enough to forget it&#x27;s there</h3>
-<p data-reveal>That was the whole goal. I barely notice PopTalk until someone starts talking, and that&#x27;s how I know it works.</p>
-<div class="pt-get" data-reveal><p>PopTalk is free. Get it here:</p>
+<section class="msec" id="s5"><h2 class="headline" data-settle>Solution</h2>
+<div class="mbody"><h3 class="msub" data-rise>A call that floats instead of sitting in a window</h3>
+<p data-rise>The island stays small and black until I hover over it, then opens into mute, camera, reactions and leave. The person talking gets a video bubble, and the bubbles swap places when someone new speaks. When I move my cursor near them, they slide out of the way.</p>
+<div class="mcar" data-car data-rise role="region" aria-roledescription="carousel" aria-label="PopTalk clips and screen"><ul class="mcar__track" tabindex="0"><li class="mcar__s mcar__s--v" aria-label="1 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/03-who-is-talking-poster.webp" aria-label="Who&#x27;s talking, at a glance."><source src="/assets/fun/poptalk/clips/03-who-is-talking.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Who&#x27;s talking, at a glance. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="2 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/02-call-island-poster.webp" aria-label="Every control, hidden until I hover."><source src="/assets/fun/poptalk/clips/02-call-island.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Every control, hidden until I hover. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="3 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/06-slides-away-poster.webp" aria-label="Cursor gets close, bubbles get out of the way."><source src="/assets/fun/poptalk/clips/06-slides-away.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Cursor gets close, bubbles get out of the way. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="4 of 5"><figure class="pt-slide"><div class="pt-frame"><video data-auto muted loop playsinline preload="none" poster="/assets/fun/poptalk/clips/04-chat-pops-in-poster.webp" aria-label="Chat pops in under the bubbles."><source src="/assets/fun/poptalk/clips/04-chat-pops-in.mp4" type="video/mp4"></video></div><figcaption class="pt-cap">Chat pops in under the bubbles. <span class="vz-tag mark">AI-assisted</span></figcaption></figure></li><li class="mcar__s mcar__s--v" aria-label="5 of 5"><figure class="pt-slide"><div class="pt-frame"><img src="/assets/fun/poptalk/screens/05-full-desktop.min.webp" alt="PopTalk on a full desktop, with the work still in the middle" loading="lazy" decoding="async" width="3840" height="2160"></div><figcaption class="pt-cap">The whole desktop, with the work still in the middle.</figcaption></figure></li></ul><div class="mcar__ui"><span class="mcar__n kicker"><b>01</b> / 05</span><button class="mcar__b" data-prev aria-label="Previous artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button><button class="mcar__b" data-next aria-label="Next artifact"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div></div></div></section>
+<section class="msec" id="s6"><h2 class="headline" data-settle>Behind the build</h2>
+<div class="mbody"><h3 class="msub" data-rise>Me designing, Claude coding</h3>
+<p data-rise>I designed each piece, and Claude wrote the code. I&#x27;d try a build on a real call, tell it what felt off, like a spring that was too bouncy or a bubble in the wrong spot, and go again. Then I made a launch video the same way.</p></div></section>
+<section class="msec" id="s7"><h2 class="headline" data-settle>Reflection</h2>
+<div class="mbody"><h3 class="msub" data-rise>Small enough to forget it&#x27;s there</h3>
+<p data-rise>That was the whole goal. I barely notice PopTalk until someone starts talking, and that&#x27;s how I know it works.</p>
+<div class="pt-get" data-rise><p>PopTalk is free. Get it here:</p>
 <div class="links pt-links"><a href="https://github.com/samarthdesigns/poptalk/releases/latest" target="_blank" rel="noopener">Desktop app</a><a href="https://chromewebstore.google.com/detail/nnmapnaeabbfhbdjjmbeiplcdndaeogg" target="_blank" rel="noopener">Chrome extension</a><a href="https://github.com/samarthdesigns/poptalk" target="_blank" rel="noopener">Code and docs</a></div>
 <h3 class="msub pt-qs">Quick start</h3>
 <ol class="pt-steps"><li>Add the extension to Chrome, Brave or Edge.</li><li>Optional: install the desktop app so the bubbles float over every app.</li><li>Join a Google Meet call and switch tabs. PopTalk takes over. Alt+P opens it any time.</li></ol>
@@ -125,48 +125,48 @@
 </div></section>
 </div>
 </div>
-<section class="mmore band" aria-label="Next case studies">
-  <div class="container mmore__head"><h2 class="display" data-liquid>Next case studies</h2><a class="mmore__all" href="/case-studies.html">View all <span aria-hidden="true">&#8599;</span></a></div>
-  <div class="container mmore__grid"><article class="wcard" data-href="/case-studies/ai-native-design-system.html" data-cursor-pill="Open" data-reveal>
+<section class="mmore ruled" aria-label="Next case studies">
+  <div class="wrap mmore__head"><h2 class="headline" data-settle>Next case studies</h2><a class="mmore__all" href="/case-studies.html">View all <span aria-hidden="true">&#8599;</span></a></div>
+  <div class="wrap mmore__grid"><article class="wcard" data-link="/case-studies/ai-native-design-system.html" data-hover-tag="Open" data-rise>
   <a class="wcard__frame" href="/case-studies/ai-native-design-system.html"><span class="wcard__img"><img src="/framerusercontent.com/images/ipg6enpqoeunJSBDdwjeBsglLk__Q__width__E__1600__A__height__E__960.svg" alt="AI Native Design System" loading="lazy" decoding="async"></span></a>
   <div class="wcard__cap">
     <span class="wcard__no">(01)</span>
     <h3 class="wcard__t"><a href="/case-studies/ai-native-design-system.html">AI Native Design System</a></h3>
-    <p class="wcard__d muted">Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.</p>
+    <p class="wcard__d quiet">Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.</p>
     <div class="chips"><span class="chip">Design Systems</span><span class="chip">AI-assisted</span><span class="chip">UX Design</span><span class="chip">Research</span></div>
     <a class="wcard__open" href="/case-studies/ai-native-design-system.html">Open <span aria-hidden="true">&#8599;</span></a>
   </div>
-</article><article class="wcard" data-href="/case-studies/insider-vibes.html" data-cursor-pill="Open" data-reveal>
+</article><article class="wcard" data-link="/case-studies/insider-vibes.html" data-hover-tag="Open" data-rise>
   <a class="wcard__frame" href="/case-studies/insider-vibes.html"><span class="wcard__img"><img src="/framerusercontent.com/images/QuxZeDIu9ZBi4q7sJx9HIWsJgME__Q__width__E__1920__A__height__E__1080.min.webp" alt="Paytm Insider" loading="lazy" decoding="async" width="1920" height="1080"></span></a>
   <div class="wcard__cap">
     <span class="wcard__no">(02)</span>
     <h3 class="wcard__t"><a href="/case-studies/insider-vibes.html">Paytm Insider</a></h3>
-    <p class="wcard__d muted">COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.</p>
+    <p class="wcard__d quiet">COVID wiped out live events. As lead designer on the pivot, I helped reach 50,000+ paying users in month one.</p>
     <div class="chips"><span class="chip">Design Systems</span><span class="chip">0→1</span><span class="chip">A/B Testing</span><span class="chip">Research</span><span class="chip">UX Design</span></div>
     <a class="wcard__open" href="/case-studies/insider-vibes.html">Open <span aria-hidden="true">&#8599;</span></a>
   </div>
-</article><article class="wcard" data-href="/case-studies/paytm-chat.html" data-cursor-pill="Open" data-reveal>
+</article><article class="wcard" data-link="/case-studies/paytm-chat.html" data-hover-tag="Open" data-rise>
   <a class="wcard__frame" href="/case-studies/paytm-chat.html"><span class="wcard__img"><img src="/framerusercontent.com/images/Gp546S1zKuQYpMTXluK20aAlus__Q__width__E__1515__A__height__E__795.webp" alt="Paytm Chat" loading="lazy" decoding="async" width="1515" height="795"></span></a>
   <div class="wcard__cap">
     <span class="wcard__no">(03)</span>
     <h3 class="wcard__t"><a href="/case-studies/paytm-chat.html">Paytm Chat</a></h3>
-    <p class="wcard__d muted">Users were leaving for Google Pay&#x27;s chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.</p>
+    <p class="wcard__d quiet">Users were leaving for Google Pay&#x27;s chat. I designed pay-first chat for 100M+ users: drop-off fell from 34% to 12%.</p>
     <div class="chips"><span class="chip">UX Design</span><span class="chip">Research</span><span class="chip">Mobile</span><span class="chip">Scale</span></div>
     <a class="wcard__open" href="/case-studies/paytm-chat.html">Open <span aria-hidden="true">&#8599;</span></a>
   </div>
 </article></div>
 </section>
 </main>
-<section class="contact band" id="contact">
-  <div class="contact__inner container">
-    <h2 class="display" data-liquid>Always up for a conversation about UX, design systems or AI-native tooling</h2>
-    <div class="links" data-reveal><a href="mailto:contact@samarthnayyar.com">Get in touch</a><a href="/assets/Samarth-Nayyar-Resume.pdf" download="Samarth Nayyar Product Designer Resume.pdf" data-cursor-pill="PDF">Download Resume</a></div>
+<section class="reach ruled" id="contact">
+  <div class="reach__in wrap">
+    <h2 class="headline" data-settle>Always up for a conversation about UX, design systems or AI-native tooling</h2>
+    <div class="links" data-rise><a href="mailto:contact@samarthnayyar.com">Get in touch</a><a href="/assets/Samarth-Nayyar-Resume.pdf" download="Samarth Nayyar Product Designer Resume.pdf" data-hover-tag="PDF">Download Resume</a></div>
     
   </div>
 </section>
-<footer class="footer">
-  <p class="footer__note">&copy; 2026 Samarth Nayyar. Powered by Caffeine and the love for design.</p>
-  <div class="footer__meta"><span>San Francisco &middot; <span data-local-time></span></span><span class="footer__links"><a href="https://www.linkedin.com/in/samarthnayyar" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/samarthdesigns" rel="me noopener" target="_blank">GitHub</a><a href="mailto:contact@samarthnayyar.com" rel="me">Email</a><a href="/resume.html">Resume</a></span><a class="footer__top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a></div>
+<footer class="colophon">
+  <p class="colophon__line">&copy; 2026 Samarth Nayyar. Designed and built by me, usually over coffee.</p>
+  <div class="colophon__base"><span>San Francisco &middot; <span data-clock></span></span><span class="colophon__links"><a href="https://www.linkedin.com/in/samarthnayyar" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/samarthdesigns" rel="me noopener" target="_blank">GitHub</a><a href="mailto:contact@samarthnayyar.com" rel="me">Email</a><a href="/resume.html">Resume</a></span><a class="colophon__up" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a></div>
 </footer>
 <script>
 /* Clips: autoplay muted on loop while on screen (incl. inside the carousel), paused off screen. Reduced motion: no autoplay, controls shown. */

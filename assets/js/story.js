@@ -101,7 +101,7 @@
     });
 
     /* ---- chapter hairlines draw like the landing bands */
-    qa('.xch').forEach(el => gsap.fromTo(el, {'--draw': 0}, {'--draw': 1, duration: 1.6, ease: 'expo.inOut', scrollTrigger: {trigger: el, start: 'bottom 95%', once: true}}));
+    qa('.xch').forEach(el => gsap.fromTo(el, {'--trace': 0}, {'--trace': 1, duration: 1.6, ease: 'expo.inOut', scrollTrigger: {trigger: el, start: 'bottom 95%', once: true}}));
 
     ScrollTrigger.refresh();
   });

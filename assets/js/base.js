@@ -1,6 +1,6 @@
 /* shared: Lenis + GSAP wiring */
 (function(){
-  document.documentElement.classList.add('js');
+  document.documentElement.classList.add('has-js');
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SN = window.SN = {RM, fine: matchMedia('(hover:hover) and (pointer:fine)').matches};
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -9,8 +9,9 @@
   if (!RM && window.Lenis) {
     const lenis = SN.lenis = new Lenis(Object.assign({lerp:.1, wheelMultiplier:1}, opts));
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
+    /* one clock for both: GSAP's ticker drives the smooth scroll (seconds to ms), no lag catch-up */
     gsap.ticker.lagSmoothing(0);
+    gsap.ticker.add(sec => { lenis.raf(sec * 1e3); });
   }
   ScrollTrigger.config({ignoreMobileResize: true});
   /* true while el is near the viewport — tickers skip work for offscreen pieces */
@@ -30,92 +31,120 @@
     new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
 })();
 
-/* ================= DESIGN SYSTEM MOTION (shared across all pages) ================= */
+/* ---- shared motion: top bar state, clock, entrances, rules, heading tilt, readout, pointer label ---- */
 (function(){
   const {RM, fine} = SN;
   const q = (s, r=document) => r.querySelector(s), qa = (s, r=document) => [...r.querySelectorAll(s)];
   SN.q = q; SN.qa = qa;
+  const on = (t, f) => addEventListener(t, f, {passive: true});
 
-  /* navbar: hairline + compact once scrolled */
-  const nb = q('.navbar');
-  if (nb) { const f = () => nb.classList.toggle('is-scrolled', scrollY > 8); f(); addEventListener('scroll', f, {passive:true}); }
+  /* top bar tightens after the first few pixels of scroll */
+  const bar = q('.masthead');
+  if (bar) { const sync = () => bar.classList.toggle('is-stuck', scrollY > 8); sync(); on('scroll', sync); }
 
-  /* footer local time (visitor's clock) */
-  qa('[data-local-time]').forEach(el => { const t = () => el.textContent = new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/Los_Angeles'}); t(); setInterval(t, 30000); });
+  /* colophon clock, San Francisco time */
+  const fmt = {hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles'};
+  qa('[data-clock]').forEach(el => { const tick = () => { el.textContent = new Date().toLocaleTimeString('en-US', fmt); }; tick(); setInterval(tick, 30000); });
 
-  if (RM) { qa('[data-reveal]').forEach(el => el.style.opacity = 1); return; }
+  if (RM) { qa('[data-rise]').forEach(el => { el.style.opacity = 1; }); return; }
 
   SN.fontsReady.then(() => {
-    const ex = 'expo.out';
+    /* [data-rise]: blocks float up into place, a group at a time */
+    ScrollTrigger.batch('[data-rise]', {start: 'top 88%', once: true, onEnter: group => {
+      const gap = Math.min(.08, .4 / group.length);
+      gsap.fromTo(group, {opacity: 0, y: 38}, {opacity: 1, y: 0, ease: 'expo.out', duration: 1.15, stagger: gap});
+    }});
 
-    /* reveals: y40 + opacity → 1.2s expo.out, batched at top 88%, stagger min(.08, .4/n) */
-    ScrollTrigger.batch('[data-reveal]', {start: 'top 88%', once: true,
-      onEnter: b => gsap.fromTo(b, {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 1.2, ease: ex, stagger: Math.min(.08, .4 / b.length)})});
+    /* [data-settle] headings: lines settle in on the way into view and drain out on the way past.
+       Each call replaces the running tween, so a heading can't get stuck half hidden. */
+    const HEAD_IN = {dur: 1.1, ease: 'power3.out', each: .12, rise: 35, stretch: 1.25};
+    const HEAD_OUT = {dur: .55, ease: 'power2.in', each: .06, rise: 30, stretch: 1.2};
+    /* way: 1 scrolling down, -1 scrolling up. Lines arrive from the side they scroll in from and leave toward the side they scroll out of. */
+    const headTo = (lines, visible, way) => {
+      const k = visible ? HEAD_IN : HEAD_OUT, dir = visible ? way : -way;
+      if (visible) return gsap.fromTo(lines, {autoAlpha: 0, yPercent: dir * k.rise, scaleY: k.stretch},
+        {autoAlpha: 1, yPercent: 0, scaleY: 1, duration: k.dur, ease: k.ease, stagger: k.each, overwrite: true});
+      return gsap.to(lines, {autoAlpha: 0, yPercent: dir * k.rise, scaleY: k.stretch, duration: k.dur, ease: k.ease, stagger: k.each, overwrite: true});
+    };
+    qa('[data-settle]').forEach(head => SplitText.create(head, {type: 'lines', linesClass: 'line', autoSplit: true, onSplit(split){
+      const lines = split.lines;
+      gsap.set(lines, {autoAlpha: 0, transformOrigin: '50% 100%', force3D: true});
+      const trig = ScrollTrigger.create({trigger: head, start: 'top 92%', end: 'bottom top',
+        onToggle: self => headTo(lines, self.isActive, self.direction < 0 ? -1 : 1)});
+      if (trig.isActive) headTo(lines, true, 1);
+      return trig;
+    }}));
 
-    /* liquid display heads: condense from blur, melt away on leave */
-    qa('[data-liquid]').forEach(h => {
-      SplitText.create(h, {type: 'lines', linesClass: 'line', autoSplit: true, onSplit(s){
-        gsap.set(s.lines, {transformOrigin: '50% 100%'});
-        /* fresh tweens each time (overwrite) so a melt can never leave a head stuck hidden */
-        const show = up => gsap.fromTo(s.lines,
-          {autoAlpha: 0, yPercent: up ? -35 : 35, scaleY: 1.25},
-          {autoAlpha: 1, yPercent: 0, scaleY: 1, duration: 1.1, ease: 'power3.out', stagger: .12, overwrite: true});
-        const melt = up => gsap.to(s.lines, {autoAlpha: 0, yPercent: up ? -30 : 30, scaleY: 1.2, duration: .55, ease: 'power2.in', stagger: .06, overwrite: true});
-        gsap.set(s.lines, {autoAlpha: 0, transformOrigin: '50% 100%', force3D: true});
-        const st = ScrollTrigger.create({trigger: h, start: 'top 92%', end: 'bottom top',
-          onEnter: () => show(false), onEnterBack: () => show(true), onLeave: () => melt(true), onLeaveBack: () => melt(false)});
-        if (st.isActive) show(false);
-        return st;
-      }});
-    });
+    /* page height shifts as lazy media loads: re-measure triggers once things go quiet */
+    let wait, lastH = document.body.offsetHeight;
+    const remeasure = () => { clearTimeout(wait); wait = setTimeout(() => {
+      if (SN.lenis && SN.lenis.isScrolling) return remeasure();
+      const h = document.body.offsetHeight;
+      if (Math.abs(h - lastH) > 2) { lastH = h; ScrollTrigger.refresh(); }
+    }, 200); };
+    new ResizeObserver(remeasure).observe(document.body);
+    /* backstop: after scrolling stops, any heading line on screen that is still invisible fades back in */
+    let still;
+    on('scroll', () => { clearTimeout(still); still = setTimeout(() => {
+      for (const line of qa('[data-settle] .line')) {
+        const box = line.getBoundingClientRect();
+        const seen = box.bottom > 0 && box.top < innerHeight;
+        if (seen && +getComputedStyle(line).opacity < .05) gsap.to(line, {autoAlpha: 1, yPercent: 0, scaleY: 1, duration: 1, ease: 'power3.out', overwrite: true});
+      }
+    }, 250); });
 
-    /* lazy images change page height → keep trigger positions fresh */
-    let rz, bh = document.body.offsetHeight; const refresh = () => { clearTimeout(rz); rz = setTimeout(() => {
-      if (SN.lenis && SN.lenis.isScrolling) return refresh();
-      const h = document.body.offsetHeight; if (Math.abs(h - bh) > 2) { bh = h; ScrollTrigger.refresh(); } }, 200); };
-    new ResizeObserver(refresh).observe(document.body);
-    /* safety net: any liquid head sitting in view but hidden gets shown once scrolling settles */
-    let idle; const heal = () => { clearTimeout(idle); idle = setTimeout(() => qa('[data-liquid] .line').forEach(l => {
-      const r = l.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight && +getComputedStyle(l).opacity < .05)
-        gsap.to(l, {autoAlpha: 1, yPercent: 0, scaleY: 1, duration: 1, ease: 'power3.out', overwrite: true});
-    }), 250); };
-    addEventListener('scroll', heal, {passive: true});
+    /* rules trace in once: across for section rules, down for column rules */
+    const trace = (sel, dur, start) => qa(sel).forEach(el => gsap.fromTo(el, {'--trace': 0},
+      {'--trace': 1, duration: dur, ease: 'expo.inOut', scrollTrigger: {trigger: el, start, once: true}}));
+    trace('.ruled,.intro,.bio,[data-rule-h]', 1.6, 'bottom 95%');
+    trace('.vrule,.proj__centre,[data-rule-v]', 1.4, 'top 90%');
 
-    /* hairlines draw: horizontal bands (bottom 95%), vertical dividers (top 90%) */
-    qa('.band,.hero,.about,[data-draw-h]').forEach(el => gsap.fromTo(el, {'--draw': 0}, {'--draw': 1, duration: 1.6, ease: 'expo.inOut',
-      scrollTrigger: {trigger: el, start: 'bottom 95%', once: true}}));
-    qa('.vrule,.work__mid,[data-draw-v]').forEach(el => gsap.fromTo(el, {'--draw': 0}, {'--draw': 1, duration: 1.4, ease: 'expo.inOut',
-      scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
-
-    /* scroll lean: skewY ±3.2 from velocity, spring 55/10 */
-    const lean = qa('[data-lean]');
-    if (lean.length) { let y = 0, v = 0, last = '';
-      gsap.ticker.add((t, dms) => { const dt = Math.min(.05, dms / 1000), tg = gsap.utils.clamp(-3.2, 3.2, -SN.vel() * .09);
-        v += (55 * (tg - y) - 10 * v) * dt; y += v * dt;
-        const s = Math.abs(y) < .002 && Math.abs(v) < .002 ? '' : `skewY(${y.toFixed(3)}deg)`;
-        if (s !== last) { last = s; lean.forEach(el => el.style.transform = s); } }); }
-
-    /* reading progress */
-    const pv = q('.progress__v'), pl = q('.progress__line i');
-    if (pv) ScrollTrigger.create({start: 0, end: 'max', onUpdate: s => { const t = Math.round(s.progress * 100) + '%'; if (pv.textContent !== t) pv.textContent = t; pl.style.transform = `scaleY(${s.progress.toFixed(4)})`; }});
-
-    /* cursor pill over [data-cursor-pill]: quickTo .35 power3 + skew lean */
-    const pill = q('.cursor-pill');
-    if (pill && fine) {
-      const t = q('.cursor-pill__t', pill);
-      const xTo = gsap.quickTo(pill, 'x', {duration: .35, ease: 'power3'}), yTo = gsap.quickTo(pill, 'y', {duration: .35, ease: 'power3'});
-      const skTo = gsap.quickTo(pill, 'skewX', {duration: .5, ease: 'power3'});
-      let px = 0, on = null;
-      addEventListener('pointermove', e => { xTo(e.clientX + 14); yTo(e.clientY + 18); skTo(gsap.utils.clamp(-14, 14, (e.clientX - px) * -.6)); px = e.clientX;
-        const el = e.target.closest && e.target.closest('[data-cursor-pill]');
-        if (el !== on) { on = el;
-          if (el) { t.textContent = el.dataset.cursorPill; gsap.to(pill, {autoAlpha: 1, scale: 1, duration: .45, ease: 'back.out(2)', overwrite: 'auto'}); }
-          else gsap.to(pill, {autoAlpha: 0, scale: .6, duration: .3, overwrite: 'auto'}); } }, {passive: true});
-      gsap.set(pill, {scale: .6, transformOrigin: '0 0'});
+    /* [data-skew]: headings tilt against scroll speed and spring back (underdamped, about 7.4 rad/s) */
+    const tilted = qa('[data-skew]');
+    if (tilted.length) {
+      const W = 7.4, Z = .675, MAX = 3.2;
+      let ang = 0, spin = 0, applied = '';
+      gsap.ticker.add((now, deltaMs) => {
+        const h = Math.min(deltaMs, 50) / 1000;
+        const goal = Math.max(-MAX, Math.min(MAX, SN.vel() * -.09));
+        spin += (W * W * (goal - ang) - 2 * Z * W * spin) * h;
+        ang += spin * h;
+        const css = Math.abs(ang) < .002 && Math.abs(spin) < .002 ? '' : 'skewY(' + ang.toFixed(3) + 'deg)';
+        if (css !== applied) { applied = css; for (const el of tilted) el.style.transform = css; }
+      });
     }
-    /* whole-row click for [data-href] */
-    qa('[data-href]').forEach(r => r.addEventListener('click', e => { if (!e.target.closest('a')) (SN.go || (u => location.href = u))(r.dataset.href); }));
+
+    /* scroll readout: percent label + filling bar */
+    const pct = q('.readout__pct'), fill = q('.readout__bar i');
+    if (pct) ScrollTrigger.create({start: 0, end: 'max', onUpdate: ({progress}) => {
+      const label = Math.round(progress * 100) + '%';
+      if (pct.textContent !== label) pct.textContent = label;
+      fill.style.transform = 'scaleY(' + progress.toFixed(4) + ')';
+    }});
+
+    /* pointer label: trails the pointer over [data-hover-tag] targets and leans with horizontal speed */
+    const tag = q('.hover-tag');
+    if (tag && fine) {
+      const text = q('.hover-tag__t', tag), follow = {duration: .35, ease: 'power3'};
+      const moveX = gsap.quickTo(tag, 'x', follow), moveY = gsap.quickTo(tag, 'y', follow);
+      const lean = gsap.quickTo(tag, 'skewX', {duration: .5, ease: 'power3'});
+      gsap.set(tag, {scale: .6, transformOrigin: '0 0'});
+      let prevX = 0, over = null;
+      on('pointermove', ev => {
+        moveX(ev.clientX + 14); moveY(ev.clientY + 18);
+        lean(Math.max(-14, Math.min(14, (prevX - ev.clientX) * .6))); prevX = ev.clientX;
+        const hit = ev.target.closest ? ev.target.closest('[data-hover-tag]') : null;
+        if (hit === over) return;
+        over = hit;
+        if (hit) { text.textContent = hit.dataset.hoverTag; gsap.to(tag, {autoAlpha: 1, scale: 1, duration: .45, ease: 'back.out(2)', overwrite: 'auto'}); }
+        else gsap.to(tag, {autoAlpha: 0, scale: .6, duration: .3, overwrite: 'auto'});
+      });
+    }
+    /* [data-link] rows open their link from anywhere except an inner anchor */
+    for (const row of qa('[data-link]')) row.addEventListener('click', ev => {
+      if (ev.target.closest('a')) return;
+      if (SN.go) SN.go(row.dataset.link); else location.href = row.dataset.link;
+    });
   });
 })();
 
@@ -123,19 +152,19 @@
 (function(){
   if (document.body.classList.contains('pg-home')) return;
   const {RM, q, qa} = SN;
-  const titles = qa('[data-pixel-title]');
+  const titles = qa('[data-mono-title]');
   /* fit pixel titles to their container width */
   const fit = () => titles.forEach(t => { t.style.fontSize = ''; const w = t.parentElement.clientWidth, sw = t.scrollWidth;
     if (sw > w) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * w / sw + 'px'; });
   SN.fontsReady.then(fit);
   SN.introReady.then(() => { fit(); addEventListener('resize', fit); if (RM) return;
     const ex = 'expo.out', tl = gsap.timeline({defaults: {ease: ex}});
-    qa('[data-intro-lines]').forEach(el => {
+    qa('[data-enter-lines]').forEach(el => {
       const s = SplitText.create(el, {type: 'lines', mask: 'lines', linesClass: 'line'});
       tl.from(s.lines, {yPercent: 110, duration: .8, stagger: .05}, 0);
     });
-    if (qa('[data-intro-item]').length) tl.from('[data-intro-item]', {y: 14, autoAlpha: 0, duration: .7, stagger: .04}, .1);
-    if (q('.hero')) tl.fromTo('.hero', {'--draw': 0}, {'--draw': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
+    if (qa('[data-enter-item]').length) tl.from('[data-enter-item]', {y: 14, autoAlpha: 0, duration: .7, stagger: .04}, .1);
+    if (q('.intro')) tl.fromTo('.intro', {'--trace': 0}, {'--trace': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
     titles.forEach(t => {
       const pcs = qa('.pc', t);
       const play = () => gsap.timeline({defaults: {ease: ex}})
@@ -152,8 +181,8 @@
    While it plays, internal links open in a full-screen frame over this page, so the player here never unloads
    and the music runs on uninterrupted. Pages inside the frame drive this player through window.SNMusic. */
 (function(){
-  const btn = document.querySelector('.nav__music'); if (!btn) return;
-  const lab = btn.querySelector('.nav__music-l');
+  const btn = document.querySelector('.mast__tune'); if (!btn) return;
+  const lab = btn.querySelector('.mast__tune-l');
   const SONGS = [
     ['20Ov0cDPZy8', "Free Fallin'", 'John Mayer'],
     ['IjcE8SxupX8', 'Taaj', 'Lost Stories'],
@@ -283,12 +312,12 @@
   if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   vids.forEach(v => { const p = v.getAttribute('poster'); if (p) v.parentNode.style.background = `url("${p}") center/cover no-repeat`; });
   const load = v => { if (v.dataset.on) return; v.dataset.on = 1; const id = v.dataset.cover, base = v.dataset.base || 'assets/covers/';
-    v.classList.add('is-loading'); v.addEventListener('playing', () => v.classList.remove('is-loading'), {once: true});
+    v.classList.add('is-buffering'); v.addEventListener('playing', () => v.classList.remove('is-buffering'), {once: true});
     v.innerHTML = `<source src="${base}${id}.webm" type="video/webm"><source src="${base}${id}.mp4" type="video/mp4">`; v.load(); };
   const play = v => { load(v); v.play().catch(() => {}); };
   const stop = v => { v.pause(); if (v.readyState) v.currentTime = 0; };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    vids.forEach(v => { const card = v.closest('.wcard, .work') || v.parentNode;
+    vids.forEach(v => { const card = v.closest('.wcard, .proj') || v.parentNode;
       card.addEventListener('mouseenter', () => play(v)); card.addEventListener('mouseleave', () => stop(v));
       card.addEventListener('focusin', () => play(v)); card.addEventListener('focusout', () => stop(v)); });
   } else {

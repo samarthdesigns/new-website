@@ -8,7 +8,7 @@
 .rs-contact a:hover,.rs-contact a:focus-visible{text-decoration-color:var(--ink)}
 .rs-contact a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 .rs-dot{color:var(--mut-2)}
-.rs-sec{padding-block:var(--band-sm)}
+.rs-sec{padding-block:var(--rhythm-s)}
 .rs-grid{display:grid;grid-template-columns:200px 1fr;gap:24px 45px}
 .rs-h{font-family:var(--tech);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:4px}
 .rs-body{max-width:780px}
@@ -33,4 +33,4 @@
   .rs-summary{font-size:17px}
   .rs-role__d{white-space:normal}
 }
-@media print{.navbar,.navbar-spacer,.progress,.cursor-pill,.contact,.footer,.rs-hero__cta{display:none!important}.js [data-reveal]{opacity:1!important}}
+@media print{.masthead,.mast-gap,.readout,.hover-tag,.reach,.colophon,.rs-hero__cta{display:none!important}.has-js [data-rise]{opacity:1!important}}

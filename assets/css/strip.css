@@ -8,8 +8,8 @@
 .story__ttl span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .story__kick{font-size:13px;line-height:15px;letter-spacing:1.12px;text-transform:uppercase;color:var(--mut)}
 .story__x{appearance:none;flex:none;position:relative;width:43px;height:43px;border:1px solid var(--line,#d1d1d1);border-radius:50%;background:transparent;cursor:pointer;overflow:hidden}
-.story__x::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--forest);transform:scale(0);transition:transform .5s var(--liquid)}
-.story__x span{position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--ink,#141414);transform:rotate(45deg);transition:background .4s,transform .6s var(--liquid)}
+.story__x::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--forest);transform:scale(0);transition:transform .5s var(--glide)}
+.story__x span{position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--ink,#141414);transform:rotate(45deg);transition:background .4s,transform .6s var(--glide)}
 .story__x span+span{transform:rotate(-45deg)}
 .story__x:hover::before{transform:scale(1)}
 .story__x:hover span{background:#fff;transform:rotate(135deg)}.story__x:hover span+span{transform:rotate(45deg)}
@@ -22,10 +22,10 @@
 /* the result number: crisp type in the site font over the pixel scene, so $ % & read at a glance */
 .strip__stat{position:absolute;translate:-50% 0;display:grid;justify-items:center;gap:calc(var(--u,3px) * 2);text-align:center;width:max-content;max-width:92%;pointer-events:none}
 .strip__stat b{font:600 clamp(40px,calc(var(--u,3px) * 26),112px)/.9 var(--sans);letter-spacing:-.045em;color:var(--c,var(--ink));font-variant-numeric:tabular-nums}
-.strip__stat span{font:500 clamp(12px,calc(var(--u,3px) * 5),17px)/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut,rgba(20,20,20,.6));opacity:0;translate:0 6px;transition:opacity .4s ease,translate .5s var(--liquid)}
+.strip__stat span{font:500 clamp(12px,calc(var(--u,3px) * 5),17px)/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut,rgba(20,20,20,.6));opacity:0;translate:0 6px;transition:opacity .4s ease,translate .5s var(--glide)}
 .strip__stat[hidden]{display:none}
 .strip__stat.has-sub span{opacity:1;translate:0 0}
-.strip__stat.is-in b{animation:statIn .7s var(--liquid) both}
+.strip__stat.is-in b{animation:statIn .7s var(--glide) both}
 @keyframes statIn{from{opacity:0;scale:.6;filter:blur(8px)}60%{scale:1.06}}
 /* key numbers and words in the narration take the story's colour */
 .strip__w.is-em{color:var(--accent,var(--forest));font-weight:600}
@@ -44,11 +44,11 @@
 .strip__intro strong{font:600 clamp(26px,4vw,44px)/1.08 var(--sans);letter-spacing:-.02em}
 .strip__intro span:last-child{font:400 clamp(14px,1.5vw,17px)/1.45 var(--sans);color:var(--muted,#6b6b6b)}
 
-.strip__end{display:flex;margin-right:auto;animation:stripIn .5s var(--liquid) both}
+.strip__end{display:flex;margin-right:auto;animation:stripIn .5s var(--glide) both}
 .strip__end[hidden]{display:none}
 @keyframes stripIn{from{opacity:0;translate:0 8px}}
 .is-ended .strip__n,.is-ended .strip__btn{display:none}
-/* end buttons reuse the site's .cta (liquid fill on hover) */
+/* end buttons reuse the site's .cta (green fill on hover) */
 .strip__cta{appearance:none;height:50px;min-width:0;padding:0 22px;background:var(--bg,#f6f6f4);font-family:inherit;cursor:pointer}
 .strip__cta+.strip__cta{border-left:0}
 .strip__cta--solid{background:var(--forest);border-color:var(--forest);color:#fff}
@@ -66,11 +66,11 @@
 .strip__cap{margin:0;font:500 var(--capf,clamp(28px,min(3.7vw,6.4vh),52px))/1.14 var(--sans);letter-spacing:-.025em;color:var(--ink);height:calc(2 * 1.14 * clamp(28px,min(3.7vw,6.4vh),52px));max-width:min(100%,calc(18.5 * clamp(28px,min(3.7vw,6.4vh),52px)));text-wrap:balance;overflow:visible;position:relative}
 /* narration animates in word by word, and lifts away before the next chapter */
 .strip__w{display:inline-block;white-space:pre}
-.strip__cap.is-in .strip__w{animation:wIn .7s var(--liquid) both;animation-delay:calc(var(--i) * 45ms)}
+.strip__cap.is-in .strip__w{animation:wIn .7s var(--glide) both;animation-delay:calc(var(--i) * 45ms)}
 @keyframes wIn{from{opacity:0;translate:0 .45em;filter:blur(6px)}}
-.strip__cap,.strip__chap{transition:opacity .45s ease,translate .55s var(--liquid),filter .45s ease}
+.strip__cap,.strip__chap{transition:opacity .45s ease,translate .55s var(--glide),filter .45s ease}
 .is-capout .strip__cap,.is-capout .strip__chap{opacity:0;translate:0 -.3em;filter:blur(4px)}
-.strip__chap.is-in{animation:wIn .6s var(--liquid) both}
+.strip__chap.is-in{animation:wIn .6s var(--glide) both}
 .strip__segs{display:flex;gap:6px}
 .strip__segs button{appearance:none;flex:1;height:18px;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .strip__segs button::before,.strip__segs button::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line,#d1d1d1)}
@@ -79,8 +79,8 @@
 .strip__segs button:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 .strip__bar{display:flex;align-items:center;gap:11px}
 .strip__n{margin-right:auto;font-variant-numeric:tabular-nums}.strip__n b{color:var(--ink);font-weight:600}
-.strip__btn{appearance:none;position:relative;overflow:hidden;width:50px;height:50px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:color .4s var(--liquid)}
-.strip__btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--forest);transform:scale(0);transition:transform .5s var(--liquid)}
+.strip__btn{appearance:none;position:relative;overflow:hidden;width:50px;height:50px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:color .4s var(--glide)}
+.strip__btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--forest);transform:scale(0);transition:transform .5s var(--glide)}
 .strip__btn span{position:relative;display:grid;place-items:center}
 .strip__btn svg{width:18px;height:18px}
 .strip__btn:hover{color:#fff}.strip__btn:hover::before{transform:scale(1)}

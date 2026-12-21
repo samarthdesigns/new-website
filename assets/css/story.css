@@ -1,6 +1,6 @@
 /* STORY: structure and motion (image-trail hero, tilted polaroid chapters,
    standard CTAs, pinned featured stack, marquee bands), dressed in the landing design system:
-   pixel + serif type pair, 1340 grid, 90px bands with hairlines, tile chips, liquid CTAs. */
+   same type, page width, ruled sections, chips and link buttons as the rest of the site. */
 .pg-story .sf{font-family:var(--head);font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.005em}
 .pg-story .hv{font-family:var(--tech);font-weight:400;text-transform:none;letter-spacing:0}
 .pg-story .hv .wc{display:inline-block}
@@ -9,7 +9,7 @@
 .pg-story{overflow-wrap:normal;word-break:normal;hyphens:manual}
 
 /* ---- hero */
-.xhero{position:relative;min-height:calc(100svh - var(--navh,77px));display:grid;place-items:center;text-align:center;padding:90px var(--gutter) 81px;overflow:hidden}
+.xhero{position:relative;min-height:calc(100svh - var(--navh,77px));display:grid;place-items:center;text-align:center;padding:90px var(--edge) 81px;overflow:hidden}
 .xhero-in{position:relative;z-index:2;max-width:990px;display:flex;flex-direction:column;align-items:center;gap:36px;pointer-events:none}
 .xhero-in a{pointer-events:auto}
 .xh{font-size:47px;line-height:1.2;color:var(--ink);text-wrap:balance;margin:0}
@@ -23,8 +23,8 @@
 .xmail{position:relative;color:inherit;text-decoration:underline;text-underline-offset:3.6px}
 
 /* ---- chapters: banded split, polaroids one side, centred text the other */
-.xch{position:relative;width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:clamp(36px,9vw,116px);padding-block:var(--band)}
-.xch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left;transform:scaleX(var(--draw,1))}
+.xch{position:relative;width:min(var(--page-w),100% - 2*var(--edge));margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:clamp(36px,9vw,116px);padding-block:var(--rhythm)}
+.xch::after{content:"";position:absolute;inset:auto 0 0;border-top:1px solid var(--line);clip-path:inset(0 calc(100% - var(--trace,1)*100%) 0 0)}
 .xch.flip .xmedia{order:2}
 .xch.solo{grid-template-columns:1fr}
 .xch.solo .xtext{max-width:738px;margin:auto}
@@ -37,7 +37,7 @@
 .pol{position:absolute;margin:0;background:#fff;padding:11px 11px 36px;will-change:transform}
 /* frames hug each photo: the full image shows, never cropped */
 .pol{height:auto!important;bottom:auto!important}
-.pol img{width:100%;height:auto;background:var(--tile)}
+.pol img{width:100%;height:auto;background:var(--chip-bg)}
 .pol.logo img{aspect-ratio:4/3;object-fit:contain;padding:18% 16%;background:#fff}
 .xcollage.n1{aspect-ratio:auto;padding-block:4%}
 .n1 .pol{position:relative;width:80%;margin-inline:auto;rotate:-3deg}
@@ -53,12 +53,12 @@
 
 /* ---- hero scroll cue: label + tile arrow */
 .xline{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-weight:500;font-size:14px}
-.xline .sq{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--tile);transition:background .4s var(--liquid),border-radius .4s var(--liquid),color .4s}
+.xline .sq{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--chip-bg);transition:background .4s var(--glide),border-radius .4s var(--glide),color .4s}
 .xline:hover .sq{background:var(--forest);color:#fff;border-radius:14px}
 .xline svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
 /* ---- featured stack (ink band) */
 .xdark{background:var(--ink);color:#fff}
-.xproj{position:relative;padding:0 max(var(--gutter),calc((100% - var(--max))/2));display:grid;grid-template-columns:1.1fr .9fr;column-gap:clamp(36px,9vw,116px)}
+.xproj{position:relative;padding:0 max(var(--edge),calc((100% - var(--page-w))/2));display:grid;grid-template-columns:1.1fr .9fr;column-gap:clamp(36px,9vw,116px)}
 .xpin{height:100vh;display:grid;place-items:center;perspective:1440px}
 /* left card stays white on the dark band (base wcard is outlined) */
 .xslide.wcard{background:#fff;border:0}
@@ -74,7 +74,7 @@
 .xcap .d{font-size:16px;line-height:1.65;color:rgba(255,255,255,.66);margin:0}
 .xdark .cta{color:#fff;border-color:rgba(255,255,255,.2)}
 .xproj.single .xcap{min-height:0}
-.xproj.single{padding-block:var(--band);align-items:center}
+.xproj.single{padding-block:var(--rhythm);align-items:center}
 .xproj.single .xpin{height:auto}
 .xproj.single .xslide{position:relative;inset:auto}
 .xproj.single .xstack{aspect-ratio:auto}
@@ -110,10 +110,10 @@
   .xcap .t{font-size:24px}
   .xthumb{display:block;width:100%;background:#fff;margin-bottom:14px}
   /* whole image, never cropped; no taller than a 4/3 case study frame */
-  .xthumb img{display:block;width:100%;height:auto;max-height:calc((100vw - 2*var(--gutter))*.75);object-fit:contain}
+  .xthumb img{display:block;width:100%;height:auto;max-height:calc((100vw - 2*var(--edge))*.75);object-fit:contain}
 }
 .pg-story .links--1{width:min(206px,100%)}
 .pg-story .links--2{width:min(413px,100%);margin-top:22px}
-.pg-story .contact__sub{margin-top:36px}
+.pg-story .reach__sub{margin-top:36px}
 .nw{white-space:nowrap}
 

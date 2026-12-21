@@ -13,7 +13,7 @@
 .vz-track{position:relative;height:26px;background:#f1f1ee}
 .vz-fill{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--c,var(--who));display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:#fff;font:400 12px/1 var(--tech);min-width:44px;transition:width 1.2s var(--expo)}
 .vz-fill.lt{color:var(--ink)}
-.js .vz-anim:not(.is-in) .vz-fill{width:0;min-width:0;color:transparent}
+.has-js .vz-anim:not(.is-in) .vz-fill{width:0;min-width:0;color:transparent}
 
 /* proposals: month calendar dots */
 .vz-cal{display:grid;gap:10px;margin-top:18px}

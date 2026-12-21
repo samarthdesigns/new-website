@@ -12,10 +12,10 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
 - **Flat aesthetic:** No drop shadows or elevation on chips or cards. Use `1px solid var(--line)` hairline borders, `background: transparent` at rest, and `var(--bg2)` on hover. Reuse existing classes (`.chip`, `.wcard`, `.craft`, `.btn`, `.cta`, `.links`).
 - **Fit to content:** Never crop UI mockups or showcase content; size containers to fit cleanly.
 - **Palette (`assets/css/base.css`):**
-  - `--bg: #f6f6f4`, `--bg2: #fafafa`, `--tile: #ebebe7`, `--ink: #141414`, `--text: #4a4a4a`, `--line: #d1d1d1`
+  - `--bg: #f6f6f4`, `--bg2: #fafafa`, `--chip-bg: #ebebe7`, `--ink: #141414`, `--text: #4a4a4a`, `--line: #d1d1d1`
   - `--forest: #2b3d26`, `--gold: #fdb300`, `--pink: #e38f9f`, `--blue: #274e7a`
 - **Fonts:** `Manrope` (`--sans`), `Bricolage Grotesque` 500 (`--head`, all headings and the landing title), `Geist Mono` (`--tech`, numbers, marquees and display text), `JetBrains Mono` (`--mono`).
-- **Easing:** `--liquid: cubic-bezier(.22,1,.36,1)`. Support `prefers-reduced-motion: reduce`.
+- **Easing:** `--glide: cubic-bezier(.22,1,.36,1)`. Support `prefers-reduced-motion: reduce`.
 - **AI attribution:** Keep AI-assisted work clearly tagged (`.ai-tag` = `AI-assisted`) as part of the narrative.
 - **Case studies:** Open with a 4-question first-person TLDR carousel (`What problem did I solve?`, `What was my role?`, `What decisions did I make?`, `What was the outcome?`) and bold subheadings above sections.
 
@@ -30,5 +30,5 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
   2. `python3 .github/cms/build.py` (syncs `content/*.json` into `index.html` and `resume.html`)
   3. `python3 .github/seo/build.py` (updates JSON-LD `Person`, `dateModified`, `sitemap.xml`, `llms-full.txt`)
   4. Commits generated updates, triggers GitHub Pages rebuild, and notifies Bing/IndexNow.
-- **Code comments:** Describe what the code does. Never name or link outside sites, designers or inspiration in code, comments or commit messages. The one exception is the visible credit line at the end of the landing page (`.footer__credit`), which stays.
+- **Code comments:** Describe what the code does. Never name or link outside sites, designers or inspiration in code, comments or commit messages. The one exception is the visible credit line at the end of the landing page (`.colophon__credit`), which stays.
 - **Cache busting:** Bump `?v=N` on edited CSS/JS files in HTML pages.

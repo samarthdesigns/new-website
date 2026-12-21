@@ -43,7 +43,7 @@
     const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const ensureStrip = () => loadingStrip || (loadingStrip = (async () => {
       if (!q('link[href*="strip.css"]')) {
-        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/strip.css?v=8', jsBase).href; document.head.appendChild(l);
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/strip.css?v=9', jsBase).href; document.head.appendChild(l);
       }
       if (!window.SNStrip) await loadScript(new URL('strip.js?v=17', jsBase).href);
       await loadScript(new URL('strip-scenes.js?v=11', jsBase).href);
@@ -212,7 +212,7 @@
     /* sticky aside: if it's taller than the viewport, pin it higher so the whole list stays reachable */
     const st = q('.aside-stick');
     if (st) { const fit = () => st.style.setProperty('--stick', Math.min(99, innerHeight - st.offsetHeight) + 'px'); fit(); addEventListener('resize', fit); }
-    if (as) gsap.fromTo(as, {'--draw': 0}, {'--draw': 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: {trigger: as, start: 'top 90%', once: true}});
+    if (as) gsap.fromTo(as, {'--trace': 0}, {'--trace': 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: {trigger: as, start: 'top 90%', once: true}});
     ScrollTrigger.refresh();
   });
 })();

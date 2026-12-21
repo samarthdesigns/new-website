@@ -1,5 +1,5 @@
-/* LANDING: intro timeline, liquid pixel name, hero kinetics, velocity marquee, hero parallax.
-   Reveals, liquid heads, hairlines, lean, progress, cursor pill come from base.js. */
+/* Landing page only: opening sequence, title fit and tilt, word strip, intro depth on scroll and pointer.
+   Entrances, headings, rules, the readout and the pointer label are shared and live in base.js. */
 /* motion blur: one tiny SVG gaussian per element, blur follows on-screen velocity (px/s) and eases off at rest */
 (function(){
   const NS = 'http://www.w3.org/2000/svg'; let defs = null, n = 0;
@@ -26,9 +26,9 @@
   const {RM, fine, q, qa} = SN;
   /* skills banner: fresh random order on every visit (both copies match so the loop stays seamless) */
   const mq = q('[data-shuffle]');
-  if (mq) { const gs = qa('.marquee__group', mq), words = qa('span:not(.marquee__plus)', gs[0]).map(s => s.textContent);
+  if (mq) { const gs = qa('.ticker__set', mq), words = qa('span:not(.ticker__dot)', gs[0]).map(s => s.textContent);
     for (let k = words.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [words[k], words[j]] = [words[j], words[k]]; }
-    gs.forEach(g => qa('span:not(.marquee__plus)', g).forEach((s, k) => s.textContent = words[k])); }
+    gs.forEach(g => qa('span:not(.ticker__dot)', g).forEach((s, k) => s.textContent = words[k])); }
   /* past-employers carousel: CSS loop, paused while offscreen */
   const pm = q('.prow__marquee');
   if (pm) new IntersectionObserver(([e]) => pm.classList.toggle('is-off', !e.isIntersecting)).observe(pm);
@@ -36,55 +36,67 @@
   SN.introReady.then(() => {
     const ex = 'expo.out';
     /* fit the title to the container width */
-    const nm = q('.hero__name'), fit = () => { nm.style.fontSize = ''; const w = nm.parentElement.clientWidth, sw = nm.scrollWidth;
+    const nm = q('.intro__title'), fit = () => { nm.style.fontSize = ''; const w = nm.parentElement.clientWidth, sw = nm.scrollWidth;
       nm.style.fontSize = Math.min(250, parseFloat(getComputedStyle(nm).fontSize) * w / sw) + 'px'; };
     fit(); addEventListener('resize', fit); SN.fontsReady.then(fit);
-    const pcs = qa('.hero__name .pc');
+    const pcs = qa('.intro__title .pc');
 
-    /* introTimeline */
+    /* opening sequence */
     const tl = gsap.timeline({defaults: {ease: ex}});
-    qa('[data-intro-lines]').forEach(el => {
+    qa('[data-enter-lines]').forEach(el => {
       const s = SplitText.create(el, {type: 'lines', mask: 'lines', linesClass: 'line'});
       tl.from(s.lines, {yPercent: 110, duration: .8, stagger: .05}, 0);
     });
     tl.from(pcs, {yPercent: 105, duration: .9, stagger: .025}, .05)
-      .fromTo('.hero', {'--draw': 0}, {'--draw': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
+      .fromTo('.intro', {'--trace': 0}, {'--trace': 1, duration: 1.1, ease: 'expo.inOut'}, .2);
 
-    /* title leans with scroll speed (velocity spring → skewX); nothing reacts to hover */
-    const st = pcs.map((c, i) => ({c, p: c.parentElement, t: c.closest('.tline'), x: 0, v: 0, k: Math.max(20, 70 - i * 4)}));
-    const row = q('.hero__name'), rowOn = SN.watch(row);
-    gsap.ticker.add((t, dms) => {
-      const step = Math.min(.05, dms / 1000);
-      if (!rowOn()) return;
-      const tgt = gsap.utils.clamp(-9, 9, -SN.vel() * .22);
-      st.forEach(s => {
-        if (s.t && !s.t.classList.contains('is-on')) return;
-        s.v += (s.k * (tgt - s.x) - 11 * s.v) * step; s.x += s.v * step;
-        const k = s.x.toFixed(2); if (k !== s.lk) { s.lk = k; s.p.style.transform = `skewX(${k}deg)`; }
-      });
+    /* title letters tilt with scroll speed. Each letter has its own spring, a little looser toward the end of the word,
+       so the tilt ripples across the title and settles. Hover does nothing here. */
+    const letters = pcs.map((el, i) => ({wrap: el.parentElement, row: el.closest('.tline'), ang: 0, spin: 0, shown: '',
+      stiff: Math.max(21, 72 - i * 4.2)}));
+    const titleOn = SN.watch(q('.intro__title'));
+    const TITLE_DAMP = 11.5, TITLE_MAX = 9;
+    gsap.ticker.add((now, deltaMs) => {
+      if (!titleOn()) return;
+      const h = Math.min(deltaMs, 50) / 1000;
+      const goal = Math.max(-TITLE_MAX, Math.min(TITLE_MAX, SN.vel() * -.22));
+      for (const L of letters) {
+        if (L.row && !L.row.classList.contains('is-on')) continue;
+        L.spin += (L.stiff * (goal - L.ang) - TITLE_DAMP * L.spin) * h;
+        L.ang += L.spin * h;
+        const deg = L.ang.toFixed(2);
+        if (deg !== L.shown) { L.shown = deg; L.wrap.style.transform = 'skewX(' + deg + 'deg)'; }
+      }
     });
 
-    /* setupMarquee: base 70px/s + |vel|*38 (cap 1400), direction follows scroll, lean spring */
-    const track = q('.marquee__track');
-    if (track) {
-      let x = 0, dir = -1, speed = 70, lean = 0, lv = 0, hw = track.scrollWidth / 2;
-      const on = SN.watch(track); addEventListener('resize', () => hw = track.scrollWidth / 2);
-      gsap.ticker.add((t, dms) => {
-        if (!on()) return;
-        const step = Math.min(.05, dms / 1000), v = SN.vel();
-        if (Math.abs(v) > .3) dir = v > 0 ? -1 : 1;
-        speed += (70 + Math.min(1400, Math.abs(v) * 38) - speed) * (1 - Math.exp(-step * 5));
-        x += dir * speed * step; const h = hw; if (x <= -h) x += h; if (x > 0) x -= h;
-        lv += (60 * (gsap.utils.clamp(-10, 10, -v * .25) - lean) - 10 * lv) * step; lean += lv * step;
-        track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${lean.toFixed(2)}deg)`;
+    /* word strip: drifts on its own, speeds up while the page scrolls, flips to follow scroll direction,
+       and leans a little with scroll speed */
+    const rail = q('.ticker__rail');
+    if (rail) {
+      const CRUISE = 72, BOOST = 36, TOP = 1380, SETTLE = .21;
+      const LEAN_W = 7.8, LEAN_Z = .64, LEAN_MAX = 10;
+      let pos = 0, heading = -1, pace = CRUISE, tiltA = 0, tiltV = 0, loop = rail.scrollWidth / 2;
+      const railOn = SN.watch(rail);
+      addEventListener('resize', () => { loop = rail.scrollWidth / 2; });
+      gsap.ticker.add((now, deltaMs) => {
+        if (!railOn()) return;
+        const h = Math.min(deltaMs, 50) / 1000, vel = SN.vel();
+        if (vel > .3) heading = -1; else if (vel < -.3) heading = 1;
+        pace += (CRUISE + Math.min(TOP, Math.abs(vel) * BOOST) - pace) * (1 - Math.exp(-h / SETTLE));
+        pos += heading * pace * h;
+        if (loop > 0) { pos %= loop; if (pos > 0) pos -= loop; }
+        const leanGoal = Math.max(-LEAN_MAX, Math.min(LEAN_MAX, vel * -.25));
+        tiltV += (LEAN_W * LEAN_W * (leanGoal - tiltA) - 2 * LEAN_Z * LEAN_W * tiltV) * h;
+        tiltA += tiltV * h;
+        rail.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0) skewX(' + tiltA.toFixed(2) + 'deg)';
       });
     }
 
-    /* heroParallax: scroll depth per layer + pointer tilt */
-    const layers = [['.hero__lede', .28, -12], ['.hero__meta', .12, -6], ['.hero__name-row', -.1, 16]].map(([s, k, m]) => ({el: q(s), k, m}));
+    /* intro depth: each layer moves at its own rate on scroll and shifts a little with the pointer */
+    const layers = [['.intro__line', .28, -12], ['.intro__facts', .12, -6], ['.intro__title-row', -.1, 16]].map(([s, k, m]) => ({el: q(s), k, m}));
     const tilt = {x: 0, y: 0}, tt = {x: 0, y: 0};
     if (fine) addEventListener('pointermove', e => { tt.x = e.clientX / innerWidth - .5; tt.y = e.clientY / innerHeight - .5; }, {passive: true});
-    const hero = q('.hero'), heroOn = SN.watch(hero);
+    const hero = q('.intro'), heroOn = SN.watch(hero);
     let hh = hero.offsetHeight; addEventListener('resize', () => hh = hero.offsetHeight);
     gsap.ticker.add((t, dms) => {
       if (!heroOn()) return;
@@ -450,9 +462,9 @@ SN.hush = p => setTimeout(() => { if (!p.mad) { p.say.textContent = ''; p.say.st
    (no tween restarts per pointer event), and the proof numbers count up the first time each card shows, blurred while they spin. */
 (function(){
   const {RM, qa} = SN; const cards = qa('.craft'); if (!cards.length) return;
-  cards.forEach(c => { const st = c.querySelector('.craft__stat'), b = c.querySelector('[data-count]'); if (!b) return;
+  cards.forEach(c => { const st = c.querySelector('.craft__stat'), b = c.querySelector('[data-tick]'); if (!b) return;
     st.setAttribute('aria-label', [...st.children].map(x => x.textContent).join(' ').replace('→', '').replace(/\s+/g, ' ').trim());
-    const to = +b.dataset.count, suf = b.dataset.suffix || ''; if (RM) return;
+    const to = +b.dataset.tick, suf = b.dataset.suffix || ''; if (RM) return;
     const o = {v: 0}, mb = SN.mblur(b); let pv = 0, pt = 0; b.textContent = '0' + suf;
     ScrollTrigger.create({trigger: c, start: 'top 85%', once: true, onEnter: () => gsap.to(o, {v: to, duration: 2, ease: 'expo.out',
       onUpdate() { const t = performance.now() / 1000, dt = pt ? t - pt : 0; pt = t;

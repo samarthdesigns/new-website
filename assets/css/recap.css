@@ -1,5 +1,5 @@
 /* 2026 recap: pixel disco ball on a string (top right of the hero) + boxed video overlay */
-.hero>.recap{position:absolute;top:0;right:max(var(--gutter),calc((100% - var(--max))/2));z-index:15;width:auto;margin:0;pointer-events:none;--px:3.5px;--sz:calc(var(--px)*18)}
+.intro>.recap{position:absolute;top:0;right:max(var(--edge),calc((100% - var(--page-w))/2));z-index:15;width:auto;margin:0;pointer-events:none;--px:3.5px;--sz:calc(var(--px)*18)}
 .recap__rig{position:relative;padding-top:28px;transform-origin:50% -140px;opacity:0;will-change:transform}
 .recap.is-in .recap__rig{opacity:1}
 .recap__rig::before{content:"";position:absolute;left:50%;bottom:calc(100% - 28px - var(--px)*2);height:100vh;width:2px;margin-left:-1px;background:repeating-linear-gradient(to bottom,var(--ink) 0 4px,#6d6d68 4px 6px)}
@@ -7,7 +7,7 @@
 @keyframes recap-sway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
 
 .recap__ball{position:relative;display:block;width:var(--sz);height:calc(var(--px)*20);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.34,1.6,.64,1)}
-.recap__ball canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;transition:filter .25s var(--liquid)}
+.recap__ball canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;transition:filter .25s var(--glide)}
 .recap__ball:hover,.recap__ball:focus-visible{transform:scale(1.08)}
 .recap__ball:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 .recap.is-spin .recap__ball{transform:scale(1.14)}
@@ -23,14 +23,14 @@
 .recap__sparks i:nth-child(3){left:6px;bottom:4px;--c:var(--blue);animation-delay:1.4s!important}
 .recap__sparks i:nth-child(4){right:4px;bottom:12px;--c:var(--gold);animation-delay:2.1s!important}
 @keyframes recap-twinkle{0%{opacity:0}8%{opacity:.55}16%{opacity:1}26%{opacity:.4}34%,100%{opacity:0}}
-.recap.is-flash .recap__sparks i{animation:recap-burst .5s var(--liquid) forwards!important}
+.recap.is-flash .recap__sparks i{animation:recap-burst .5s var(--glide) forwards!important}
 @keyframes recap-burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--bx,0),var(--by,0)) scale(1.6)}}
 .recap__sparks i:nth-child(1){--bx:-16px;--by:-10px}.recap__sparks i:nth-child(2){--bx:16px;--by:-12px}
 .recap__sparks i:nth-child(3){--bx:-14px;--by:14px}.recap__sparks i:nth-child(4){--bx:16px;--by:12px}
 
 /* tooltip: same dark pill as .ltip, arrow pointing at the ball */
 .recap__tip{position:absolute;right:calc(100% + 12px);top:calc(28px + var(--px)*11);padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font:500 12px/1.3 var(--sans);letter-spacing:.01em;white-space:nowrap;pointer-events:none;
-  opacity:0;transform:translate(6px,-50%) scale(.94);transform-origin:100% 50%;transition:opacity .25s var(--liquid),transform .45s var(--liquid)}
+  opacity:0;transform:translate(6px,-50%) scale(.94);transform-origin:100% 50%;transition:opacity .25s var(--glide),transform .45s var(--glide)}
 .recap__tip::after{content:"";position:absolute;top:50%;right:-4px;width:8px;height:8px;margin-top:-4px;background:inherit;transform:rotate(45deg);border-radius:1px}
 .recap.is-landed .recap__tip,.recap__ball:hover~.recap__tip,.recap__ball:focus-visible~.recap__tip{opacity:1;transform:translate(0,-50%) scale(1)}
 .recap.is-spin .recap__tip{opacity:0}
@@ -39,24 +39,24 @@
 .recap-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0d0d0c;visibility:hidden;pointer-events:none;clip-path:circle(0px at var(--cx,90%) var(--cy,10%));transition:clip-path .7s cubic-bezier(.65,0,.35,1),visibility 0s .7s}
 .recap-ov.is-open{visibility:visible;pointer-events:auto;clip-path:circle(150vmax at var(--cx,90%) var(--cy,10%));transition:clip-path .7s cubic-bezier(.65,0,.35,1),visibility 0s}
 .recap-ov__lights{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.recap-ov__lights i{position:absolute;width:6px;height:6px;opacity:.0;background:var(--c);transition:opacity 1.2s var(--liquid)}
+.recap-ov__lights i{position:absolute;width:6px;height:6px;opacity:.0;background:var(--c);transition:opacity 1.2s var(--glide)}
 .recap-ov.is-open .recap-ov__lights i{opacity:var(--o,.35);animation:recap-drift 14s linear infinite}
 @keyframes recap-drift{to{transform:translateX(var(--dx,60px))}}
-.recap-ov__box{position:relative;width:min(1120px,calc(100vw - 2*var(--gutter)),calc((100vh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);
-  opacity:0;transform:scale(.94);transition:opacity .35s var(--liquid),transform .55s var(--liquid)}
+.recap-ov__box{position:relative;width:min(1120px,calc(100vw - 2*var(--edge)),calc((100vh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);
+  opacity:0;transform:scale(.94);transition:opacity .35s var(--glide),transform .55s var(--glide)}
 .recap-ov.is-show .recap-ov__box{opacity:1;transform:none;transition-delay:.05s}
 .recap-ov__box video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .recap-ov__close{position:absolute;top:18px;right:18px;z-index:2;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:transparent;color:#fff;cursor:pointer;
-  opacity:0;transition:opacity .3s var(--liquid),background .25s var(--liquid)}
+  opacity:0;transition:opacity .3s var(--glide),background .25s var(--glide)}
 .recap-ov.is-show .recap-ov__close{opacity:1}
 .recap-ov__close:hover{background:rgba(255,255,255,.1)}
 .recap-ov__close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .recap-ov__close svg{width:14px;height:14px;shape-rendering:crispEdges}
-.recap-ov__title{position:absolute;left:max(var(--gutter),calc((100% - 1120px)/2));top:24px;margin:0;font:400 18px/1 var(--tech);letter-spacing:.04em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .4s var(--liquid)}
+.recap-ov__title{position:absolute;left:max(var(--edge),calc((100% - 1120px)/2));top:24px;margin:0;font:400 18px/1 var(--tech);letter-spacing:.04em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .4s var(--glide)}
 .recap-ov.is-show .recap-ov__title{opacity:1}
 html.recap-lock,html.recap-lock body{overflow:hidden}
 
-@media (max-width:900px){.hero>.recap{--px:2.5px}.recap__rig{padding-top:20px}.recap__rig::before{bottom:calc(100% - 20px - var(--px)*2)}.recap__tip{top:calc(20px + var(--px)*11);font-size:11.5px;padding:6px 9px}}
+@media (max-width:900px){.intro>.recap{--px:2.5px}.recap__rig{padding-top:20px}.recap__rig::before{bottom:calc(100% - 20px - var(--px)*2)}.recap__tip{top:calc(20px + var(--px)*11);font-size:11.5px;padding:6px 9px}}
 @media (max-width:600px){
   .recap-ov__box{width:calc(100vw - 20px);border-radius:10px}
   .recap-ov__close{top:12px;right:12px;width:40px;height:40px}

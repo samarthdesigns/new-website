@@ -11,12 +11,12 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safe = (u) => /^\/nda\/[A-Za-z0-9._\/-]*$/.test(String(u)) ? u : '#';
 
-  const face = (it, tag, cls) => `<${tag} class="wcard ${cls}" data-cursor-pill="Open" data-go="${safe(it.href)}">
+  const face = (it, tag, cls) => `<${tag} class="wcard ${cls}" data-hover-tag="Open" data-go="${safe(it.href)}">
   <a class="wcard__frame" href="${safe(it.href)}" aria-label="${esc(it.title)}"><span class="wcard__img">${it.video ? `<video class="cvid" muted loop playsinline preload="none" poster="${safe(it.cover)}" data-src="${safe(it.video)}" aria-hidden="true"></video>` : `<img alt="" src="${safe(it.cover)}">`}</span></a>
   <div class="wcard__cap">
     <span class="wcard__no">${esc(it.no)}</span>
     <h3 class="wcard__t"><a href="${safe(it.href)}">${esc(it.title)}</a></h3>
-    <p class="wcard__d muted">${esc(it.sub)}</p>
+    <p class="wcard__d quiet">${esc(it.sub)}</p>
     <div class="chips">${(it.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
     <a class="wcard__open" href="${safe(it.href)}">Open <span aria-hidden="true">&#8599;</span></a>
   </div></${tag}>`;
@@ -67,7 +67,7 @@
     const k = grp.querySelector('.kicker'), n = k && k.textContent.match(/\((\d+)\)/);
     if (n && !k.dataset.base) { k.dataset.base = n[1]; k.textContent = `(${String(+n[1] + items.length).padStart(2, '0')})`; }
     if (out) out.hidden = false;
-    const pill = document.querySelector('.cursor-pill'); if (pill && window.gsap) gsap.to(pill, {autoAlpha: 0, scale: .6, duration: .3});
+    const pill = document.querySelector('.hover-tag'); if (pill && window.gsap) gsap.to(pill, {autoAlpha: 0, scale: .6, duration: .3});
   }
   async function load(animate){
     try { const r = await fetch('/api/nda/list', {credentials: 'same-origin', cache: 'no-store'}); if (r.ok) { reveal((await r.json()).items || [], animate); return true; } } catch {}

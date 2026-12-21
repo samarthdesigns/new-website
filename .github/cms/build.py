@@ -34,21 +34,21 @@ def sync_home():
     set_text(soup.select_one(".wop-badge__copy > span"), data.get("wopNote", ""))
 
     # Featured Work cards (update text, hrefs, AI tag, chips in place)
-    works = soup.select("#works article.work")
+    works = soup.select("#works article.proj")
     for idx, item in enumerate(data.get("featuredWork", [])):
         if idx >= len(works):
             break
         art = works[idx]
         href = item["href"]
-        if art.get("data-href") != href:
-            art["data-href"] = href
+        if art.get("data-link") != href:
+            art["data-link"] = href
             changed = True
-        for sel in (".work__title a", ".work__open", ".work__media"):
+        for sel in (".proj__name a", ".proj__go", ".proj__shot"):
             link = art.select_one(sel)
             if link and link.get("href") != href:
                 link["href"] = href
                 changed = True
-        h3 = art.select_one(".work__title")
+        h3 = art.select_one(".proj__name")
         if h3:
             a = h3.find("a")
             set_text(a, item["title"])
@@ -63,8 +63,8 @@ def sync_home():
             elif not want_ai and tag:
                 tag.decompose()
                 changed = True
-        set_text(art.select_one(".work__intro p.muted"), item["summary"])
-        set_text(art.select_one(".work__no"), item["no"])
+        set_text(art.select_one(".proj__summary p.quiet"), item["summary"])
+        set_text(art.select_one(".proj__idx"), item["no"])
         chips_box = art.select_one(".chips")
         if chips_box:
             cur_chips = [c.get_text() for c in chips_box.select(".chip")]
@@ -84,8 +84,8 @@ def sync_home():
             break
         art = funs[idx]
         href = item["href"]
-        if art.get("data-href") != href:
-            art["data-href"] = href
+        if art.get("data-link") != href:
+            art["data-link"] = href
             changed = True
         for sel in (".wcard__frame", ".wcard__t a", ".wcard__open"):
             link = art.select_one(sel)
@@ -110,7 +110,7 @@ def sync_home():
         set_text(art.select_one(".wcard__d"), item["summary"])
 
     # About paragraphs
-    about_el = soup.select_one(".about__body")
+    about_el = soup.select_one(".bio__copy")
     if about_el:
         cur_paras = [
             p.strip()
@@ -128,16 +128,16 @@ def sync_home():
             changed = True
 
     # Stats
-    awards = soup.select(".awards__row .award")
+    awards = soup.select(".tallies__list .tally")
     for idx, st in enumerate(data.get("stats", [])):
         if idx >= len(awards):
             break
-        set_text(awards[idx].select_one(".award__v"), st["value"])
-        set_text(awards[idx].select_one(".award__l"), st["label"])
+        set_text(awards[idx].select_one(".tally__num"), st["value"])
+        set_text(awards[idx].select_one(".tally__label"), st["label"])
 
     # Contact & footer
-    set_text(soup.select_one("#contact h2.display"), data.get("contactHeadline", ""))
-    set_text(soup.select_one(".footer__note"), data.get("footerNote", ""))
+    set_text(soup.select_one("#contact h2.headline"), data.get("contactHeadline", ""))
+    set_text(soup.select_one(".colophon__line"), data.get("footerNote", ""))
 
     if changed:
         p_html.write_text(str(soup), encoding="utf-8")
@@ -195,7 +195,7 @@ def sync_resume():
         if cur_exp != data.get("experience", []):
             exp_body.clear()
             for item in data.get("experience", []):
-                art = soup.new_tag("article", **{"class": "rs-role", "data-reveal": ""})
+                art = soup.new_tag("article", **{"class": "rs-role", "data-rise": ""})
                 hdr = soup.new_tag("header", **{"class": "rs-role__h"})
                 h3 = soup.new_tag("h3", **{"class": "rs-role__t"})
                 h3.append(item["role"])

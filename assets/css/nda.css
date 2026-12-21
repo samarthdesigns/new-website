@@ -1,15 +1,15 @@
 /* NDA card, first in Real World Projects. Locked, it is a decoy layout, blurred: no client content is public.
    After the server accepts the password, the card flips to the first NDA project; any others slide out from under it. */
 .wcard-nda{position:relative;perspective:1600px}
-.nda-inner{display:grid;transform-style:preserve-3d;transition:transform 1s var(--liquid)}
+.nda-inner{display:grid;transform-style:preserve-3d;transition:transform 1s var(--glide)}
 .nda-inner>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .nda-back{transform:rotateY(180deg)}
 .wcard-nda.is-open .nda-inner{transform:rotateY(180deg)}
 .wcard-nda.is-open .nda-front{pointer-events:none}
 .wcard-nda{width:100%}
-.nda-front{display:block;position:relative;width:100%;margin:0;padding:0;overflow:hidden;aspect-ratio:4/5;text-align:center;font:inherit;color:inherit;background:var(--tile)}
+.nda-front{display:block;position:relative;width:100%;margin:0;padding:0;overflow:hidden;aspect-ratio:4/5;text-align:center;font:inherit;color:inherit;background:var(--chip-bg)}
 /* Decoy: two fake app layouts, blurred. No client content is ever on the public page. */
-.nda-blur{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:6%;padding:7%;filter:blur(10px);opacity:.9;transform:scale(1.06);transition:filter .6s var(--liquid),transform .9s var(--liquid)}
+.nda-blur{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:6%;padding:7%;filter:blur(10px);opacity:.9;transform:scale(1.06);transition:filter .6s var(--glide),transform .9s var(--glide)}
 .nda-fake{display:grid;grid-template-columns:18% 1fr;gap:4%;padding:5%;background:#fff;border-radius:8px}
 .nda-fake i{display:block;border-radius:5px;background:#e9ebe6}
 .nda-fake .s{background:#2b3d26;opacity:.75}
@@ -22,18 +22,18 @@
 .nda-lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;background:color-mix(in srgb,var(--bg) 42%,transparent);color:var(--ink)}
 .nda-lock__ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
 .nda-lock svg{width:24px;height:24px}
-.wcard-nda:hover .nda-lock__ic svg{animation:ndaShake .5s var(--liquid)}
+.wcard-nda:hover .nda-lock__ic svg{animation:ndaShake .5s var(--glide)}
 @keyframes ndaShake{25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
 .nda-lock b{font:400 clamp(30px,3vw,40px)/1.1 var(--head)}
 .nda-lock .nda-n{font:500 .45em/1 var(--mono);font-style:normal;letter-spacing:.06em;vertical-align:.5em;color:var(--ink)}
 .nda-sub{max-width:24ch;font-size:14px;line-height:1.4;color:var(--ink)}
-.nda-pill{display:inline-flex;align-items:center;height:38px;padding:0 18px;margin-top:4px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:transform .4s var(--liquid)}
+.nda-pill{display:inline-flex;align-items:center;height:38px;padding:0 18px;margin-top:4px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:transform .4s var(--glide)}
 .wcard-nda:hover .nda-pill{transform:translateY(-2px)}
 .nda-front:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (hover:none){.cursor-pill{display:none!important}}
-.wcard-nda .wcard__img img{object-fit:contain;object-position:center;background:var(--tile)}
-.wcard.nda-item .wcard__img img{object-fit:contain;object-position:center;background:var(--tile)}
-.nda-out{text-align:center;margin-top:calc(-1 * var(--band) + 12px);padding-bottom:var(--band-sm)}
+@media (hover:none){.hover-tag{display:none!important}}
+.wcard-nda .wcard__img img{object-fit:contain;object-position:center;background:var(--chip-bg)}
+.wcard.nda-item .wcard__img img{object-fit:contain;object-position:center;background:var(--chip-bg)}
+.nda-out{text-align:center;margin-top:calc(-1 * var(--rhythm) + 12px);padding-bottom:var(--rhythm-s)}
 .nda-out button{border:0;background:none;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:underline;cursor:pointer}
 .nda-dlg{border:1px solid var(--line);border-radius:0;padding:32px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 .nda-dlg::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(4px)}

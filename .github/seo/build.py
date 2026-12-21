@@ -138,8 +138,8 @@ def patch_ld(html, rel):
 
 
 DROP = ["script", "style", "svg", "button", "nav", "aside", "figure", "noscript", "iframe",
-        ".mmore", ".comic", ".crumb", ".chips", ".progress", ".cursor-pill", "[aria-hidden=true]",
-        ".xtrail", ".xthumb", ".toc", ".navbar"]
+        ".mmore", ".comic", ".crumb", ".chips", ".readout", ".hover-tag", "[aria-hidden=true]",
+        ".xtrail", ".xthumb", ".toc", ".masthead"]
 
 
 def page_markdown(soup):

@@ -9,7 +9,7 @@ const bez = (x1, y1, x2, y2) => t => {
 };
 const E = {
   lin: t => t,
-  liquid: bez(.22, 1, .36, 1),
+  glide: bez(.22, 1, .36, 1),
   io: bez(.65, 0, .35, 1),
   in: bez(.55, 0, .9, .4),
   back: bez(.34, 1.45, .64, 1),
@@ -29,7 +29,7 @@ function mk(parent, cls, html, style) {
 // keys: [[time, {props}, ease?], ...]; each key inherits the one before it
 function tr(el, keys) {
   let prev = { ...D };
-  keys = keys.map(([t, p, e]) => (prev = { ...prev, ...p }, [t, prev, E[e || 'liquid']]));
+  keys = keys.map(([t, p, e]) => (prev = { ...prev, ...p }, [t, prev, E[e || 'glide']]));
   tracks.push([el, keys]);
   return el;
 }
@@ -47,7 +47,7 @@ function sample(keys, t) {
 }
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
 function count(el, t0, t1, to, fmt) {
-  hooks.push(t => { const k = E.liquid(clamp((t - t0) / (t1 - t0))); el.textContent = fmt(to * k); });
+  hooks.push(t => { const k = E.glide(clamp((t - t0) / (t1 - t0))); el.textContent = fmt(to * k); });
 }
 function typed(el, t0, t1, text) {
   hooks.push(t => { const n = Math.round(text.length * clamp((t - t0) / (t1 - t0))); el.textContent = text.slice(0, n); });
@@ -61,7 +61,7 @@ function pointer(path, clicks, color = '#fff') {
     hooks.push(t => {
       const q = sample(tracks.find(x => x[0] === c)[1], t), k = (t - at) / .55;
       ring.style.opacity = k < 0 || k > 1 ? 0 : (1 - k) * .9;
-      ring.style.transform = `translate(${q.x + 6}px,${q.y + 4}px) scale(${.3 + 1.1 * E.liquid(clamp(k))})`;
+      ring.style.transform = `translate(${q.x + 6}px,${q.y + 4}px) scale(${.3 + 1.1 * E.glide(clamp(k))})`;
       const press = Math.max(0, 1 - Math.abs(t - at) / .12);
       c.firstChild.style.transform = `scale(${1 - .14 * press})`;
     });
@@ -80,7 +80,7 @@ const bare = (src, style) => { const i = document.createElement('img'); i.alt = 
 // blobs drift and return, so the loop has no jump
 const drift = (el, dx, s0 = 1, s1 = 1.15) => tr(el, [[0, { s: s0 }], [4, { x: dx, s: s1 }, 'io'], [8, { x: 0, s: s0 }, 'io']]);
 const pop = (el, at, from = { y: 50, s: .9 }, outAt = 7.0) => tr(el, [[at, { ...from, o: 0 }], [at + .65, { x: 0, y: 0, r: from.r2 || 0, s: 1, o: 1 }, 'back'], ...out(outAt)]);
-const slideIn = (im, at, w) => tr(im, [[at, { x: w }], [at + .5, { x: 0 }, 'liquid']]);
+const slideIn = (im, at, w) => tr(im, [[at, { x: w }], [at + .5, { x: 0 }, 'glide']]);
 const fade = (im, at) => tr(im, [[at, { o: 0 }], [at + .35, { o: 1 }, 'io']]);
 const win = (parent, srcs, style, url) => {
   const w = mk(parent, 'win', `<div class="bar"><i style="left:16px"></i><i style="left:34px"></i><i style="left:52px"></i><b>${url || ''}</b></div>`, style);
@@ -105,9 +105,9 @@ const COVERS = {
 
     const { w, imgs: [list, review] } = win(null, ['src/mmt-list.webp', 'src/mmt-review.webp'], 'left:70px;top:150px', 'goibibo.com/bus');
     tr(w, [[0, { y: 90, o: 0, s: .93 }], [1, { y: 0, o: 1, s: 1 }], [4.6, {}], [5.6, { x: -40, s: .94, o: .9 }], ...out(7.0).map(k => [k[0], { ...k[1], x: -40, s: k[1].s || .94 }, k[2]])]);
-    tr(list, [[1.1, { y: 0 }], [2.3, { y: -60 }, 'io'], [2.72, {}], [3.3, { x: -260, o: .35 }, 'liquid']]);
+    tr(list, [[1.1, { y: 0 }], [2.3, { y: -60 }, 'io'], [2.72, {}], [3.3, { x: -260, o: .35 }, 'glide']]);
     review.style.left = '0';
-    tr(review, [[2.75, { x: 860 }], [3.45, { x: 0 }, 'liquid'], [3.8, { y: 0 }], [5.0, { y: -150 }, 'io']]);
+    tr(review, [[2.75, { x: 860 }], [3.45, { x: 0 }, 'glide'], [3.8, { y: 0 }], [5.0, { y: -150 }, 'io']]);
 
     // the click lands on Select seat
     pointer([[1.2, { x: 980, y: 860, o: 0 }], [1.5, { o: 1 }], [2.5, { x: 392, y: 400 }, 'io'], [3.0, {}], [3.7, { x: 560, y: 900, o: 0 }, 'in']], [2.62], '#2276e3');
@@ -124,7 +124,7 @@ const COVERS = {
 
     // mobile: airport pick-up flow, the frame sized to the screenshot so nothing is cropped
     const m = phone(['src/mmt-m1.webp', 'src/mmt-m2.webp', 'src/mmt-m3.webp'], 850, 230, 1.776);
-    tr(m.p, [[5.2, { y: 700, o: 0 }], [5.3, { o: 1 }, 'lin'], [6.0, { y: 0 }, 'liquid'], ...out(7.0)]);
+    tr(m.p, [[5.2, { y: 700, o: 0 }], [5.3, { o: 1 }, 'lin'], [6.0, { y: 0 }, 'glide'], ...out(7.0)]);
     m.imgs.forEach((im, i) => { if (i) slideIn(im, 5.75 + i * .5, m.sw); });
   },
 
@@ -142,7 +142,7 @@ const COVERS = {
     tr(C.p, [[0, { y: 160, o: 0, s: .9 }], [.9, { y: 0, o: 1, s: 1 }], ...out(7.0)]);
     tr(L.imgs[0], [[1.6, { y: 0 }], [3.2, { y: -60 }, 'io'], [4.6, { y: 0 }, 'io']]);
     // the poll arrives as a bottom sheet
-    tr(C.imgs[1], [[2.2, { y: 600 }], [2.95, { y: 0 }, 'liquid']]);
+    tr(C.imgs[1], [[2.2, { y: 600 }], [2.95, { y: 0 }, 'glide']]);
 
     pointer([[1.3, { x: 700, y: 900, o: 0 }], [1.6, { o: 1 }], [2.1, C.at(.66, .84), 'io'], [2.6, {}], [3.4, C.at(.38, .69), 'io'], [3.9, {}], [4.4, { x: 700, y: 920, o: 0 }, 'in']], [2.15, 3.45], '#fff');
 
@@ -217,7 +217,7 @@ const COVERS = {
     const a = stat('left:60px;top:650px;--c:#002e6e');
     a.sub.textContent = 'drop-off after pay-first onboarding';
     pop(a.el, 3.8);
-    hooks.push(t => { const k = E.liquid(clamp((t - 4.0) / 1.3)); a.b.textContent = t < 4.0 ? '34%' : '34% → ' + Math.round(34 - 22 * k) + '%'; });
+    hooks.push(t => { const k = E.glide(clamp((t - 4.0) / 1.3)); a.b.textContent = t < 4.0 ? '34%' : '34% → ' + Math.round(34 - 22 * k) + '%'; });
     pop(mk(null, 'pill', '100M+ monthly users', 'left:800px;top:110px;background:#002e6e;color:#fff'), 4.4, { x: 60 });
   },
 
@@ -412,7 +412,7 @@ const COVERS = {
     tr(list, [[0, { y: 100, o: 0, s: .95 }], [.85, { y: 0, o: 1, s: 1 }], ...out(7.0)]);
     const rows = [...list.querySelectorAll('.row')];
     [1.3, 1.75, 2.2, 2.65].forEach((at, i) => hooks.push(t => {
-      const k = E.liquid(clamp((t - at) / .4)); rows[i].querySelector('.box').classList.toggle('on', t >= at);
+      const k = E.glide(clamp((t - at) / .4)); rows[i].querySelector('.box').classList.toggle('on', t >= at);
       rows[i].querySelector('.strike').style.width = 120 * k + 'px'; rows[i].querySelector('b').style.opacity = 1 - .55 * k;
     }));
     const P = phone(['src/sb-8.webp', 'src/sb-7.webp'], 560, 150, 2.1);

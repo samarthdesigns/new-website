@@ -2,7 +2,7 @@
    Click / Enter / Space spins it, flashes, then its light floods the page dark and the
    recap video plays in a boxed overlay. Video is only fetched on that first click. */
 (() => {
-  const hero = document.querySelector('.pg-home .hero');
+  const hero = document.querySelector('.pg-home .intro');
   if (!hero) return;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const VIDEO = 'assets/video/recap-2026.mp4?v=9', POSTER = 'assets/img/recap-2026-poster.jpg?v=9';
@@ -114,7 +114,7 @@
   /* ---------- open / close ---------- */
   let isOpen = false, busy = false, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const outside = [document.querySelector('main'), document.querySelector('.navbar'), document.querySelector('footer')].filter(Boolean);
+  const outside = [document.querySelector('main'), document.querySelector('.masthead'), document.querySelector('footer')].filter(Boolean);
   const lock = on => {
     document.documentElement.classList.toggle('recap-lock', on);
     if (window.SN && SN.lenis) on ? SN.lenis.stop() : SN.lenis.start();
@@ -133,7 +133,7 @@
   };
   const reveal = () => {
     ov.classList.add('is-show');
-    video.muted = false;
+    video.quiet = false;
     try { video.currentTime = 0; } catch (_) {}
     const p = video.play(); if (p) p.catch(() => {});   /* if blocked, the native controls are right there */
     closeBtn.focus({preventScroll: true});
@@ -145,7 +145,7 @@
     isOpen = busy = true;
     ensureVideo();
     /* unlock playback inside the click (Safari): start muted, pause until the box is shown */
-    video.muted = true;
+    video.quiet = true;
     const u = video.play(); if (u) u.then(() => { if (!ov.classList.contains('is-show')) video.pause(); }).catch(() => {});
     if (window.umami && umami.track) try { umami.track('recap-open'); } catch (_) {}
     aim(); lock(true);

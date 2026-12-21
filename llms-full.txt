@@ -2394,7 +2394,7 @@ Works with Google Meet in Chrome, Brave and Edge. Not affiliated with Google.
 ## ThumbLock: An Android Lock Screen for One Thumb | Side Project by Samarth Nayyar
 
 URL: https://samarthnayyar.com/fun/thumblock
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 Summary: ThumbLock is an Android lock screen you can run with one thumb. Swipe up for apps, down for notifications, side to side for AI. Currently in testing on Android.
 
@@ -2480,4 +2480,4 @@ ThumbLock 0.2.2 is in testing on Android. I plan to release it publicly after I 
 
 [Message me on LinkedIn ↗](<https://www.linkedin.com/in/samarthnayyar>)
 
-It runs on Android 10 and newer. There is no Play Store link or release date yet.
+It runs on Android 10 and newer. There is no Play Store link or release date yet. [Privacy policy](</fun/thumblock-privacy.html>).

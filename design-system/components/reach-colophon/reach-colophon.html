@@ -1,0 +1,106 @@
+<div class="footer-demo">
+  <section class="reach ruled">
+    <div class="reach__in">
+      <h2 class="headline">Always up for a conversation about UX, design systems or AI-native tooling</h2>
+      <div class="links">
+        <a href="mailto:contact@samarthnayyar.com">Get in touch</a>
+        <a href="/case-studies.html">View All Projects</a>
+        <a href="/assets/Samarth-Nayyar-Resume.pdf">Download Resume</a>
+      </div>
+    </div>
+  </section>
+  <footer class="colophon">
+    <p class="colophon__line">&copy; 2026 Samarth Nayyar. Designed and built by me, usually over coffee.</p>
+    <div class="colophon__base">
+      <span>San Francisco &middot; 1:30 PM</span>
+      <span class="colophon__links">
+        <a href="https://www.linkedin.com/in/samarthnayyar" rel="me noopener" target="_blank">LinkedIn</a>
+        <a href="https://github.com/samarthdesigns" rel="me noopener" target="_blank">GitHub</a>
+        <a href="mailto:contact@samarthnayyar.com" rel="me">Email</a>
+        <a href="/resume.html">Resume</a>
+      </span>
+      <a class="colophon__up" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+</div>
+
+<style>
+.footer-demo {
+  --bg: #f6f6f4;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.reach { padding: 56px 24px; border-bottom: 1px solid var(--line); }
+.reach__in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.reach .headline { font: 400 clamp(28px, 4vw, 42px)/1.2 var(--head); max-width: 720px; margin: 0; }
+.links {
+  margin-top: 36px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--line);
+  width: min(619px, 100%);
+}
+.links a {
+  position: relative;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.5s var(--glide);
+}
+.links a + a { border-left: 1px solid var(--line); }
+.links a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--forest);
+  clip-path: ellipse(70% 0% at 50% 100%);
+  transition: clip-path 0.85s var(--glide);
+}
+.links a:hover { color: #ffffff; }
+.links a:hover::before { clip-path: ellipse(115% 125% at 50% 100%); }
+.colophon { padding: 36px 24px 28px; text-align: center; }
+.colophon__line { margin: 0 auto; max-width: 622px; font-size: 17px; }
+.colophon__base {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 1206px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+  border-top: 1px solid var(--line);
+}
+.colophon__links { display: flex; gap: 24px; }
+.colophon__base a { color: inherit; text-decoration: none; transition: color 0.3s var(--glide); }
+.colophon__base a:hover { color: var(--ink); }
+.links a:focus-visible, .colophon__base a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .links { grid-auto-flow: row; }
+  .links a + a { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .colophon__base { flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .colophon__links { order: -1; width: 100%; justify-content: center; }
+}
+</style>

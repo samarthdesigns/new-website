@@ -1,0 +1,81 @@
+<div class="sidebar-demo">
+  <aside class="maside">
+    <div class="aside-stick">
+      <nav class="mindex" aria-label="Case study sections">
+        <span class="kicker hd">Contents</span>
+        <a class="ni main" href="#top"><span class="no">|-</span><span>AI Native Design System</span><i class="prog" style="transform:scaleX(1)"></i></a>
+        <a class="ni is-on" href="#tldr"><span class="no">00</span><span>TLDR</span><i class="prog" style="transform:scaleX(0.65)"></i></a>
+        <a class="ni" href="#s1"><span class="no">01</span><span>The Problem</span><i class="prog"></i></a>
+        <a class="ni" href="#s3"><span class="no">02</span><span>Research</span><i class="prog"></i></a>
+      </nav>
+      <nav class="mindex mothers" aria-label="Other case studies">
+        <span class="kicker hd">Case Studies</span>
+        <a class="ni is-on" href="/case-studies/ai-native-design-system.html"><span class="no">01</span><span>AI Native Design System</span></a>
+        <a class="ni" href="/case-studies/paytm-chat.html"><span class="no">02</span><span>Paytm Chat</span></a>
+        <a class="ni" href="/case-studies/makemytrip.html"><span class="no">03</span><span>MakeMyTrip</span></a>
+      </nav>
+    </div>
+  </aside>
+</div>
+
+<style>
+.sidebar-demo {
+  --bg: #f6f6f4;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: 28px;
+}
+.maside { width: min(270px, 100%); border-right: 1px solid var(--line); padding-right: 28px; }
+.mindex { display: flex; flex-direction: column; }
+.mindex .hd { padding-bottom: 12px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); }
+.ni {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--mut);
+  text-decoration: none;
+  transition: color 0.3s var(--glide);
+}
+.mindex .ni:last-child { border-bottom: 1px solid var(--line); }
+.ni .no { font-variant-numeric: tabular-nums; }
+.ni:hover, .ni.is-on, .ni.main { color: var(--ink); }
+.ni:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.ni .prog {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--ink);
+}
+.mothers { margin-top: 24px; opacity: 0.55; transition: opacity 0.5s var(--glide); }
+.mothers:hover, .mothers:focus-within { opacity: 1; }
+.mothers .hd { color: var(--mut); }
+.mothers .ni { font-size: 12px; padding: 4px 0; }
+.mothers .ni.is-on { color: var(--ink); font-weight: 500; }
+.mothers .ni.is-on .no { color: var(--forest); }
+.mothers .ni.is-on span + span::after {
+  content: "";
+  display: inline-block;
+  width: 5.4px;
+  height: 5.4px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: var(--forest);
+  vertical-align: middle;
+}
+</style>

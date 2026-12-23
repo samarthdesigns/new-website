@@ -1,0 +1,23 @@
+{
+  "id": "reach-colophon",
+  "name": "Reach Band, Colophon & Resume Grid",
+  "category": "Footer & CV",
+  "source": ["assets/css/base.css", "assets/css/resume.css", "index.html", "resume.html"],
+  "tokens": ["--head", "--tech", "--sans", "--line", "--ink", "--mut", "--forest", "--glide"],
+  "variants": ["standard-footer", "resume-2col-grid", "print-cv"],
+  "slots": ["closing_headline", "cta_strip", "colophon_note", "san_francisco_clock", "social_links"],
+  "required_aria": ["rel='me noopener' on external profile links", "hidden decorative arrow icon"],
+  "reduced_motion": "Disables liquid CTA rise and back-to-top anchor smooth scrolling.",
+  "forbidden_patterns": [
+    "multi-column dark SaaS mega-footer",
+    "nav masthead or scroll telemetry in print CSS on resume.html"
+  ],
+  "do": [
+    "Stack .colophon__links at full width above copyright/clock on <= 640px viewports",
+    "Hide fixed chrome in @media print for resume.html"
+  ],
+  "dont": [
+    "Drop horizontal rules around .rs-role rows or .colophon__base",
+    "Hardcode static SF time when base.js [data-clock] is loaded"
+  ]
+}

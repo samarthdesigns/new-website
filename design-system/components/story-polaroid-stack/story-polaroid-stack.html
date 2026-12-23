@@ -1,0 +1,110 @@
+<div class="story-demo">
+  <section class="xch">
+    <div class="xmedia">
+      <div class="xcollage n2">
+        <figure class="pol p0"><div class="pol__img">Photo 1 (uncropped)</div></figure>
+        <figure class="pol p1"><div class="pol__img">Photo 2 (uncropped)</div></figure>
+      </div>
+    </div>
+    <div class="xtext">
+      <span class="xkick">Chapter 03</span>
+      <h2 class="xh"><span class="hv">Stepping into</span> <span class="sf">Communities</span></h2>
+      <p>Getting involved in projects with developers and seniors to venture into UI/UX and design systems.</p>
+    </div>
+  </section>
+  <section class="xdark xproj">
+    <div class="xslide">
+      <div class="xslide__img">White Card Preview</div>
+      <div class="xslide__cap">
+        <b>Hope House</b>
+        <small>Anonymous Q&amp;A app for adolescents</small>
+      </div>
+    </div>
+    <div class="xcap">
+      <h3 class="t">Cultivating Hope</h3>
+      <p class="d">Dark spotlight band contrasting white showcase cards against --ink canvas.</p>
+      <a class="cta" href="/case-studies/hope-house.html">Open Hope House</a>
+    </div>
+  </section>
+</div>
+
+<style>
+.story-demo {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.65);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --tech: "Geist Mono", ui-monospace, monospace;
+  --sans: "Manrope", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.xch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 40px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.xmedia { display: grid; place-items: center; }
+.xcollage { position: relative; width: min(100%, 340px); height: 220px; }
+.pol {
+  position: absolute;
+  margin: 0;
+  background: #ffffff;
+  padding: 10px 10px 28px;
+  border: 1px solid var(--line);
+  width: 58%;
+}
+.pol.p0 { left: 0; top: 8px; transform: rotate(-6deg); }
+.pol.p1 { right: 0; top: 38px; transform: rotate(5deg); }
+.pol__img { aspect-ratio: 4 / 3; background: var(--chip-bg); display: grid; place-items: center; font-size: 12px; color: var(--mut); }
+.xtext { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.xkick { font-size: 12px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--mut); }
+.xh { margin: 0; font-size: 34px; line-height: 1.15; }
+.hv { font-family: var(--tech); font-weight: 400; }
+.sf { font-family: var(--head); font-weight: 400; }
+.xtext p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mut); max-width: 40ch; }
+.xdark {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 40px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.xslide {
+  background: #ffffff;
+  color: var(--ink);
+  padding: 14px 14px 20px;
+  max-width: 300px;
+  margin: 0 auto;
+  width: 100%;
+}
+.xslide__img { aspect-ratio: 4 / 3; background: var(--chip-bg); display: grid; place-items: center; font-size: 12px; color: var(--mut); }
+.xslide__cap { padding-top: 14px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.xslide__cap small { color: var(--mut); }
+.xcap .t { font: 400 28px/1.2 var(--head); margin: 0 0 10px; }
+.xcap .d { margin: 0 0 18px; color: rgba(255, 255, 255, 0.72); font-size: 15px; }
+.xdark .cta {
+  display: inline-grid;
+  place-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.xdark .cta:focus-visible { outline: 2px solid #8fc182; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .xch, .xdark { grid-template-columns: 1fr; }
+}
+</style>

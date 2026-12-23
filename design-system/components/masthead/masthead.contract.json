@@ -1,0 +1,24 @@
+{
+  "id": "masthead",
+  "name": "Masthead & Pill Navigation",
+  "category": "Navigation",
+  "source": ["assets/css/base.css", "assets/js/base.js"],
+  "tokens": ["--bg", "--chip-bg", "--ink", "--forest", "--gold", "--line", "--head", "--sans", "--page-w", "--edge", "--glide"],
+  "variants": ["default", "stuck", "music-playing", "mobile-bottom-dock"],
+  "slots": ["brand_link", "primary_tabs", "music_control"],
+  "required_aria": ["nav[aria-label='Primary']", "aria-current='page' on active route", "aria-pressed on .mast__tune"],
+  "reduced_motion": "Equalizer animation disabled; sticky rule fade and tab transitions set to immediate swap.",
+  "forbidden_patterns": [
+    "search bar inside top nav",
+    "drop shadows on nav wrapper",
+    "animating padding or margin on scroll lock (see GAP-001)"
+  ],
+  "do": [
+    "Keep 4 concise routes inside .mast__tabs",
+    "Float .mast__tabs at the bottom center below 900px viewport width"
+  ],
+  "dont": [
+    "Add nested dropdowns to main route links",
+    "Expose audio playback automatically on initial load without user toggle"
+  ]
+}

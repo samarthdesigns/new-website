@@ -1,0 +1,24 @@
+{
+  "id": "craft-card",
+  "name": "Craft Matrix Card",
+  "category": "Feature Grid",
+  "source": ["assets/css/home.css", "assets/js/home.js", "link-service/apps-shell.css"],
+  "tokens": ["--line", "--bg2", "--chip-bg", "--chip-bg-2", "--forest", "--ink", "--mut", "--mut-2", "--sans", "--tech", "--glide"],
+  "variants": ["2-column", "3-column", "launcher-card"],
+  "slots": ["icon_tile", "ordinal_number", "title", "body_copy", "tools_note", "proof_stat"],
+  "required_aria": ["aria-hidden='true' on decorative stroke SVG"],
+  "reduced_motion": "Disables radial hover spotlight, tilt transform, and icon rotation.",
+  "forbidden_patterns": [
+    "resting drop shadow",
+    "rounded card container radius > 0px",
+    "nesting clickable links inside interactive cards"
+  ],
+  "do": [
+    "Pin .craft__stat to the bottom using margin-top: auto",
+    "Keep collapsed 1px hairline borders across cells"
+  ],
+  "dont": [
+    "Truncate proof stats across multiple wrapped digits",
+    "Exceed 44ch line length inside 2-column descriptions"
+  ]
+}

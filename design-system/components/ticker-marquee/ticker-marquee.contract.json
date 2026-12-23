@@ -1,0 +1,24 @@
+{
+  "id": "ticker-marquee",
+  "name": "Skills & Employer Ticker Marquee",
+  "category": "Continuous Motion",
+  "source": ["assets/css/home.css", "assets/css/story.css", "assets/js/home.js"],
+  "tokens": ["--tech", "--ink", "--forest", "--line"],
+  "variants": ["skills-band", "employer-logo-row", "story-mixed-band"],
+  "slots": ["items", "separator"],
+  "required_aria": ["aria-hidden='true' on duplicate rail set and decorative tickers", "explicit aria-label on clickable .xband links"],
+  "reduced_motion": "Stops keyframe transform, hides cloned duplicate set, and wraps items statically.",
+  "forbidden_patterns": [
+    "animating left or margin properties instead of transform",
+    "unwrapped overflowing text under reduced motion",
+    "reading duplicated marquee phrases twice to screen readers"
+  ],
+  "do": [
+    "Pause continuous motion on hover",
+    "Use GPU transform: translate3d(-50%, 0, 0) for seamless 2-set wrap"
+  ],
+  "dont": [
+    "Place interactive form controls inside a moving marquee",
+    "Omit soft linear mask edges on horizontal logo rails"
+  ]
+}

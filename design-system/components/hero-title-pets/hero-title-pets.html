@@ -1,0 +1,80 @@
+<section class="intro demo-hero">
+  <p class="intro__line">
+    7+ years fueled by home-brewed coffee
+    <button class="ltag" type="button" data-joke="Pourover count resets every morning at 6 AM"><span aria-hidden="true" class="ltag__i">☕</span> <b>3</b> today</button>
+    and too many running shoes
+    <button class="ltag" type="button" data-joke="Tracked across Strava & Nike Run Club"><span aria-hidden="true" class="ltag__i">👟</span> <b>1,284</b> km</button>,
+    I build things people (&amp; designers) actually enjoy using.
+  </p>
+  <div class="intro__title-row">
+    <h1 class="intro__title">
+      <span class="sr-only">Samarth Nayyar, Product Designer &amp; Design Engineer</span>
+      <span aria-hidden="true" class="tline is-on">Design Engineer</span>
+    </h1>
+  </div>
+</section>
+
+<style>
+.demo-hero {
+  --bg: #f6f6f4;
+  --ink: #141414;
+  --muted: #525252;
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 56px 32px 48px;
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.demo-hero .intro__line {
+  font: 400 24px/1.5 var(--sans);
+  max-width: 468px;
+  margin: 0 0 44px;
+  color: var(--ink);
+}
+.demo-hero .ltag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0 0.05em;
+  padding: 0.16em 0.55em 0.16em 0.45em;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  font: 400 0.6em/1.2 var(--sans);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.3s var(--glide), border-color 0.3s var(--glide), color 0.3s var(--glide);
+}
+.demo-hero .ltag b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.demo-hero .ltag:hover,
+.demo-hero .ltag:focus-visible {
+  background: #ffffff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.demo-hero .ltag:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.demo-hero .intro__title {
+  margin: 0;
+  font: 500 clamp(44px, 9vw, 132px)/0.95 var(--head);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.demo-hero .sr-only {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+}
+</style>

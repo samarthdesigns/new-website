@@ -1,0 +1,23 @@
+{
+  "id": "case-sidebar-readout",
+  "name": "Case Study Sidebar, Readout & Hover Tag",
+  "category": "Navigation & Telemetry",
+  "source": ["assets/css/cs.css", "assets/css/base.css", "assets/js/base.js", "assets/js/cs.js"],
+  "tokens": ["--line", "--ink", "--forest", "--mut", "--glide"],
+  "variants": ["sticky-toc", "scroll-readout", "pointer-hover-tag"],
+  "slots": ["contents_links", "sibling_case_studies", "progress_line"],
+  "required_aria": ["aria-label on nav elements", "aria-hidden='true' on decorative .readout and .hover-tag"],
+  "reduced_motion": "Disables hover-tag smooth tracking, opacity fades, and progress fill tweening.",
+  "forbidden_patterns": [
+    "animating width for section scroll progress (must use transform: scaleX)",
+    "rendering .readout or .hover-tag on small touch screens"
+  ],
+  "do": [
+    "Dim .mothers secondary list to 0.55 opacity until hover or keyboard focus",
+    "Hide .maside cleanly below 900px viewport width"
+  ],
+  "dont": [
+    "Duplicate interactive click handlers across telemetry elements",
+    "Allow sticky column to clip under .masthead"
+  ]
+}

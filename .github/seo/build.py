@@ -73,7 +73,7 @@ PERSON = {
                "https://github.com/samarthdesigns"],
 }
 
-SKIP_PREFIX = ("_", "n/", "covers/", "interviews/", "nda/", "framerusercontent.com/", ".")
+SKIP_PREFIX = ("_", "n/", "covers/", "interviews/", "nda/", "framerusercontent.com/", "design-system/", ".")
 
 
 def git_date(path, first=False):

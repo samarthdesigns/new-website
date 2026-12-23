@@ -1,0 +1,24 @@
+{
+  "id": "ui-artifact-sandbox",
+  "name": "Interactive UI Artifact Sandbox",
+  "category": "Embedded Demo Engine",
+  "source": ["assets/css/ui-art.css", "assets/js/ui-art.js"],
+  "tokens": ["--chip-bg", "--ink", "--forest", "--ok-bg", "--hot", "--glide"],
+  "variants": ["voyage-research", "voyage-v1", "voyage-demos", "voyage-contract", "voyage-ai", "paytm-chat"],
+  "slots": ["sandbox_header", "device_or_window_stage", "replay_button", "interactive_tabs"],
+  "required_aria": ["role='group' with descriptive aria-label on .ua", "native button controls with focus rings"],
+  "reduced_motion": "Applies .ua-still static end-state and suspends simulated typing/taps.",
+  "forbidden_patterns": [
+    "hard pixel widths breaking 375px viewports",
+    "un-pausable autoplay fighting user clicks",
+    "outer container shadows"
+  ],
+  "do": [
+    "Scale simulated interfaces cleanly via --ua-fs in em units",
+    "Always expose a manual Replay button when choreographed sequence completes"
+  ],
+  "dont": [
+    "Nest real page links or forms inside simulated device chrome",
+    "Leave decorative taps active in reduced-motion mode"
+  ]
+}

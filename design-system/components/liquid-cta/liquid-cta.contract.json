@@ -1,0 +1,24 @@
+{
+  "id": "liquid-cta",
+  "name": "Liquid Fill CTA, Buttons & Chips",
+  "category": "Actions & Metadata",
+  "source": ["assets/css/base.css", "link-service/apps-shell.css"],
+  "tokens": ["--forest", "--ink", "--line", "--chip-bg", "--chip-bg-2", "--r-chip", "--r-chip-hover", "--r-pill", "--glide", "--expo"],
+  "variants": ["ruled-cta", "on-ink", "pill-solid", "pill-line", "tag-chip"],
+  "slots": ["cta_items", "pill_buttons", "chips"],
+  "required_aria": ["clear descriptive label text", "2px focus-visible ring using --forest"],
+  "reduced_motion": "Disables ellipse rise clip-path animation and pill transform transitions.",
+  "forbidden_patterns": [
+    "hover box-shadow glow on buttons",
+    "vertical bounce hover on static non-button chips",
+    "overlapping text inside collapsed border rows"
+  ],
+  "do": [
+    "Stack .links rows vertically under 900px with top borders",
+    "Use aria-hidden on arrow glyphs inside buttons"
+  ],
+  "dont": [
+    "Mix serif headlines inside button labels",
+    "Override contrast below 4.5:1 between hover fill and ink"
+  ]
+}

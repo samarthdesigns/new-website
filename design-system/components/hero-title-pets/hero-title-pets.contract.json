@@ -1,0 +1,24 @@
+{
+  "id": "hero-title-pets",
+  "name": "Hero Title Swap & Pixel Pets",
+  "category": "Hero & Signature",
+  "source": ["assets/css/home.css", "assets/js/home.js"],
+  "tokens": ["--bg", "--ink", "--muted", "--line", "--head", "--sans", "--tech", "--glide"],
+  "variants": ["design-engineer-default", "product-designer-swap", "mobile-stacked"],
+  "slots": ["intro_line", "metric_tags", "role_display_title", "pets_layer"],
+  "required_aria": ["sr-only plain text h1 for screen readers", "aria-hidden='true' on decorative glyph spans and .pets layer"],
+  "reduced_motion": "Stops animated sprite bobbing and fades role swap via opacity only.",
+  "forbidden_patterns": [
+    "italics on Bricolage Grotesque display letters",
+    "unaccessible animated text without sr-only equivalent",
+    "translating static tags vertically on hover (see GAP-003)"
+  ],
+  "do": [
+    "Keep tabular-nums on numeric coffee and running metrics",
+    "Stack the two title words vertically below 600px width"
+  ],
+  "dont": [
+    "Cover or clip glyph ascenders with tight overflow masks",
+    "Run pet animation loops while hero is scrolled offscreen (use SN.watch)"
+  ]
+}

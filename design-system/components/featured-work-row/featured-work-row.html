@@ -1,0 +1,166 @@
+<article class="proj ruled" data-hover-tag="Open">
+  <div class="proj__layout">
+    <div class="proj__side">
+      <div class="proj__summary">
+        <h3 class="proj__name"><a href="/case-studies/ai-native-design-system.html">AI Native Design System</a> <span class="ai-tag">AI-assisted</span></h3>
+        <p class="quiet">Pitch demos were rebuilt from zero every time. As the sole designer, I built the system behind $500M+ in deals.</p>
+      </div>
+      <a class="proj__go" href="/case-studies/ai-native-design-system.html">Open <span aria-hidden="true">-&gt;</span></a>
+    </div>
+    <div class="proj__centre">
+      <div class="proj__shot" aria-hidden="true">
+        <div class="proj__placeholder">4:3 Cover Reel Frame</div>
+      </div>
+    </div>
+    <div class="proj__side">
+      <span class="proj__idx">(01)</span>
+      <div class="chips">
+        <span class="chip">Design Systems</span>
+        <span class="chip">Agent workflows</span>
+        <span class="chip">UX Design</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+.proj {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  padding: 56px 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+.proj__layout {
+  --col-gap: clamp(28px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: minmax(0, 300fr) minmax(0, 580fr) minmax(0, 300fr);
+  column-gap: var(--col-gap);
+  max-width: 1206px;
+  margin: 0 auto;
+}
+.proj__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+.proj__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.proj__name {
+  margin: 0;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.proj__name a {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor 0 0);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1px;
+  transition: background-size 0.6s var(--glide);
+}
+.proj:hover .proj__name a {
+  background-size: 100% 1px;
+}
+.proj__name a:focus-visible,
+.proj__go:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+.quiet {
+  margin: 0;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ai-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font: 600 9px/1.4 var(--sans);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: #fbeef1;
+  color: #a8475b;
+}
+.proj__go {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.proj__idx {
+  font-weight: 500;
+  font-size: 13px;
+  align-self: flex-end;
+  color: var(--mut);
+}
+.proj__centre {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.proj__centre::before,
+.proj__centre::after {
+  content: "";
+  position: absolute;
+  inset-block: -56px;
+  border-left: 1px solid var(--line);
+}
+.proj__centre::before { left: calc(var(--col-gap) / -2); }
+.proj__centre::after { right: calc(var(--col-gap) / -2); }
+.proj__shot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--chip-bg);
+  display: grid;
+  place-items: center;
+  color: var(--mut);
+  font-size: 13px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5.4px;
+}
+.chip {
+  height: 29px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: var(--chip-bg);
+  font-size: 13px;
+  color: rgba(20, 20, 20, 0.72);
+}
+@media (max-width: 900px) {
+  .proj__layout { grid-template-columns: 1fr; row-gap: 24px; }
+  .proj__centre { order: -1; }
+  .proj__centre::before, .proj__centre::after { display: none; }
+  .proj__side:last-child { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  .chips { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj__name a { transition: none; }
+}
+</style>

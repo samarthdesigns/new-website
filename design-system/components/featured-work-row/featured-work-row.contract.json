@@ -1,0 +1,24 @@
+{
+  "id": "featured-work-row",
+  "name": "Featured Work Row",
+  "category": "Case Showcase",
+  "source": ["assets/css/home.css", "assets/js/base.js"],
+  "tokens": ["--bg", "--line", "--chip-bg", "--ink", "--mut", "--hot-bg", "--hot", "--glide", "--page-w"],
+  "variants": ["ai-assisted", "standard", "mobile-reordered"],
+  "slots": ["title_link", "ai_tag", "summary", "action_link", "cover_media", "index_label", "chips"],
+  "required_aria": ["tabindex='-1' aria-hidden='true' on duplicate decorative media link"],
+  "reduced_motion": "Disables streaming video auto-play, image zoom, and rule clip sweep.",
+  "forbidden_patterns": [
+    "nested anchor elements",
+    "box shadow around .proj__shot",
+    "missing AI-assisted badge on AI projects"
+  ],
+  "do": [
+    "Use 4:3 aspect ratio with poster image beneath lazy video",
+    "Keep outcome figures explicit in the 1-2 sentence summary"
+  ],
+  "dont": [
+    "Remove vertical column hairlines on desktop",
+    "Wrap index label above summary on desktop"
+  ]
+}

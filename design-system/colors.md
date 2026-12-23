@@ -1,17 +1,19 @@
 # Colors
 
+All values below match `tokens.json`, `assets/css/base.css`, `assets/css/cs.css`, `assets/css/cs-viz.css`, and `link-service/apps-shell.css`.
+
 ## Light Theme (Portfolio Canonical, `assets/css/base.css`)
 
 | Token | Hex / Value | Role | Notes |
 | --- | --- | --- | --- |
 | `--bg` | `#f6f6f4` | Primary paper canvas | Warm off-white background |
-| `--bg2` | `#fafafa` | Elevated hover surface | Used on `.craft:hover`, table rows |
-| `--chip-bg` | `#ebebe7` | Chip / pill / media tile rest | Also `--tile` in tools |
-| `--chip-bg-2` | `#dcdcd6` | Chip / pill hover | Also `--tile-2` in tools |
-| `--ink` | `#141414` | Primary text & active fills | `17.03:1` on `--bg` |
+| `--bg2` | `#fafafa` | Hover wash | `.craft:hover`, `.wrow:hover`, `.mtable tr` |
+| `--chip-bg` | `#ebebe7` | Chip / pill / media tile rest | Also `--tile` in tools & frames |
+| `--chip-bg-2` | `#dcdcd6` | Chip / pill hover | Hover shift for tags |
+| `--ink` | `#141414` | Primary ink & active fills | `17.03:1` on `--bg` |
 | `--text` | `#4a4a4a` | Secondary body copy | `8.19:1` on `--bg` |
 | `--muted` / `--mut` | `#525252` / `rgba(20,20,20,.6)` | Captions, kickers, metadata | `#525252` is `7.22:1` on `--bg` |
-| `--mut-2` | `rgba(20,20,20,.5)` | Placeholders, secondary numbers | `>= 4.5:1` on `#f6f6f4` |
+| `--mut-2` | `rgba(20,20,20,.5)` | Placeholders, secondary indices | `>= 4.5:1` on `#f6f6f4` |
 | `--line` | `#d1d1d1` | Architectural 1px hairlines | Section & grid rules |
 | `--forest` | `#2b3d26` | Primary brand accent & fill | `10.79:1` on `--bg`; white text `11.8:1` |
 | `--pink` | `#e38f9f` | Selection highlight & accent | `::selection` background |
@@ -21,7 +23,7 @@
 
 ## Dark Theme (`/applications` & Personal Tools, Verified >= 4.5:1)
 
-Derived directly from inverting `--ink` (`#141414`) and `--bg` (`#f6f6f4`) while preserving the warm stone undertone and forest/pink/gold/blue accents. Every text pair below is mathematically verified at **>= 4.5:1** contrast.
+Derived directly from inverting `--ink` (`#141414`) and `--bg` (`#f6f6f4`) while preserving warm stone undertones and brand accents. Story's `.xdark` chapter section uses `#111111` background and `#ffffff` foreground.
 
 | Token | Hex | Role | Verified Contrast |
 | --- | --- | --- | --- |
@@ -41,7 +43,16 @@ Derived directly from inverting `--ink` (`#141414`) and `--bg` (`#f6f6f4`) while
 | `--blue` | `#8bb4e0` | External link / info accent | `8.73:1` on `--bg` |
 | `--gold` | `#fdb300` | Warm highlight / equalizer | `10.46:1` on `--bg` |
 
-## Semantic Item States (Link Saver & Mini-Apps)
+## Case-Study Data & Diagram Semantics (`cs.css`, `cs-viz.css`)
+
+| Token | Value | Role | Usage |
+| --- | --- | --- | --- |
+| `--ok` / `--ok-bg` | `#2b3d26` / `#edf3e8` | Automated / positive outcome | `.vz-tag.auto`, `.vz-wk`, `.vz-plus` |
+| `--hot` / `--hot-bg` | `#a8475b` / `#fbeef1` | AI / highlight marker | `.vz-tag.ai`, `.vz-tag.mark`, `.ai-tag` |
+| `--who` / `--who-bg` | `#274e7a` / `#e8eef5` | Human ownership / chart bar | `.vz-tag.h`, `.vz-fill` |
+| `--warn` / `--warn-bg` | `#b86e00` / `#fdf4e3` | Caution / partial state | Theme A/B/C verification demo |
+
+## Semantic Item States (`/applications/links`)
 
 | State | Dark Surface | Dark Foreground | Ratio | Light Surface | Light Foreground | Ratio |
 | --- | --- | --- | --- | --- | --- | --- |

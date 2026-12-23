@@ -1,0 +1,24 @@
+{
+  "id": "data-diagrams",
+  "name": "Data Diagrams, Viz & Compare Slider",
+  "category": "Visualization",
+  "source": ["assets/css/cs.css", "assets/css/cs-viz.css", "assets/js/cs.js"],
+  "tokens": ["--who", "--who-bg", "--ok", "--ok-bg", "--hot", "--hot-bg", "--line", "--rule", "--tech", "--expo"],
+  "variants": ["bars-viz", "calendar-dots", "node-flow", "hub-spokes", "compare-slider"],
+  "slots": ["diagram_header", "rows_or_bars", "legend_key"],
+  "required_aria": ["aria-label on figure.dg summarizing the visual insight", "range input keyboard access on .cmp__r"],
+  "reduced_motion": "Disables bar expansion tween and compare handle pulse ring.",
+  "forbidden_patterns": [
+    "raster SVG screenshots for simple metrics or flows",
+    "undocumented chart colors outside --who/--ok/--hot",
+    "missing legend or semantic distinction"
+  ],
+  "do": [
+    "Always encode roles/systems as blue (--who), outcomes green (--ok), friction pink (--hot)",
+    "Collapse side labels above bars under 560px viewport width"
+  ],
+  "dont": [
+    "Add drop shadows behind .dg diagram panels",
+    "Animate bar height/width continuously on hover"
+  ]
+}

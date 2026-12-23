@@ -1,0 +1,24 @@
+{
+  "id": "fun-carousel",
+  "name": "Fun Projects Carousel & Work Card",
+  "category": "Gallery & Media",
+  "source": ["assets/css/home.css", "assets/css/work.css", "assets/css/base.css", "assets/js/base.js"],
+  "tokens": ["--bg", "--chip-bg", "--line", "--forest", "--ink", "--mut", "--hot-bg", "--hot", "--sans", "--glide"],
+  "variants": ["horizontal-carousel", "work-index-3col", "next-case-studies"],
+  "slots": ["section_lede", "nav_buttons", "card_media", "card_title", "ai_tag", "card_summary"],
+  "required_aria": ["role='region'", "aria-roledescription='carousel'", "tabindex='0' on scroll track", "aria-label on prev/next arrows"],
+  "reduced_motion": "Disables hover media zoom, circular fill scaling, and smooth horizontal scroll.",
+  "forbidden_patterns": [
+    "resting drop shadow on .wcard",
+    "box border around .wcard outside Work Index or Story stack",
+    "fixed pixel card widths breaking 84% mobile peek"
+  ],
+  "do": [
+    "Expose next card peek at 84% flex-basis under 700px",
+    "Disable previous/next button cleanly at scroll track edges"
+  ],
+  "dont": [
+    "Crop interactive media previews awkwardly at top/bottom",
+    "Auto-scroll the card shelf without user gesture"
+  ]
+}

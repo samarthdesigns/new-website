@@ -1,49 +1,35 @@
 # Components
 
-All components follow the flat hairline aesthetic. Never add drop shadows to resting cards, chips, or table rows.
+All portfolio and `/applications` UI elements follow the flat hairline aesthetic. Never add drop shadows to resting cards, chips, or table rows.
 
-## 1. Masthead & Pill Navigation (`.masthead`, `.mast`)
-- 3-column grid: brand wordmark left (`--head`, `31px`), centered `.mast__tabs` pill track (`background: var(--chip-bg)`, `padding: 3.6px`, `border-radius: 899px`), action pill right (music toggle on public site; theme/lock/sign-out controls on `/applications`).
-- Active tab sits on a crisp pill (`#fff` on light, `--ink` or `--bg2` with `1px` border on dark).
-- On scroll (`scrollY > 8`), `.masthead.is-stuck` tightens top margin (`29px -> 11px`) and reveals a `1px solid var(--line)` bottom rule with `backdrop-filter: blur(9px)`.
-- On mobile (`<= 900px`), `.mast__tabs` floats at the bottom centered above safe-area inset.
+## Portfolio Website Components (`design-system/components/`)
 
-## 2. Password Gate
-- Centered minimal editorial gate (`width: min(380px, 100% - 2*var(--edge))`), `--mono` kicker above `--head` display title (`40px`–`47px`), one-line context copy.
-- Single pill or hairline password input (`height: 46px`), solid `--forest` / `--forest-fill` submit button (`height: 46px`), inline `role="alert"` error line below (never an alert box).
+Each website component below includes its **Context (`<slug>.md`)**, **Coded Component (`<slug>.html`)**, and **Agent Contract (`<slug>.contract.json`)**.
 
-## 3. Sticky App Toolbar (`.bar`)
-- Full-bleed `.ruled` band with `backdrop-filter: blur(11px)`.
-- **Search bar (`.search`):** Always visible, `height: 43px`, `border-radius: 899px`, `background: var(--chip-bg)`, left search icon, right `⌘K` / `/` keycap (`--mono`, `border: 1px solid var(--line-ui)`). Focus applies `1px` solid `--ink` ring.
-- **Quick-Save URL bar (Link Saver):** Single-line pill/hairline input (`Paste URL to save to Inbox...`) with `Save` CTA. No folder picker required at save time.
-- **Inline Status & Duplicate Hint:** Rendered directly beneath the quick-save bar (never a modal):
-  - Saved: `"Saved to Inbox · just now"`
-  - Duplicate: `"Already saved in <Folder> · Saved 2 min ago"` with `"Jump to link"` / `"Edit note"` inline actions.
+| # | Component | Category | Primary Sources | Folder |
+| --- | --- | --- | --- | --- |
+| 01 | Masthead & Pill Navigation | Navigation | `base.css`, `base.js` | [masthead](components/masthead/masthead.md) |
+| 02 | Hero Title Swap & Pixel Pets | Hero & Signature | `home.css`, `home.js` | [hero-title-pets](components/hero-title-pets/hero-title-pets.md) |
+| 03 | Craft Matrix Card | Feature Grid | `home.css`, `home.js` | [craft-card](components/craft-card/craft-card.md) |
+| 04 | Featured Work Row | Case Showcase | `home.css`, `base.js` | [featured-work-row](components/featured-work-row/featured-work-row.md) |
+| 05 | Fun Projects Carousel & Work Card | Gallery & Media | `home.css`, `work.css`, `base.js` | [fun-carousel](components/fun-carousel/fun-carousel.md) |
+| 06 | Skills & Employer Ticker Marquee | Continuous Motion | `home.css`, `base.css` | [ticker-marquee](components/ticker-marquee/ticker-marquee.md) |
+| 07 | Liquid Fill CTA, Buttons & Chips | Actions & Metadata | `base.css`, `home.css`, `cs.css` | [liquid-cta](components/liquid-cta/liquid-cta.md) |
+| 08 | Case Study Hero & Fact Table | Editorial Header | `cs.css` | [case-hero-facts](components/case-hero-facts/case-hero-facts.md) |
+| 09 | Case Study Sidebar, Readout & Hover Tag | Navigation & Telemetry | `cs.css`, `base.css`, `base.js`, `cs.js` | [case-sidebar-readout](components/case-sidebar-readout/case-sidebar-readout.md) |
+| 10 | TLDR Carousel & NDA Output Lock | Editorial Summary | `cs.css`, `cs.js`, `themes-demo.js` | [tldr-artifact-carousel](components/tldr-artifact-carousel/tldr-artifact-carousel.md) |
+| 11 | Data Diagrams, Viz & Compare Slider | Visualization | `cs.css`, `cs-viz.css`, `cs.js` | [data-diagrams](components/data-diagrams/data-diagrams.md) |
+| 12 | Interactive UI Artifact Sandbox | Embedded Demo Engine | `ui-art.css`, `ui-art.js` | [ui-artifact-sandbox](components/ui-artifact-sandbox/ui-artifact-sandbox.md) |
+| 13 | NDA Blurred Gate & Flip Reveal | Access Control | `nda.css`, `nda.js` | [nda-gate](components/nda-gate/nda-gate.md) |
+| 14 | Story Polaroid Collage & Dark Stack | Narrative Layout | `story.css`, `story.js` | [story-polaroid-stack](components/story-polaroid-stack/story-polaroid-stack.md) |
+| 15 | 12-Bit Comic Strip Player | Interactive Media | `strip.css`, `strip.js` | [comic-strip](components/comic-strip/comic-strip.md) |
+| 16 | Reach Band, Colophon & Resume Grid | Footer & CV | `home.css`, `resume.css` | [reach-colophon](components/reach-colophon/reach-colophon.md) |
 
-## 4. Segmented Control (`.seg` + `.seg__thumb`)
-- Mirrors `.mast__tabs` track with a sliding `.seg__thumb` (`transition: transform .6s var(--glide), width .6s var(--glide)`).
-- Used for **Grid / List** view toggle in `/applications/links` and `/tracker`.
+## Personal Mini-Apps Primitives (`link-service/apps-shell.css`)
 
-## 5. Hairline Grid Cards (`.crafts__grid`, `.cards`, Link Cards)
-- Built on `1px solid var(--line)` cell grids (`background: transparent` at rest, `var(--bg2)` hover wash via `::before`).
-- Link Saver Grid card anatomy:
-  1. **Thumbnail frame:** `aspect-ratio: 16/9` (`background: var(--chip-bg)`, `overflow: hidden`, clean monogram + domain fallback if no `og:image`). Never stretch or crop awkwardly; show domain favicon + hostname.
-  2. **Header:** Card title (`18px`–`20px`, weight `500`, animated underline on hover) + external open arrow (`↗`).
-  3. **One-line note:** Single clamped line (`-webkit-line-clamp: 1`) with inline click-to-edit.
-  4. **Tags:** `.chips` row (`height: 26px`–`29px`, `border-radius: 9px`, `background: var(--chip-bg)`).
-  5. **Footer / Status:** Folder badge + relative timestamp (`"Saved 2 min ago"`) + distinct visual state pill (`saved`, `duplicate`, `dead`).
-
-## 6. List View Rows
-- Hairline bottom border per row (`1px solid var(--line)`), `var(--bg2)` hover background.
-- Compact single-row layout: small thumbnail/favicon + title + domain + one-line note + folder/tag chips + state pill + `"Saved 2 min ago"`.
-
-## 7. Shallow Folders Rail (`<= 2` Levels) & Drag-and-Drop
-- Vertical list of collections: `All Links`, `Inbox` (default), `Dead Links`, then user folders (Level 1 root, Level 2 indented child; Level 3 disabled).
-- Dropping a dragged card or row onto a folder highlights its hairline border (`1px solid var(--forest)`) and moves it optimistically with an inline `"Moved to <Folder> · Undo"` toast.
-
-## 8. Slide-Over Drawer (`.drawer` + `.scrim`)
-- Right-aligned panel (`width: min(640px, 100%)`, `transform: translateX(100%) -> 0` over `0.8s var(--expo)`).
-- `<dl>` two-column hairline key/value metadata grid (`border-top: 1px solid var(--ink)`), inline note/tag/folder editor, page content snippet preview, and link health re-check trigger.
-
-## 9. Toasts (`.toasts`)
-- Bottom-centered pill (`border-radius: 899px`, `background: var(--ink)` on light, `--chip-bg` with `--line-ui` border on dark) with optional inline `Undo` button.
+Built directly on the same tokens, hairlines, and liquid transitions:
+- **Password Gate (`.pg-gate`):** `min(380px, 100%)` centered gate with pill password input and `--forest-fill` submit CTA.
+- **Sticky Search & Quick-Save Bar (`.quick`, `.search`):** Pill inputs (`16px` mobile font lock) with `⌘K` shortcut and inline `.quick-hint` save/duplicate feedback (never blocking modals).
+- **Segmented Toggle (`.seg` + `.seg__thumb`):** Grid/List and Assets/Folders/Gaps view switchers.
+- **Hairline Link Cards & List Rows (`.lgrid`, `.llist`):** `0px` radius `1px solid var(--line)` matrix, `16:10` uncropped fallback thumbs, inline click-to-edit notes, persistent `.tpick` tag picker.
+- **Slide-Over Drawer & Toasts (`.drawer`, `.toasts`):** `min(540px, 100%)` side panel (desktop) collapsing into an `18px` top-radius mobile bottom sheet + bottom-centered `.toasts` pill with Undo.

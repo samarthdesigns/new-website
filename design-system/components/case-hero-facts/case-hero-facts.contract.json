@@ -1,0 +1,23 @@
+{
+  "id": "case-hero-facts",
+  "name": "Case Study Hero & Fact Table",
+  "category": "Editorial Header",
+  "source": ["assets/css/cs.css", "case-studies/ai-native-design-system.html"],
+  "tokens": ["--bg", "--head", "--tech", "--sans", "--chip-bg", "--line", "--ink", "--mut", "--forest"],
+  "variants": ["with-org-logo", "initial-monogram", "with-comic-prompt"],
+  "slots": ["breadcrumb", "title", "lede", "org_badge", "skill_chips", "meta_table", "outcome_stats"],
+  "required_aria": ["single h1 in header", "visible focus ring on breadcrumb link"],
+  "reduced_motion": "Disables entrance reveal splits; header and fact grid render statically.",
+  "forbidden_patterns": [
+    "box cards around fact rows",
+    "un-aligned outcome figures outside tabular stats"
+  ],
+  "do": [
+    "Pair descriptive facts table with quantitative stats table",
+    "Preserve 1px top/bottom rules on every .tr row"
+  ],
+  "dont": [
+    "Crop .logo-sq monogram or client mark",
+    "Omit the back breadcrumb link to case-studies.html"
+  ]
+}

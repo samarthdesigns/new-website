@@ -1,0 +1,24 @@
+{
+  "id": "story-polaroid-stack",
+  "name": "Story Polaroid Collage & Dark Stack",
+  "category": "Narrative Layout",
+  "source": ["assets/css/story.css", "assets/js/story.js", "story.html"],
+  "tokens": ["--head", "--tech", "--sans", "--ink", "--line", "--chip-bg", "--forest"],
+  "variants": ["chapter-left", "chapter-flip", "chapter-solo", "dark-pinned-stack"],
+  "slots": ["polaroid_collage", "mixed_title", "chapter_copy", "dark_project_slides"],
+  "required_aria": ["high-contrast focus ring (#8fc182) inside .xdark", "aria-hidden on duplicate mobile/trail imagery"],
+  "reduced_motion": "Disables mouse image trail, scroll momentum tilt, and pinned stack choreography.",
+  "forbidden_patterns": [
+    "italicized Bricolage Grotesque .sf spans",
+    "cropping faces inside rotated .pol photos (must remain height: auto)",
+    "dark-green focus outline on dark #141414 bands (see GAP-007)"
+  ],
+  "do": [
+    "Switch dark pinned stack to inline .xthumb cards below 991px",
+    "Pair .hv (Geist Mono) and .sf (Bricolage Grotesque) cleanly inside headings"
+  ],
+  "dont": [
+    "Apply drop shadows to light-canvas .pol collages",
+    "Overlap polaroids onto copy columns"
+  ]
+}

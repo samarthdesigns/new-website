@@ -1,0 +1,141 @@
+<div class="fun" id="demo-fun">
+  <div class="fun__head">
+    <p class="fun__lede quiet">Random ideas at 2 AM, fuelled by caffeine and paid for with baggy eyes the next morning.</p>
+    <div class="fun__ui">
+      <button aria-label="Previous project" class="fun__b" type="button" data-prev>
+        <span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </button>
+      <button aria-label="Next project" class="fun__b" type="button" data-next>
+        <span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <ul aria-label="Fun projects" aria-roledescription="carousel" class="fun__track" role="region" tabindex="0">
+    <li class="fun__s">
+      <article class="wcard">
+        <a aria-label="ThumbLock" class="wcard__frame" href="/fun/thumblock.html"><span class="wcard__img">ThumbLock 4:3</span></a>
+        <div class="wcard__cap">
+          <h3 class="wcard__t"><a href="/fun/thumblock.html">ThumbLock</a> <span class="ai-tag">AI-assisted</span></h3>
+          <p class="wcard__d quiet">An Android lock screen you can run with one thumb.</p>
+        </div>
+      </article>
+    </li>
+    <li class="fun__s">
+      <article class="wcard">
+        <a aria-label="PopTalk" class="wcard__frame" href="/fun/poptalk.html"><span class="wcard__img">PopTalk 4:3</span></a>
+        <div class="wcard__cap">
+          <h3 class="wcard__t"><a href="/fun/poptalk.html">PopTalk</a> <span class="ai-tag">AI-assisted</span></h3>
+          <p class="wcard__d quiet">Google Meet calls as a tiny island and speaker bubbles floating over work.</p>
+        </div>
+      </article>
+    </li>
+    <li class="fun__s">
+      <article class="wcard">
+        <a aria-label="Emoji Popup" class="wcard__frame" href="/fun/emoji-popup.html"><span class="wcard__img">Emoji Popup 4:3</span></a>
+        <div class="wcard__cap">
+          <h3 class="wcard__t"><a href="/fun/emoji-popup.html">Emoji Popup</a> <span class="ai-tag">AI-assisted</span></h3>
+          <p class="wcard__d quiet">Press one key and a small card shows three emojis that fit what you just wrote.</p>
+        </div>
+      </article>
+    </li>
+  </ul>
+</div>
+
+<style>
+.fun {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: 24px;
+}
+.fun__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 29px;
+}
+.fun__lede { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--mut); }
+.fun__ui { display: flex; gap: 11px; flex: none; }
+.fun__b {
+  position: relative;
+  overflow: hidden;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.4s var(--glide), opacity 0.3s;
+}
+.fun__b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--forest);
+  transform: scale(0);
+  transition: transform 0.5s var(--glide);
+}
+.fun__b span { position: relative; display: grid; place-items: center; }
+.fun__b svg { width: 18px; height: 18px; }
+.fun__b:hover:not(:disabled) { color: #ffffff; }
+.fun__b:hover:not(:disabled)::before { transform: scale(1); }
+.fun__b:focus-visible,
+.fun__track:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.fun__track {
+  --fg: clamp(24px, 4vw, 54px);
+  display: flex;
+  gap: var(--fg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.fun__track::-webkit-scrollbar { display: none; }
+.fun__s { flex: 0 0 calc((100% - 2 * var(--fg)) / 3); min-width: 0; scroll-snap-align: start; display: flex; }
+.wcard { width: 100%; display: flex; flex-direction: column; }
+.wcard__frame { display: block; text-decoration: none; }
+.wcard__img {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--chip-bg);
+  color: var(--mut);
+  font-size: 13px;
+}
+.wcard__cap { padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.wcard__t { margin: 0; font-weight: 500; font-size: 19px; line-height: 1.25; }
+.wcard__t a { color: var(--ink); text-decoration: none; }
+.wcard__t a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wcard__d { margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut); }
+.ai-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font: 600 9px/1.4 var(--sans);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: #fbeef1;
+  color: #a8475b;
+}
+@media (max-width: 900px) { .fun__s { flex-basis: calc((100% - var(--fg)) / 2); } }
+@media (max-width: 700px) {
+  .fun__head { flex-direction: column; align-items: flex-start; }
+  .fun__s { flex-basis: 84%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fun__b, .fun__b::before { transition: none; }
+}
+</style>

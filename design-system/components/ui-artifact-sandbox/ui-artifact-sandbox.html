@@ -1,0 +1,65 @@
+<div class="ua" role="group" aria-label="AI workflow sandbox showing Reuse first and gaps.md human triage">
+  <div class="ua-ai">
+    <div class="ua-win ua-term">
+      <div class="ua-win__bar"><i></i><i></i><i></i><span class="ua-url">claude-code: voyage-ai</span></div>
+      <div class="ua-tm">
+        <div class="pr">Build advisor alert banner using Voyage only</div>
+        <div class="ln">Checked design-system/components.md (16 components)</div>
+        <div class="sub">Reused card tokens &amp; --line rules</div>
+        <div class="ln warn">Unmapped pattern: inline gap logged to gaps.md</div>
+      </div>
+    </div>
+    <div class="ua-win ua-rvw">
+      <div class="ua-win__bar"><i></i><i></i><i></i><span class="ua-url">gaps.md &middot; Human Triage</span></div>
+      <div class="ua-rp">
+        <h5>Pending Review <em>Voyage Admin</em></h5>
+        <div class="ua-gp yes">
+          <b>GAP-004: Machine tokens.json</b>
+          <p>Export DTCG tokens for agent reuse checks.</p>
+          <div class="ua-gp__b">
+            <button type="button" class="y">Approved</button>
+            <button type="button" class="n">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ua {
+  --ua-fs: 10px;
+  font: 400 var(--ua-fs)/1.35 "Manrope", system-ui, sans-serif;
+  color: #141414;
+  background: #ebebe7;
+  padding: 2.8em 2em;
+  width: 100%;
+}
+.ua * { box-sizing: border-box; }
+.ua-ai { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6em; max-width: 82em; margin: 0 auto; }
+.ua-win { border: 1px solid #c9c9c3; border-radius: 1em; overflow: hidden; background: #ffffff; }
+.ua-win__bar { display: flex; align-items: center; gap: 0.55em; padding: 0.7em 1em; background: #f3f3f1; border-bottom: 1px solid #dcdcd6; }
+.ua-win__bar > i { width: 0.9em; height: 0.9em; border-radius: 50%; background: #ef6a5e; }
+.ua-win__bar > i:nth-child(2) { background: #f4bf4f; }
+.ua-win__bar > i:nth-child(3) { background: #61c454; }
+.ua-url { margin-left: 0.8em; font: 500 1.05em/1 ui-monospace, Menlo, monospace; color: #6b6b66; }
+.ua-term { background: #141413; border-color: #141413; color: #e8e6dc; }
+.ua-term .ua-win__bar { background: #1f1e1d; border-color: #2c2b29; }
+.ua-term .ua-url { color: #8c8a82; }
+.ua-tm { padding: 1.4em; font: 400 1.2em/1.65 ui-monospace, Menlo, monospace; display: flex; flex-direction: column; gap: 0.3em; }
+.ua-tm .pr { color: #ffffff; padding: 0.4em 0.8em; background: #262624; border-radius: 0.4em; margin-bottom: 0.6em; }
+.ua-tm .ln::before { content: "> "; color: #8fc182; }
+.ua-tm .ln.warn::before { color: #e5c07b; }
+.ua-tm .sub { color: #a3a196; padding-left: 1.2em; }
+.ua-rp { padding: 1.4em; display: flex; flex-direction: column; gap: 1em; }
+.ua-rp h5 { margin: 0; font: 600 1.05em/1 ui-monospace, Menlo, monospace; color: #6b6b66; display: flex; justify-content: space-between; align-items: center; }
+.ua-rp h5 em { font-style: normal; font-size: 0.85em; padding: 0.35em 0.7em; border-radius: 99em; background: #e8eef5; color: #274e7a; }
+.ua-gp { border: 1px solid #2b3d26; background: #edf3e8; border-radius: 0.8em; padding: 1em; display: flex; flex-direction: column; gap: 0.6em; }
+.ua-gp b { font-size: 1.3em; }
+.ua-gp p { margin: 0; font-size: 1.1em; color: #4a4a4a; }
+.ua-gp__b { display: flex; gap: 0.6em; }
+.ua-gp__b button { padding: 0.45em 1.1em; border-radius: 0.5em; font-weight: 700; font-size: 1.05em; border: 1px solid #d1d1cc; background: transparent; cursor: pointer; }
+.ua-gp.yes .y { background: #2b3d26; border-color: #2b3d26; color: #ffffff; }
+.ua-gp__b button:focus-visible { outline: 2px solid #2b3d26; outline-offset: 2px; }
+@media (max-width: 760px) { .ua-ai { grid-template-columns: 1fr; } }
+</style>

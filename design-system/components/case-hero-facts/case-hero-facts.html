@@ -1,0 +1,71 @@
+<div class="case-hero-wrap">
+  <header class="chero intro">
+    <div class="wrap">
+      <span class="crumb kicker"><a href="/case-studies.html">&larr; Case Studies</a><span>(01 / 13)</span></span>
+      <h1 class="chero__t">AI Native Design System</h1>
+      <div class="chero__row">
+        <p class="chero__lede">The Design System Behind $500M+ In Enterprise Deals</p>
+        <div class="logo-sq empty">A</div>
+      </div>
+      <div class="chips">
+        <span class="chip">Design Systems</span>
+        <span class="chip">AI-assisted</span>
+        <span class="chip">UX Design</span>
+      </div>
+    </div>
+  </header>
+  <section class="mfacts">
+    <div class="wrap mfacts__grid">
+      <div class="mtable">
+        <div class="tr"><span class="th">Timeline</span><span class="td">2024 - Current</span></div>
+        <div class="tr"><span class="th">Role</span><span class="td">Product Designer</span></div>
+        <div class="tr"><span class="th">Tools</span><span class="td">Figma, Storybook, Antigravity, Claude Code</span></div>
+      </div>
+      <div class="mtable stats">
+        <div class="tr"><span class="th">Proposals</span><span class="td">3/mo -&gt; 3/wk</span></div>
+        <div class="tr"><span class="th">Deals supported</span><span class="td">$500M+</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.case-hero-wrap {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --tech: "Geist Mono", ui-monospace, monospace;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: 28px;
+}
+.chero { padding: 24px 0 42px; border-bottom: 1px solid var(--line); }
+.crumb { display: flex; gap: 20px; margin-bottom: 24px; font-size: 13px; letter-spacing: 1.12px; text-transform: uppercase; color: var(--mut); }
+.crumb a { color: inherit; text-decoration: none; }
+.crumb a:hover { color: var(--ink); }
+.crumb a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.chero__t { font: 400 clamp(40px, 6.2vw, 84px)/1.05 var(--head); letter-spacing: -0.01em; margin: 0; max-width: 22ch; }
+.chero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 32px; }
+.chero__lede { font-size: 24px; line-height: 1.45; max-width: 600px; margin: 0; }
+.logo-sq { flex: none; width: 76px; height: 76px; display: grid; place-items: center; background: var(--chip-bg); border-radius: 14px; }
+.logo-sq.empty { font: 400 38px/1 var(--head); color: var(--forest); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+.chip { height: 29px; display: inline-flex; align-items: center; padding: 0 11px; border-radius: 9px; background: var(--chip-bg); font-size: 13px; color: rgba(20, 20, 20, 0.72); }
+.mfacts { padding-top: 32px; }
+.mfacts__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; }
+.mtable .tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; padding: 13px 0; border-top: 1px solid var(--line); }
+.mtable .tr:last-child { border-bottom: 1px solid var(--line); }
+.mtable .th { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--mut); }
+.mtable .td { font-size: 14px; color: var(--ink); }
+.mtable.stats .td { font-family: var(--tech); font-size: 26px; line-height: 1; }
+@media (max-width: 900px) {
+  .chero__row { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
+  .chero__lede { font-size: 20px; }
+}
+</style>

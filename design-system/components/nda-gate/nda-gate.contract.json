@@ -1,0 +1,23 @@
+{
+  "id": "nda-gate",
+  "name": "NDA Blurred Gate & Flip Reveal",
+  "category": "Access Control",
+  "source": ["assets/css/nda.css", "assets/js/nda.js", "case-studies.html"],
+  "tokens": ["--chip-bg", "--bg", "--ink", "--forest", "--line", "--hot", "--head", "--mono", "--glide"],
+  "variants": ["locked-front", "unlock-dialog", "unlocked-flipped"],
+  "slots": ["synthetic_wireframe", "lock_icon", "title_count", "dialog_form"],
+  "required_aria": ["aria-haspopup='dialog'", "native dialog aria-labelledby", "role='alert' on .err validation line"],
+  "reduced_motion": "Disables 3D flip tween, hover blur shift, and lock icon shake animation.",
+  "forbidden_patterns": [
+    "leaking confidential screenshots inside public .nda-blur HTML",
+    "browser prompt() or alert() for password capture"
+  ],
+  "do": [
+    "Use synthetic placeholder blocks beneath blur",
+    "Provide explicit Lock NDA projects again control after unlock"
+  ],
+  "dont": [
+    "Store plaintext NDA secrets in client-side data attributes",
+    "Crop .wcard-nda flipped media frames awkwardly"
+  ]
+}

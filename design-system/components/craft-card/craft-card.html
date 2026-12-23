@@ -1,0 +1,154 @@
+<div class="crafts__grid crafts__grid--2">
+  <article class="craft">
+    <span class="craft__ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+    </span>
+    <span class="craft__no">(01)</span>
+    <div class="craft__in">
+      <h3 class="craft__t">My design style</h3>
+      <p class="craft__b">I came up through code, graphics and marketing, so I sweat the pixels and the business goals together. I design for the people using it and the team building it.</p>
+      <p class="craft__stat"><b>100M+</b><span>people reached by products I have shipped</span></p>
+    </div>
+  </article>
+  <article class="craft">
+    <span class="craft__ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+    </span>
+    <span class="craft__no">(02)</span>
+    <div class="craft__in">
+      <h3 class="craft__t">Working with AI</h3>
+      <p class="craft__b">I set the vision, write custom plugins, skills, and subagents, and ship coded experiences and components with the systems that let a team work that way.</p>
+      <a class="craft__stat" href="/case-studies/ai-native-design-system.html">
+        <b>3/wk</b>
+        <span>proposals with Voyage, up from 3 a month <i aria-hidden="true">-&gt;</i></span>
+      </a>
+    </div>
+  </article>
+</div>
+
+<style>
+.crafts__grid {
+  --bg2: #fafafa;
+  --chip-bg: #ebebe7;
+  --chip-bg-2: #dcdcd6;
+  --ink: #141414;
+  --mut: rgba(20, 20, 20, 0.6);
+  --mut-2: rgba(20, 20, 20, 0.5);
+  --line: #d1d1d1;
+  --forest: #2b3d26;
+  --sans: "Manrope", system-ui, sans-serif;
+  --tech: "Geist Mono", ui-monospace, monospace;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.craft {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 36px 40px;
+  min-height: 300px;
+  transition: background-color 0.5s var(--glide);
+}
+.craft + .craft {
+  border-left: 1px solid var(--line);
+}
+.craft:hover {
+  background: var(--bg2);
+}
+.craft__ic {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--chip-bg);
+  margin-bottom: 32px;
+  transition: background-color 0.4s var(--glide), border-radius 0.4s var(--glide);
+}
+.craft:hover .craft__ic {
+  background: var(--chip-bg-2);
+  border-radius: 22px;
+}
+.craft__ic svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.7s var(--glide);
+}
+.craft:hover .craft__ic svg {
+  transform: rotate(-8deg) scale(1.08);
+}
+.craft__no {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mut-2);
+  font-variant-numeric: tabular-nums;
+}
+.craft__in {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.craft__t {
+  margin: 0 0 14px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.craft__b {
+  margin: 0;
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 44ch;
+}
+.craft__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--mut);
+  font-size: 14px;
+  text-decoration: none;
+}
+.craft__stat b {
+  font: 400 36px/1 var(--tech);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+a.craft__stat span {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--glide), color 0.3s var(--glide);
+}
+a.craft__stat:hover span,
+a.craft__stat:focus-visible span {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+a.craft__stat:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .crafts__grid { grid-template-columns: 1fr; }
+  .craft + .craft { border-left: 0; border-top: 1px solid var(--line); }
+  .craft { padding: 25px 22px 29px; min-height: 0; }
+  .craft__no { top: 25px; right: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .craft, .craft__ic, .craft__ic svg { transition: none; transform: none; }
+}
+</style>

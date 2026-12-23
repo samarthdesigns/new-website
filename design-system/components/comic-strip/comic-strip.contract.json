@@ -1,0 +1,23 @@
+{
+  "id": "comic-strip",
+  "name": "12-Bit Comic Strip Player",
+  "category": "Interactive Media",
+  "source": ["assets/css/strip.css", "assets/js/strip.js"],
+  "tokens": ["--bg", "--ink", "--forest", "--line", "--sans", "--tech", "--glide"],
+  "variants": ["playing", "paused", "muted", "ended-cta"],
+  "slots": ["overlay_header", "narration_headline", "pixel_canvas_stage", "chapter_scrubber", "end_actions"],
+  "required_aria": ["Escape key close + focus return to trigger button", "aria-pressed on sound toggle"],
+  "reduced_motion": "Disables word entrance blur/translate stagger and crossfades; snaps directly to chapter scene.",
+  "forbidden_patterns": [
+    "auto-playing audio before explicit user click",
+    "unfixed narration height causing pixel canvas jumps"
+  ],
+  "do": [
+    "Reserve 2-line caption height above the pixel canvas",
+    "Apply pixelated image rendering crisp-edges cleanly to strip canvas"
+  ],
+  "dont": [
+    "Use tiny < 40px circular dismiss buttons inside mobile overlay top bar",
+    "Hide mute or replay controls once storyboard ends"
+  ]
+}

@@ -1,0 +1,118 @@
+<div class="nda-demo">
+  <article class="wcard-nda">
+    <div class="nda-inner">
+      <button class="wcard nda-front" type="button" aria-haspopup="dialog" aria-label="NDA Projects, 2 projects. Click to unlock with a password">
+        <span class="nda-blur" aria-hidden="true">
+          <span class="nda-fake"><i class="s"></i><span class="m"><i></i><span class="r"><i></i><i></i><i></i></span><i></i></span></span>
+          <span class="nda-fake nda-fake--b"><i class="s"></i><span class="m"><i></i><span class="r"><i></i><i></i><i></i></span><i></i></span></span>
+        </span>
+        <span class="nda-lock">
+          <span class="nda-lock__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10"></rect>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+            </svg>
+          </span>
+          <b>NDA Projects <span class="nda-n">(02)</span></b>
+          <span class="nda-sub">Client work I can only show behind a password</span>
+          <span class="nda-pill">Click to unlock</span>
+        </span>
+      </button>
+    </div>
+  </article>
+</div>
+
+<style>
+.nda-demo {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --ink: #141414;
+  --line: #d1d1d1;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg);
+  padding: 24px;
+  display: grid;
+  place-items: center;
+}
+.wcard-nda { width: min(360px, 100%); perspective: 1600px; }
+.nda-front {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  text-align: center;
+  font: inherit;
+  color: var(--ink);
+  background: var(--chip-bg);
+  cursor: pointer;
+}
+.nda-blur {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 6%;
+  padding: 7%;
+  filter: blur(10px);
+  opacity: 0.9;
+  transform: scale(1.06);
+  transition: filter 0.6s var(--glide), transform 0.9s var(--glide);
+}
+.nda-fake { display: grid; grid-template-columns: 18% 1fr; gap: 4%; padding: 5%; background: #ffffff; border-radius: 8px; }
+.nda-fake i { display: block; border-radius: 5px; background: #e9ebe6; }
+.nda-fake .s { background: #2b3d26; opacity: 0.75; }
+.nda-fake .m { display: grid; grid-template-rows: 18% 30% 1fr; gap: 6%; }
+.nda-fake .r { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
+.nda-fake .r i { background: #f2d9de; }
+.nda-fake--b .s { background: #1f3a5f; }
+.nda-fake--b .r i { background: #d8e4f2; }
+.wcard-nda:hover .nda-blur { filter: blur(7px); transform: scale(1.09); }
+.nda-lock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  color: var(--ink);
+}
+.nda-lock__ic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.nda-lock svg { width: 24px; height: 24px; }
+.nda-lock b { font: 400 clamp(26px, 3vw, 36px)/1.1 var(--head); }
+.nda-lock .nda-n { font: 500 0.45em/1 var(--mono); letter-spacing: 0.06em; vertical-align: 0.5em; }
+.nda-sub { max-width: 24ch; font: 400 14px/1.4 var(--sans); }
+.nda-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nda-front:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .nda-blur { transition: none; }
+}
+</style>

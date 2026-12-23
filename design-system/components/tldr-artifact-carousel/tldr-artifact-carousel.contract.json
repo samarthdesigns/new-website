@@ -1,0 +1,23 @@
+{
+  "id": "tldr-artifact-carousel",
+  "name": "TLDR Carousel & NDA Output Lock",
+  "category": "Editorial Summary",
+  "source": ["assets/css/cs.css", "assets/js/cs.js"],
+  "tokens": ["--chip-bg", "--line", "--forest", "--ink", "--mut", "--glide"],
+  "variants": ["tldr-text-slides", "media-slides", "diagram-slides", "password-blurred-gate"],
+  "slots": ["slides", "counter", "prev_button", "next_button", "lock_overlay"],
+  "required_aria": ["role='region'", "aria-roledescription='carousel'", "tabindex='0' on track", "descriptive aria-label on prev/next arrows"],
+  "reduced_motion": "Disables arrow hover expansion, shake animation, and smooth slide snap.",
+  "forbidden_patterns": [
+    "fixed height cropping multi-sentence .mcar__s--t answers",
+    "object-fit: cover on screenshot artifact slides"
+  ],
+  "do": [
+    "Use object-fit: contain inside .mcar__s for product screens",
+    "Disable arrow button states dynamically at track start and end"
+  ],
+  "dont": [
+    "Auto-advance editorial TLDR cards while reading",
+    "Hide slide counters on mobile viewports"
+  ]
+}

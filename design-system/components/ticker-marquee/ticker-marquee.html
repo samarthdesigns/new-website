@@ -1,0 +1,69 @@
+<div aria-hidden="true" class="ticker ticker--sm">
+  <div class="ticker__rail">
+    <div class="ticker__set">
+      <span>Iconography</span><span class="ticker__dot">+</span>
+      <span>UX Design</span><span class="ticker__dot">+</span>
+      <span>Research</span><span class="ticker__dot">+</span>
+      <span>Design Systems</span><span class="ticker__dot">+</span>
+      <span>Prototyping</span><span class="ticker__dot">+</span>
+      <span>Systems behind AI Design</span><span class="ticker__dot">+</span>
+    </div>
+    <div class="ticker__set">
+      <span>Iconography</span><span class="ticker__dot">+</span>
+      <span>UX Design</span><span class="ticker__dot">+</span>
+      <span>Research</span><span class="ticker__dot">+</span>
+      <span>Design Systems</span><span class="ticker__dot">+</span>
+      <span>Prototyping</span><span class="ticker__dot">+</span>
+      <span>Systems behind AI Design</span><span class="ticker__dot">+</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.ticker {
+  --bg: #f6f6f4;
+  --ink: #141414;
+  --forest: #2b3d26;
+  --line: #d1d1d1;
+  --tech: "Geist Mono", ui-monospace, monospace;
+  background: var(--bg);
+  color: var(--ink);
+  padding-block: 20px 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+}
+.ticker__rail {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 30s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker__rail {
+  animation-play-state: paused;
+}
+.ticker__set {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  padding-right: 29px;
+  font: 400 32px/1 var(--tech);
+  white-space: nowrap;
+}
+.ticker__dot {
+  font-size: 0.55em;
+  color: var(--forest);
+}
+@keyframes ticker-scroll {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (max-width: 900px) {
+  .ticker__set { font-size: 24px; gap: 20px; padding-right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__rail { width: auto; animation: none; }
+  .ticker__set { flex-wrap: wrap; row-gap: 12px; padding-right: 0; }
+  .ticker__set + .ticker__set { display: none; }
+}
+</style>

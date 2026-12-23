@@ -1,0 +1,108 @@
+<div class="cta-showcase">
+  <div class="links">
+    <a href="mailto:contact@samarthnayyar.com">Get in touch</a>
+    <a href="/case-studies.html">View All Projects</a>
+    <a href="/assets/Samarth-Nayyar-Resume.pdf">Download Resume</a>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn solid">Download PDF <span class="arr" aria-hidden="true">-&gt;</span></button>
+    <button type="button" class="btn line">Secondary Pill</button>
+  </div>
+  <div class="chips">
+    <span class="chip">Design Systems</span>
+    <span class="chip">Agent workflows</span>
+    <span class="chip">UX Design</span>
+  </div>
+</div>
+
+<style>
+.cta-showcase {
+  --bg: #f6f6f4;
+  --chip-bg: #ebebe7;
+  --chip-bg-2: #dcdcd6;
+  --ink: #141414;
+  --forest: #2b3d26;
+  --line: #d1d1d1;
+  --sans: "Manrope", system-ui, sans-serif;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.links {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--line);
+  width: min(619px, 100%);
+}
+.links a {
+  position: relative;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.5s var(--glide);
+}
+.links a + a { border-left: 1px solid var(--line); }
+.links a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--forest);
+  clip-path: ellipse(70% 0% at 50% 100%);
+  transition: clip-path 0.85s var(--glide);
+}
+.links a:hover { color: #ffffff; }
+.links a:hover::before { clip-path: ellipse(115% 125% at 50% 100%); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 899px;
+  border: 1px solid transparent;
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.btn.solid { background: var(--forest); color: #ffffff; }
+.btn.solid:hover { background: var(--ink); }
+.btn.line { border-color: var(--ink); background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: #ffffff; }
+.btn:focus-visible, .links a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5.4px; }
+.chip {
+  height: 29px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: var(--chip-bg);
+  font-size: 13px;
+  color: rgba(20, 20, 20, 0.72);
+  transition: background-color 0.4s var(--glide), border-radius 0.4s var(--glide);
+}
+.chip:hover { background: var(--chip-bg-2); border-radius: 14px; }
+@media (max-width: 900px) {
+  .links { grid-auto-flow: row; }
+  .links a + a { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links a, .links a::before, .btn, .chip { transition: none; }
+}
+</style>

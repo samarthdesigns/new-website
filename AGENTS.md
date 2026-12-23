@@ -9,6 +9,7 @@ Portable instructions for any AI tool or editor working in `samarthdesigns/new-w
 - **Title rule:** Show both `Product Designer` and `Design Engineer` everywhere (including SEO), except inside individual case-study role rows.
 
 ## Design System Rules
+- **Canonical Design System:** See [design-system/README.md](design-system/README.md) (`thoughts.md`, `colors.md`, `fonts.md`, `elements.md`, `components.md`) for all light/dark tokens, typography, hairlines, components, and motion rules.
 - **Flat aesthetic:** No drop shadows or elevation on chips or cards. Use `1px solid var(--line)` hairline borders, `background: transparent` at rest, and `var(--bg2)` on hover. Reuse existing classes (`.chip`, `.wcard`, `.craft`, `.btn`, `.cta`, `.links`).
 - **Fit to content:** Never crop UI mockups or showcase content; size containers to fit cleanly.
 - **Palette (`assets/css/base.css`):**
